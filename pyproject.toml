@@ -10,6 +10,11 @@ requires-python = ">=3.10"
 dependencies = [
     "certifi",      # CA bundle for downloads (python.org macOS builds ship none)
     "pyarrow>=14",  # ProofNet# ships as parquet
+    "lean-interact>=0.11.6",  # Lean REPL driver; BEq+ and compile checks
+    "datasets",     # ProofNetVerif, for validating BEq+
+    "scikit-learn", # precision/recall/F1 for metric validation
+    "rich",
+    "tqdm",
 ]
 
 [project.optional-dependencies]

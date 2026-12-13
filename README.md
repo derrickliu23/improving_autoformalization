@@ -74,6 +74,24 @@ must produce, which sometimes includes helper `def`s or answer placeholders
 (`abbrev ..._solution := sorry`) before the main theorem; those problems carry the
 `aux_defs` flag.
 
+## Testing
+
+```bash
+.venv/bin/pytest                          # fast tests; no Lean needed
+AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py   # BEq+ tests, run real Lean
+```
+
+- Benchmark tests that read real data are skipped until you run
+  `python -m autoformal.benchmarks download`.
+- The Lean tests are skipped unless `AUTOFORMAL_LEAN_TESTS=1`. The first run downloads
+  Lean and builds Mathlib through LeanInteract (several GB and many minutes), and each
+  BEq+ check can then take seconds to minutes.
+- To see what BEq+ says about two statements, and which proof strategy worked or why it
+  was skipped: `.venv/bin/python -m autoformal.eval.run_beq "theorem a ..." "theorem b ..."`
+  (also `--file-a/--file-b`, `--header`, `--metric beql`). Exits 0 if proved equivalent.
+- BEq+ uses Lean `v4.8.0` by default (`autoformal.eval.beq.DEFAULT_LEAN_VERSION`), the
+  version the metric was validated on. Statements that need a newer Mathlib may not typecheck.
+
 ## Repository layout
 
 ```
@@ -83,7 +101,7 @@ final_project/
 │   ├── prompting/            # planned: zero-shot, few-shot, retrieval, compiler feedback
 │   ├── models/               # planned: LLM client interface plus a mock backend
 │   ├── lean/                 # planned: Lean/Mathlib compile interface
-│   ├── eval/                 # planned: compilation rate, BEq+, GTED
+│   ├── eval/                 # BEq+/BEqL done (beq.py, run_beq.py CLI); planned: compilation rate, GTED
 │   └── run.py                # planned: run an experiment, write results/
 ├── configs/                  # planned: one YAML per experiment
 ├── tests/
