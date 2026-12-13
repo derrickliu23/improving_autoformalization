@@ -1,1 +1,111 @@
-# improving_autoformalization
+# Prompting Strategies for Lean Autoformalization
+
+**Derrick Liu, Steven Tan** · FA2026 Machine Programming, final project
+
+## Overview
+
+LLMs can write Lean proofs well, but they still struggle with **autoformalization**: translating
+an informal math problem into a faithful Lean theorem statement. A statement can compile and
+still say something different from the original problem.
+
+This project measures how prompting strategies affect two things:
+
+1. **Compilation rate**: does the generated Lean statement type-check?
+2. **Faithfulness**: does it mean the same thing as a human-verified reference formalization?
+
+We reproduce the structure of the compiler-feedback ablation in IndiMathBench (Biyani et al., 2025),
+which reported only compilation rate, and extend it with faithfulness metrics.
+
+### Benchmarks
+
+| Benchmark (loader name) | Problems | Contents |
+|---|---|---|
+| miniF2F-v2 (`minif2f_v2c`, `minif2f_v2s`) | 244 valid + 244 test | Competition math with corrected informal/formal pairs. `c` keeps the competition wording (e.g. multiple choice); `s` states the answer. Ospanov et al., 2025 |
+| IndiMathBench (`indimathbench`) | 308 test (of 312) | Indian olympiad (INMO/RMO) problems, human-verified. 4 entries with zero or two theorems are excluded. Biyani et al., 2025 |
+| ProofNet# (`proofnet_sharp`) | 185 valid + 186 test | Undergraduate math; corrected Lean 4 ProofNet that BEq+ was validated on. Poiroux et al., 2025 |
+
+### Prompting strategies
+
+| Strategy | Description |
+|---|---|
+| `zero_shot` | Informal problem plus instructions only |
+| `few_shot` | Adds fixed, hand-picked informal/formal example pairs |
+| `retrieval` | Adds example pairs retrieved by similarity to the target problem (the target itself is excluded) |
+| `compiler_feedback` | Iteratively repairs the statement using Lean error messages, up to *k* rounds |
+
+### Metrics
+
+| Metric | Measures |
+|---|---|
+| Compilation rate | Fraction of generated statements that type-check against Mathlib |
+| BEq+ (Poiroux et al., 2025) | Whether the generated and reference statements can each be proved from the other, using a fixed set of Lean tactics. Runs on CPU, unlike the original BEq, which needs a 20B prover model |
+| GTED (Generalized Tree Edit Distance) | Structural similarity between the generated and reference statements |
+
+The main hypothesis: compiler feedback raises compilation rate but mostly fixes syntax, not
+mathematical mistranslations. Few-shot and retrieval prompting may do more for faithfulness.
+
+## Setup
+
+Requires Python 3.10+.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+.venv/bin/python -m autoformal.benchmarks download   # into data/, pinned revisions
+.venv/bin/python -m autoformal.benchmarks stats      # problem counts per benchmark
+.venv/bin/python -m autoformal.benchmarks show minif2f_v2c mathd_algebra_478
+.venv/bin/pytest
+```
+
+In Python:
+
+```python
+from autoformal.benchmarks import load_benchmark
+problems = load_benchmark("proofnet_sharp", split="valid")
+p = problems[0]
+p.informal          # natural-language statement (model input)
+p.formal_statement  # reference formalization, proof removed
+p.lean_source()     # header + statement + ":= by sorry", ready to compile
+```
+
+Every benchmark loads into the same `Problem` record. `header` is the setup a model
+is given (imports, `open`, `set_option`). `formal_statement` is everything the model
+must produce, which sometimes includes helper `def`s or answer placeholders
+(`abbrev ..._solution := sorry`) before the main theorem; those problems carry the
+`aux_defs` flag.
+
+## Repository layout
+
+```
+final_project/
+├── src/autoformal/
+│   ├── benchmarks/           # done: Problem record, loaders, pinned downloads, CLI
+│   ├── prompting/            # planned: zero-shot, few-shot, retrieval, compiler feedback
+│   ├── models/               # planned: LLM client interface plus a mock backend
+│   ├── lean/                 # planned: Lean/Mathlib compile interface
+│   ├── eval/                 # planned: compilation rate, BEq+, GTED
+│   └── run.py                # planned: run an experiment, write results/
+├── configs/                  # planned: one YAML per experiment
+├── tests/
+├── data/                     # downloaded benchmarks (gitignored)
+└── results/                  # run outputs (gitignored)
+```
+
+## Division of work
+
+- **Derrick:** evaluation (`eval/`, `lean/`): compilation rate, BEq+, GTED, and other metrics.
+- **Steven:** agent harness (`benchmarks/`, `prompting/`, `models/`, `run.py`): prompting
+  strategies over the benchmark datasets.
+- **Both:** final report, figures, and ongoing code changes.
+
+## Status
+
+Benchmark loading is done. Prompting, models, Lean checking and evaluation are next.
+
+## References
+
+Full citations are in the proposal's `references.bib`.
+
+- Ospanov et al. (2025): miniF2F-v2
+- Biyani et al. (2025): IndiMathBench
+- Poiroux et al. (2025): *Reliable Evaluation and Benchmarks for Statement Autoformalization* (EMNLP). BEq+ and ProofNet#

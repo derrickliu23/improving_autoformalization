@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoformal"
+version = "0.1.0"
+description = "Prompting strategies for Lean autoformalization: compilation rate vs. faithfulness"
+requires-python = ">=3.10"
+dependencies = [
+    "certifi",      # CA bundle for downloads (python.org macOS builds ship none)
+    "pyarrow>=14",  # ProofNet# ships as parquet
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
