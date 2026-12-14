@@ -13,6 +13,7 @@ dependencies = [
     "lean-interact>=0.11.6",  # Lean REPL driver; BEq+ and compile checks
     "datasets",     # ProofNetVerif, for validating BEq+
     "scikit-learn", # precision/recall/F1 for metric validation
+    "apted",        # tree edit distance for GTED
     "rich",
     "tqdm",
 ]

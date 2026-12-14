@@ -40,7 +40,9 @@ def server():
 
     from autoformal.eval import make_repl_config
 
-    return AutoLeanServer(config=make_repl_config())
+    srv = AutoLeanServer(config=make_repl_config())
+    yield srv
+    srv.kill()  # stop the Lean process explicitly instead of waiting for garbage collection
 
 
 @needs_lean

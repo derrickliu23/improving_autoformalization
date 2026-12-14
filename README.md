@@ -46,7 +46,11 @@ mathematical mistranslations. Few-shot and retrieval prompting may do more for f
 
 ## Setup
 
-Requires Python 3.10+.
+Requires Python 3.10+ and `git`. BEq+ also needs Lean's version manager `elan`
+(`lake` must be on your `PATH` or in `~/.elan/bin`). If you don't have it, run
+`.venv/bin/install-lean` once after the install step below. `pip install` does not install
+Lean itself: the first BEq+ run downloads the Lean toolchain and builds Mathlib
+(several GB, many minutes) into a cache inside the venv.
 
 ```bash
 python3 -m venv .venv
@@ -78,7 +82,7 @@ must produce, which sometimes includes helper `def`s or answer placeholders
 
 ```bash
 .venv/bin/pytest                          # fast tests; no Lean needed
-AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py   # BEq+ tests, run real Lean
+AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py tests/test_gted.py   # run real Lean
 ```
 
 - Benchmark tests that read real data are skipped until you run
@@ -89,6 +93,15 @@ AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py   # BEq+ tests, run r
 - To see what BEq+ says about two statements, and which proof strategy worked or why it
   was skipped: `.venv/bin/python -m autoformal.eval.run_beq "theorem a ..." "theorem b ..."`
   (also `--file-a/--file-b`, `--header`, `--metric beql`). Exits 0 if proved equivalent.
+- GTED: `.venv/bin/python -m autoformal.eval.run_gted "theorem ref ..." "theorem pred ..."`
+  prints the tree-edit-distance similarity. In Python: `autoformal.eval.gted.gted_similarity(...)`,
+  or `GTEDScorer` to score many pairs without restarting Lean. GTED reuses the Lean project BEq+
+  builds, and the code under `eval/gted/` is vendored from the GTED repository (Apache-2.0).
+  It does not check that statements compile (a broken statement still gets a low score), so
+  filter on compilation first. Renaming variables and hypotheses is free by default (the paper's
+  alpha-conversion; `alpha_rename=False` or `--no-alpha-rename` turns it off). GTED's released code
+  has this disabled, and its `mark_freecost_nodes` has a bug that stops it from working even when
+  enabled; ours fixes that. It is still a heuristic: `x + y` vs `y + x` scores as different.
 - BEq+ uses Lean `v4.8.0` by default (`autoformal.eval.beq.DEFAULT_LEAN_VERSION`), the
   version the metric was validated on. Statements that need a newer Mathlib may not typecheck.
 
@@ -101,7 +114,7 @@ final_project/
 │   ├── prompting/            # planned: zero-shot, few-shot, retrieval, compiler feedback
 │   ├── models/               # planned: LLM client interface plus a mock backend
 │   ├── lean/                 # planned: Lean/Mathlib compile interface
-│   ├── eval/                 # BEq+/BEqL done (beq.py, run_beq.py CLI); planned: compilation rate, GTED
+│   ├── eval/                 # BEq+/BEqL (beq.py), GTED (gted/), CLIs run_beq/run_gted; planned: compilation rate
 │   └── run.py                # planned: run an experiment, write results/
 ├── configs/                  # planned: one YAML per experiment
 ├── tests/
