@@ -78,6 +78,25 @@ must produce, which sometimes includes helper `def`s or answer placeholders
 (`abbrev ..._solution := sorry`) before the main theorem; those problems carry the
 `aux_defs` flag.
 
+## Running the harness
+
+`autoformal.prompting.formalize` implements the FORMALIZE procedure from IndiMathBench (Algorithm 1,
+prompts from Appendix C.3): generate a Lean statement, compile it, and feed the errors back for up
+to six refinements. LLM calls go through Amazon Bedrock (Converse API).
+
+```bash
+export AWS_BEARER_TOKEN_BEDROCK=...   # a Bedrock API key; or use normal AWS credentials
+export AWS_REGION=us-east-1
+.venv/bin/python -m autoformal.run --benchmark indimathbench --model <bedrock model id> \
+    --limit 5 --out results/indimath_test.jsonl
+```
+
+Each output line has the final `code`, its `header`/`statement` split (the shape BEq+ and GTED take),
+whether it compiled, the number of refinements and every attempt. Re-running resumes. `--max-rounds 0`
+turns feedback off; `--context-dir` adds per-category Mathlib documentation (the paper's step 1,
+which this repo does not generate). The compile check cannot catch every bad name: in a plain Lean
+file an unknown lowercase identifier is auto-bound as a variable and compiles.
+
 ## Testing
 
 ```bash
@@ -111,11 +130,11 @@ AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py tests/test_gted.py   
 final_project/
 ├── src/autoformal/
 │   ├── benchmarks/           # done: Problem record, loaders, pinned downloads, CLI
-│   ├── prompting/            # planned: zero-shot, few-shot, retrieval, compiler feedback
-│   ├── models/               # planned: LLM client interface plus a mock backend
-│   ├── lean/                 # planned: Lean/Mathlib compile interface
+│   ├── prompting/            # IndiMathBench FORMALIZE (compiler feedback) done; planned: few-shot, retrieval
+│   ├── models/               # done: ChatModel interface, Amazon Bedrock backend, mock backend
+│   ├── lean/                 # done: LeanValidator (compile a file, return errors)
 │   ├── eval/                 # BEq+/BEqL (beq.py), GTED (gted/), CLIs run_beq/run_gted; planned: compilation rate
-│   └── run.py                # planned: run an experiment, write results/
+│   └── run.py                # done: run the harness over a benchmark, write JSONL
 ├── configs/                  # planned: one YAML per experiment
 ├── tests/
 ├── data/                     # downloaded benchmarks (gitignored)

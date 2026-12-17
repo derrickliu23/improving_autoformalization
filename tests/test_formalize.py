@@ -1,0 +1,165 @@
+"""Harness tests. Everything runs offline except the one real-Lean validator test, which needs
+AUTOFORMAL_LEAN_TESTS=1."""
+
+import os
+from types import SimpleNamespace
+
+import pytest
+
+from autoformal.lean.validate import LeanValidator, format_errors
+from autoformal.models import BedrockModel, MockModel
+from autoformal.prompting import extract_lean, formalize
+
+GOOD = "```lean\nimport Mathlib\ntheorem t : 1 = 1 := by sorry\n```"
+BAD = "```lean\nimport Mathlib\ntheorem t : 1 = := by sorry\n```"
+
+
+class FakeValidator:
+    """Reports an error for any code containing `= :=`."""
+
+    def __init__(self):
+        self.seen = []
+
+    def validate(self, code):
+        self.seen.append(code)
+        return ["1:0: error: bad"] if "= :=" in code else []
+
+
+# --- extract_lean -------------------------------------------------------------
+
+@pytest.mark.parametrize("reply, expected", [
+    ("```lean\nA\n```", "A"),
+    ("```lean4\nA\n```", "A"),
+    ("text\n```lean\nA\n```\nmore\n```lean\nB\n```", "B"),  # last block wins
+    ("<think>try ```lean\nX\n```</think><answer>\n```lean\nA\n```\n</answer>", "A"),  # inside <answer>
+    ("no code here", None),
+])
+def test_extract_lean(reply, expected):
+    assert extract_lean(reply) == expected
+
+
+# --- the FORMALIZE loop --------------------------------------------------------
+
+def test_compiles_first_try_makes_one_call():
+    model, v = MockModel([GOOD]), FakeValidator()
+    r = formalize("p1", "Show 1 = 1.", model, v)
+    assert r.compiled and r.rounds == 0 and len(model.calls) == 1
+    assert "Problem p1:\nShow 1 = 1." in model.calls[0][0][0].content
+
+
+def test_error_feedback_reaches_the_model_and_is_fixed():
+    model, v = MockModel([BAD, GOOD]), FakeValidator()
+    r = formalize("p1", "Show 1 = 1.", model, v)
+    assert r.compiled and r.rounds == 1 and r.code.endswith("sorry")
+    second = model.calls[1][0]
+    assert [m.role for m in second] == ["user", "assistant", "user"]
+    assert second[1].content == BAD  # previous attempt is in the conversation
+    assert "1:0: error: bad" in second[2].content  # and so are the compiler errors
+    assert "<think>" in second[2].content  # refinement prompt format
+
+
+def test_gives_up_after_max_rounds_and_reports_failure():
+    model, v = MockModel([BAD]), FakeValidator()
+    r = formalize("p1", "q", model, v, max_rounds=6)
+    assert not r.compiled and r.rounds == 6 and r.errors
+    assert len(model.calls) == 7  # first attempt + six refinements
+    assert len(r.history) == 7 and len(v.seen) == 7  # the last attempt is validated too
+
+
+def test_zero_rounds_means_no_feedback():
+    model = MockModel([BAD])
+    r = formalize("p1", "q", model, FakeValidator(), max_rounds=0)
+    assert not r.compiled and r.rounds == 0 and len(model.calls) == 1
+
+
+def test_missing_code_block_is_fed_back_as_an_error():
+    model = MockModel(["I cannot do that.", GOOD])
+    r = formalize("p1", "q", model, FakeValidator())
+    assert r.compiled and r.rounds == 1
+    assert "no ```lean code block" in model.calls[1][0][-1].content
+
+
+def test_context_and_solution_appear_in_the_prompt_only_when_given():
+    plain = MockModel([GOOD])
+    formalize("p1", "q", plain, FakeValidator())
+    text = plain.calls[0][0][0].content
+    assert "Reference documentation" not in text and "Solution (for context" not in text
+
+    rich = MockModel([GOOD])
+    formalize("p1", "q", rich, FakeValidator(), context="DOCS HERE", solution="x = 5")
+    text = rich.calls[0][0][0].content
+    assert "DOCS HERE" in text and "Solution (for context" in text and "x = 5" in text
+
+
+# --- Bedrock -------------------------------------------------------------------
+
+class StubClient:
+    def __init__(self):
+        self.kwargs = None
+
+    def converse(self, **kwargs):
+        self.kwargs = kwargs
+        return {"output": {"message": {"content": [
+            {"reasoningContent": {"reasoningText": {"text": "hidden"}}},
+            {"text": "hello "}, {"text": "world"},
+        ]}}}
+
+
+def test_bedrock_builds_a_converse_request_and_returns_only_text():
+    from autoformal.models import Message
+
+    client = StubClient()
+    m = BedrockModel("some-model-id", client=client, max_tokens=100, temperature=0.2)
+    out = m.generate([Message("user", "hi")], system="be brief")
+    assert out == "hello world"
+    k = client.kwargs
+    assert k["modelId"] == "some-model-id"
+    assert k["messages"] == [{"role": "user", "content": [{"text": "hi"}]}]
+    assert k["system"] == [{"text": "be brief"}]
+    assert k["inferenceConfig"] == {"maxTokens": 100, "temperature": 0.2}
+
+
+def test_bedrock_omits_temperature_unless_set():
+    from autoformal.models import Message
+
+    client = StubClient()
+    BedrockModel("id", client=client).generate([Message("user", "hi")])
+    assert "temperature" not in client.kwargs["inferenceConfig"] and "system" not in client.kwargs
+
+
+def test_bedrock_requires_a_region(monkeypatch):
+    monkeypatch.delenv("AWS_REGION", raising=False)
+    monkeypatch.delenv("AWS_DEFAULT_REGION", raising=False)
+    with pytest.raises(ValueError, match="region"):
+        BedrockModel("id")
+
+
+# --- Lean validation -----------------------------------------------------------
+
+def test_format_errors_keeps_errors_only_and_quotes_the_line():
+    msgs = [
+        SimpleNamespace(severity="warning", data="declaration uses 'sorry'", start_pos=SimpleNamespace(line=2, column=0)),
+        SimpleNamespace(severity="error", data="unknown identifier 'foo'", start_pos=SimpleNamespace(line=2, column=8)),
+    ]
+    out = format_errors("import Mathlib\ntheorem t : foo := by sorry", msgs)
+    assert out == ["2:8: error: unknown identifier 'foo'\n    theorem t : foo := by sorry"]
+
+
+def test_validator_rejects_files_without_a_theorem_without_starting_lean():
+    assert "theorem" in LeanValidator().validate("import Mathlib\ndef x := 1")[0]
+
+
+needs_lean = pytest.mark.skipif(
+    os.environ.get("AUTOFORMAL_LEAN_TESTS") != "1", reason="set AUTOFORMAL_LEAN_TESTS=1 to run Lean tests"
+)
+
+
+@needs_lean
+def test_validator_with_real_lean():
+    with LeanValidator() as v:
+        assert v.validate("import Mathlib\n\ntheorem t (n : ℕ) : n + 0 = n := by sorry") == []
+        errors = v.validate("import Mathlib\n\ntheorem t (n : ℕ) : Nat.fooBar n = n := by sorry")
+        assert errors and "fooBar" in errors[0]
+        # A bare unknown name is auto-bound as an implicit variable, so Lean accepts it.
+        assert v.validate("import Mathlib\n\ntheorem t (n : ℕ) : n + unknown_name = n := by sorry") == []
+        assert v.validate("import Mathlib\n\ntheorem t : 1 = := by sorry")  # parse error

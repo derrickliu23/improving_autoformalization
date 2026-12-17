@@ -14,6 +14,7 @@ dependencies = [
     "datasets",     # ProofNetVerif, for validating BEq+
     "scikit-learn", # precision/recall/F1 for metric validation
     "apted",        # tree edit distance for GTED
+    "boto3",        # Amazon Bedrock client
     "rich",
     "tqdm",
 ]
