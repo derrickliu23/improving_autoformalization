@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from .base import Message
+from .base import Completion, Message
 
 
 class BedrockModel:
@@ -42,7 +42,7 @@ class BedrockModel:
             )
         self.client = client
 
-    def generate(self, messages: list[Message], system: str | None = None) -> str:
+    def generate(self, messages: list[Message], system: str | None = None) -> Completion:
         inference: dict[str, Any] = {"maxTokens": self.max_tokens}
         if self.temperature is not None:
             inference["temperature"] = self.temperature
@@ -56,4 +56,10 @@ class BedrockModel:
         response = self.client.converse(**kwargs)
         blocks = response["output"]["message"]["content"]
         # Reasoning models also return "reasoningContent" blocks; only the text is the answer.
-        return "".join(b["text"] for b in blocks if "text" in b)
+        usage = response.get("usage", {})
+        return Completion(
+            text="".join(b["text"] for b in blocks if "text" in b),
+            input_tokens=usage.get("inputTokens"),
+            output_tokens=usage.get("outputTokens"),
+            stop_reason=response.get("stopReason"),
+        )

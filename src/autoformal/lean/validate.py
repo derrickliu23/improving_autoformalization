@@ -40,9 +40,9 @@ class LeanValidator:
         if not _THEOREM.search(code):
             return ["no `theorem` or `lemma` found in the code"]
         if self._server is None:
-            from autoformal.eval.beq import make_repl_config
+            from .environments import repl_config
 
-            self._server = AutoLeanServer(config=self._config or make_repl_config())
+            self._server = AutoLeanServer(config=self._config or repl_config())
         try:
             out = self._server.run(Command(cmd=code), timeout=self.timeout)
         except TimeoutError:

@@ -23,8 +23,9 @@ What the paper leaves open, and what is chosen here:
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Callable, Protocol
 
 from autoformal.models import ChatModel, Message
 
@@ -71,6 +72,8 @@ MAX_ROUNDS = 6  # "up to six iterations"
 
 _ANSWER = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)
 _FENCE = re.compile(r"```(?:lean4?)?[ \t]*\n(.*?)```", re.DOTALL)
+_LEAN_OPEN = re.compile(r"^```lean4?[ \t]*\n", re.MULTILINE)
+_BARE_FENCE = re.compile(r"^```[ \t]*$", re.MULTILINE)
 
 
 class Validator(Protocol):
@@ -78,11 +81,38 @@ class Validator(Protocol):
 
 
 def extract_lean(reply: str) -> str | None:
-    """The Lean code in a model reply: the last fenced block, inside <answer> if there is one."""
+    """The Lean code in a model reply, taken from inside <answer> if there is one.
+
+    The code starts after the last ```lean line. It ends at the last bare ``` line after that, not the
+    first, because models sometimes put a fenced block inside a doc comment in the code. If the reply
+    has no ```lean fence, the last plain ``` block is used.
+    """
     answers = _ANSWER.findall(reply)
     scope = answers[-1] if answers else reply
+    parts = _LEAN_OPEN.split(scope)
+    if len(parts) > 1:
+        body = parts[-1]
+        closes = list(_BARE_FENCE.finditer(body))
+        code = (body[: closes[-1].start()] if closes else body).strip()
+        return code or None
     blocks = _FENCE.findall(scope)
     return blocks[-1].strip() if blocks else None
+
+
+@dataclass
+class Attempt:
+    """One model call and the compile check of its answer."""
+
+    index: int  # 0 = the initial generation, k = the k-th refinement
+    prompt: str  # the user message sent for this attempt (the conversation before it is in earlier attempts)
+    reply: str
+    code: str | None
+    errors: list[str]
+    input_tokens: int | None
+    output_tokens: int | None
+    stop_reason: str | None
+    model_seconds: float
+    validate_seconds: float
 
 
 @dataclass
@@ -93,7 +123,7 @@ class FormalizeResult:
     compiled: bool  # final code compiled without errors
     rounds: int  # refinement calls made (0 = the first attempt compiled, or max_rounds was 0)
     errors: list[str]  # errors of the final code; empty when compiled
-    history: list[dict] = field(default_factory=list)  # every attempt: {"reply", "code", "errors"}
+    history: list[Attempt] = field(default_factory=list)  # every attempt, in order
 
 
 def formalize(
@@ -105,11 +135,13 @@ def formalize(
     context: str | None = None,
     solution: str | None = None,
     max_rounds: int = MAX_ROUNDS,
+    on_attempt: Callable[[Attempt], None] | None = None,
 ) -> FormalizeResult:
     """Formalize one problem with compiler feedback (Algorithm 1, FORMALIZE).
 
     `context` is the category's documentation; `solution` is given for "solve"-type problems so the
-    model can state the verifying theorem. Neither is required.
+    model can state the verifying theorem. Neither is required. `on_attempt` is called with each
+    attempt as soon as it is finished, so callers can log progress before the problem is done.
     """
     prompt = INITIAL_PROMPT.format(
         id=problem_id,
@@ -118,17 +150,29 @@ def formalize(
         solution=SOLUTION_BLOCK.format(solution=solution) if solution else "",
     )
     messages = [Message("user", prompt)]
-    history: list[dict] = []
+    history: list[Attempt] = []
     rounds = 0
 
     while True:
-        reply = model.generate(messages)
-        code = extract_lean(reply)
+        t0 = time.perf_counter()
+        completion = model.generate(messages)
+        t1 = time.perf_counter()
+        code = extract_lean(completion.text)
         errors = validator.validate(code) if code else ["no ```lean code block found in the reply"]
-        history.append({"reply": reply, "code": code, "errors": errors})
+        attempt = Attempt(
+            rounds, messages[-1].content, completion.text, code, errors,
+            completion.input_tokens, completion.output_tokens, completion.stop_reason,
+            t1 - t0, time.perf_counter() - t1,
+        )
+        history.append(attempt)
+        if on_attempt:
+            on_attempt(attempt)
         if not errors or rounds >= max_rounds:
             break
         rounds += 1
-        messages += [Message("assistant", reply), Message("user", REFINEMENT_PROMPT.format(lean_error="\n".join(errors)))]
+        messages += [
+            Message("assistant", completion.text),
+            Message("user", REFINEMENT_PROMPT.format(lean_error="\n".join(errors))),
+        ]
 
     return FormalizeResult(problem_id, model.name, code, not errors, rounds, errors, history)

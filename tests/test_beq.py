@@ -38,9 +38,9 @@ NOT_EQUIVALENT = [
 def server():
     from lean_interact import AutoLeanServer
 
-    from autoformal.eval import make_repl_config
+    from autoformal.lean import repl_config
 
-    srv = AutoLeanServer(config=make_repl_config())
+    srv = AutoLeanServer(config=repl_config())
     yield srv
     srv.kill()  # stop the Lean process explicitly instead of waiting for garbage collection
 
@@ -83,3 +83,18 @@ def test_beql_alpha_rename(server):
     from autoformal.eval import beql
 
     assert beql(NT, "theorem u (m n : ℤ) : m ^ 5 ≠ n ^ 2 + 4", HEADER, server=server)
+
+
+@needs_lean
+def test_beq_plus_on_the_authors_lean_version():
+    from lean_interact import AutoLeanServer
+
+    from autoformal.eval import beq_plus
+    from autoformal.lean import repl_config
+
+    srv = AutoLeanServer(config=repl_config("lean-4.8"))
+    try:
+        assert beq_plus(ALG419, EQUIVALENT[1].values[1], HEADER, server=srv)
+        assert not beq_plus(ALG419, NOT_EQUIVALENT[0].values[1], HEADER, server=srv)
+    finally:
+        srv.kill()

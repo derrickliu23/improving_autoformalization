@@ -1,3 +1,3 @@
-from .indimath import FormalizeResult, extract_lean, formalize
+from .indimath import Attempt, FormalizeResult, extract_lean, formalize
 
-__all__ = ["FormalizeResult", "extract_lean", "formalize"]
+__all__ = ["Attempt", "FormalizeResult", "extract_lean", "formalize"]

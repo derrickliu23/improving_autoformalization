@@ -1,36 +1,35 @@
-"""Run the IndiMathBench FORMALIZE harness over a benchmark and write one JSON line per problem.
+"""Run the IndiMathBench FORMALIZE harness over a benchmark and record everything under a run directory.
 
-    python -m autoformal.run --benchmark indimathbench --model <bedrock model id> --region us-east-1 \\
-        --limit 5 --out results/indimath_test.jsonl
+    python -m autoformal.run --benchmark indimathbench --model <bedrock model id> --region us-east-2 --limit 5
 
-Auth: set AWS_BEARER_TOKEN_BEDROCK (a Bedrock API key) or use normal AWS credentials. Re-running with
-the same --out skips problems already in the file. `--context-dir DIR` supplies per-category
-documentation from `DIR/<category>.md` (category lowercased, non-alphanumerics as `_`, e.g.
-`number_theory.md`); without it the model gets no documentation (the paper's zero-shot setting).
-`--max-rounds 0` turns compiler feedback off.
+Writes to results/<benchmark>_<model>_<timestamp>/ (see autoformal.runlog for the layout): the
+config, a log, every attempt of every problem, and results.jsonl with one summary line per problem.
+Pass `--run-dir` with an existing run's directory to resume it; finished problems are skipped.
 
-Each line holds the final `code` plus `header` and `statement` (the file split the way the loaders
-split reference files), ready for BEq+ and GTED, along with the full attempt `history`.
+Lean: `--lean-env` picks the Lean + Mathlib to compile in (see autoformal.lean.environments).
+Auth: set AWS_BEARER_TOKEN_BEDROCK (a Bedrock API key) or use normal AWS credentials. `--context-dir DIR`
+supplies per-category documentation from `DIR/<category>.md` (category lowercased, non-alphanumerics as
+`_`, e.g. `number_theory.md`); without it the model gets no documentation (the paper's zero-shot
+setting). `--max-rounds 0` turns compiler feedback off.
+
+Each results.jsonl line holds the final `code` plus `header` and `statement` (the file split the way the
+loaders split reference files), ready for BEq+ and GTED.
 """
 
 from __future__ import annotations
 
 import argparse
-import dataclasses
 import json
-import re
+import logging
 from pathlib import Path
 
 from autoformal.benchmarks import BENCHMARKS, load_benchmark
 from autoformal.benchmarks.problem import split_lean_file
-from autoformal.lean import LeanValidator
+from autoformal.lean import DEFAULT_ENV, ENVIRONMENTS, LeanValidator, repl_config
 from autoformal.models import BedrockModel
 from autoformal.prompting import formalize
 from autoformal.prompting.indimath import MAX_ROUNDS
-
-
-def _slug(category: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "_", category.lower()).strip("_")
+from autoformal.runlog import RunLogger, default_run_dir, slug
 
 
 def main() -> None:
@@ -42,33 +41,59 @@ def main() -> None:
     ap.add_argument("--max-tokens", type=int, default=8192)
     ap.add_argument("--temperature", type=float, default=None)
     ap.add_argument("--max-rounds", type=int, default=MAX_ROUNDS)
+    ap.add_argument("--lean-env", choices=list(ENVIRONMENTS), default=DEFAULT_ENV, help="Lean + Mathlib to compile in")
     ap.add_argument("--context-dir", type=Path, default=None)
     ap.add_argument("--limit", type=int, default=None, help="only the first N problems")
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--problem-ids", nargs="+", default=None, metavar="ID", help="only these problems")
+    ap.add_argument("--problem-set", type=Path, default=None, help="JSON file listing problems, e.g. configs/probe_indimathbench.json")
+    ap.add_argument("--run-dir", type=Path, default=None, help="default: results/<benchmark>_<model>_<timestamp>")
     args = ap.parse_args()
 
-    problems = load_benchmark(args.benchmark, split=args.split)[: args.limit]
-    done = set()
-    if args.out.exists():
-        done = {json.loads(line)["problem_id"] for line in args.out.read_text().splitlines() if line.strip()}
-    args.out.parent.mkdir(parents=True, exist_ok=True)
+    run_dir = args.run_dir or default_run_dir(Path("results"), args.benchmark, args.model)
+    log = RunLogger(run_dir)
+    console = logging.StreamHandler()
+    console.setFormatter(logging.Formatter("%(message)s"))
+    logging.getLogger("autoformal").addHandler(console)
+    log.write_config({k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()})
+    print(f"run directory: {run_dir}")
 
+    if args.problem_set:
+        spec = json.loads(args.problem_set.read_text())
+        if spec["benchmark"] != args.benchmark:
+            raise SystemExit(f"{args.problem_set} is for {spec['benchmark']}; pass --benchmark {spec['benchmark']}")
+        args.problem_ids = (args.problem_ids or []) + [p["id"] for p in spec["problems"]]
+    problems = load_benchmark(args.benchmark, split=args.split)
+    if args.problem_ids:
+        by_id = {p.id: p for p in problems}
+        missing = [i for i in args.problem_ids if i not in by_id]
+        if missing:
+            raise SystemExit(f"unknown problem id(s) for {args.benchmark}: {missing}")
+        problems = [by_id[i] for i in args.problem_ids]
+    problems = problems[: args.limit]
+    done = log.done_ids()
     model = BedrockModel(args.model, region=args.region, max_tokens=args.max_tokens, temperature=args.temperature)
-    with LeanValidator() as validator, args.out.open("a") as out:
-        for n, p in enumerate(problems, 1):
+    with LeanValidator(config=repl_config(args.lean_env)) as validator:
+        for p in problems:
             if p.id in done:
                 continue
             ctx = None
             if args.context_dir and p.category:
-                f = args.context_dir / f"{_slug(p.category)}.md"
+                f = args.context_dir / f"{slug(p.category.lower())}.md"
                 ctx = f.read_text() if f.exists() else None
-            r = formalize(p.id, p.informal, model, validator, context=ctx, max_rounds=args.max_rounds)
-            row = dataclasses.asdict(r) | {"problem_id": p.id, "benchmark": p.benchmark}
+            r = formalize(p.id, p.informal, model, validator, context=ctx, max_rounds=args.max_rounds,
+                          on_attempt=lambda a, pid=p.id: log.attempt(pid, a))
+            row = {
+                "problem_id": p.id, "benchmark": p.benchmark, "model": r.model, "code": r.code,
+                "compiled": r.compiled, "rounds": r.rounds, "errors": r.errors,
+                "input_tokens": sum(a.input_tokens or 0 for a in r.history),
+                "output_tokens": sum(a.output_tokens or 0 for a in r.history),
+                "model_seconds": round(sum(a.model_seconds for a in r.history), 2),
+            }
             if r.code:
                 row["header"], row["statement"], row["flags"] = split_lean_file(r.code)
-            out.write(json.dumps(row, ensure_ascii=False) + "\n")
-            out.flush()
-            print(f"[{n}/{len(problems)}] {p.id}: {'compiled' if r.compiled else 'FAILED'} after {r.rounds} refinement(s)")
+            log.result(p.id, row)
+    print(json.dumps(log.summary()))
+    log.close()
 
 
 if __name__ == "__main__":

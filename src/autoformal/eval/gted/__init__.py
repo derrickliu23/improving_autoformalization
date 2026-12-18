@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from autoformal.benchmarks.problem import strip_proof
+from autoformal.lean.environments import DEFAULT_ENV
 
 from .hover import ExtractorPool, HoverProcessor, HoverRewriter
 from .opter import OPTBuilder, OPTSimilarer, mark_freecost_nodes
@@ -54,11 +55,11 @@ def _default_lean_bin() -> str:
     return shutil.which("lean") or str(Path.home() / ".elan" / "bin" / "lean")
 
 
-def _default_project_dir() -> str:
-    """The Lean+Mathlib project BEq+ already uses (built on first use by LeanInteract)."""
-    from autoformal.eval.beq import make_repl_config
+def _default_project_dir(lean_env: str) -> str:
+    """The Lean+Mathlib project of a named environment (built on first use by LeanInteract)."""
+    from autoformal.lean import repl_config
 
-    return str(make_repl_config().working_dir)
+    return str(repl_config(lean_env).working_dir)
 
 
 def _prepare(header: str, statement: str) -> tuple[str, str]:
@@ -86,10 +87,12 @@ class GTEDScorer:
         lean_bin: str | None = None,
         num_workers: int = 2,
         alpha_rename: bool = True,
+        lean_env: str = DEFAULT_ENV,
     ):
+        self.lean_env = lean_env  # named Lean environment (autoformal.lean.environments)
         self.alpha_rename = alpha_rename  # free-cost variable/hypothesis renaming (paper 4.1)
         self._lean = None  # LeanInteract server, started on first use, for NameExtractor
-        self.project_dir = str(project_dir) if project_dir else _default_project_dir()
+        self.project_dir = str(project_dir) if project_dir else _default_project_dir(lean_env)
         self.lean_bin = lean_bin or _default_lean_bin()
         self.num_workers = num_workers
         self._pool: ExtractorPool | None = None
@@ -104,10 +107,10 @@ class GTEDScorer:
         from lean_interact import AutoLeanServer, Command
         from lean_interact.interface import CommandResponse
 
-        from autoformal.eval.beq import make_repl_config
+        from autoformal.lean import repl_config
 
         if self._lean is None:
-            self._lean = AutoLeanServer(config=make_repl_config())
+            self._lean = AutoLeanServer(config=repl_config(self.lean_env))
         out = self._lean.run(Command(cmd=code), timeout=120)
         infos = [{"data": m.data} for m in out.messages if m.severity == "info"] if isinstance(out, CommandResponse) else []
         return {"infos": infos}
@@ -180,7 +183,8 @@ def gted_similarity(
     project_dir: str | Path | None = None,
     num_workers: int = 1,
     alpha_rename: bool = True,
+    lean_env: str = DEFAULT_ENV,
 ) -> GTEDResult:
     """One-shot GTED. Starts and stops its own Lean servers, so use `GTEDScorer` for batches."""
-    with GTEDScorer(project_dir=project_dir, num_workers=num_workers, alpha_rename=alpha_rename) as scorer:
+    with GTEDScorer(project_dir=project_dir, num_workers=num_workers, alpha_rename=alpha_rename, lean_env=lean_env) as scorer:
         return scorer.similarity(ref_header, ref_statement, pred_header, pred_statement)

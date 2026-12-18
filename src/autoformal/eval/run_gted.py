@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 from autoformal.eval.gted import GTEDError, gted_similarity
+from autoformal.lean import DEFAULT_ENV, ENVIRONMENTS
 
 DEFAULT_HEADER = "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 400000\n\nopen BigOperators Real Nat Rat Finset\n"
 
@@ -28,6 +29,7 @@ def main() -> int:
     parser.add_argument("--file-b", type=Path, help="read the prediction statement from a file")
     parser.add_argument("--header", default=DEFAULT_HEADER, help="Lean header shared by both (imports, opens)")
     parser.add_argument("--no-alpha-rename", action="store_true", help="make variable/hypothesis renaming cost edits")
+    parser.add_argument("--lean-env", choices=list(ENVIRONMENTS), default=DEFAULT_ENV, help="Lean + Mathlib environment")
     parser.add_argument("--project-dir", type=Path, help="Lean+Mathlib project (default: the one BEq+ uses)")
     args = parser.parse_args()
 
@@ -40,7 +42,8 @@ def main() -> int:
         parser.error("give exactly two statements (as arguments and/or via --file-a/--file-b)")
 
     try:
-        r = gted_similarity(args.header, texts[0], args.header, texts[1], project_dir=args.project_dir, alpha_rename=not args.no_alpha_rename)
+        r = gted_similarity(args.header, texts[0], args.header, texts[1], project_dir=args.project_dir, alpha_rename=not args.no_alpha_rename,
+                            lean_env=args.lean_env)
     except GTEDError as e:
         print(f"GTED failed: {e}", file=sys.stderr)
         return 1

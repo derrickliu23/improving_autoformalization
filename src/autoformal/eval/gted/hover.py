@@ -5,15 +5,18 @@ Evaluation Metric for Statement Autoformalization", arXiv:2507.07399),
 https://github.com/XiaoyangLiu-sjtu/GTED at commit 1917a86, Apache License 2.0
 (see LICENSE in this directory).
 
-Modifications: `sys.exit`/`print` replaced by exceptions/logging, so failures reach the caller.
+Modifications: `sys.exit`/`print` replaced by exceptions/logging, so failures reach the caller; the server
+is started with `lake env lean --server` instead of `lean --server` (needed for Lean 4.22).
 """
 import logging
 import re
+import shutil
 import time
 import json
 import queue
 import threading
 import subprocess
+from pathlib import Path
 from tqdm import tqdm
 import concurrent.futures
 from typing import Any, Dict, List, Optional
@@ -71,7 +74,9 @@ class HoverExtractor:
         """Launches the Lean server as a subprocess."""
         try:
             self.proc = subprocess.Popen(
-                [self.lean_bin, "--server"],
+                # Through `lake env`, so Lake sets LEAN_PATH to find Mathlib. A bare `lean --server` finds it on
+                # Lean 4.8 but not on 4.22 (the server then returns no hover information).
+                [shutil.which("lake") or str(Path.home() / ".elan" / "bin" / "lake"), "env", self.lean_bin, "--server"],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,

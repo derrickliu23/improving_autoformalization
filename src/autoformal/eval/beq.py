@@ -8,8 +8,8 @@ This is a port of the reference implementation, which ships as an example
 script in the LeanInteract repository (`examples/beq_plus.py`, MIT license,
 https://github.com/augustepoiroux/LeanInteract) rather than as a library
 function. The proof-search logic is unchanged. Changes from the original:
-  * the Lean project/version comes from `make_repl_config` (default v4.8.0, the
-    version the metric was validated on);
+  * the Lean project/version comes from `autoformal.lean.repl_config` (default `lean-4.22`;
+    the BEq+ authors validated on `lean-4.8`, also available);
   * an already-running `AutoLeanServer` can be passed in, so a batch of checks
     does not boot Lean and import Mathlib once per pair;
   * output goes through `rich` only when `verbose=True`.
@@ -32,7 +32,6 @@ from lean_interact.interface import (
     Pos,
     message_intersects_code,
 )
-from lean_interact.project import TempRequireProject
 from lean_interact.utils import (
     clean_last_theorem_string,
     indent_code,
@@ -41,17 +40,13 @@ from lean_interact.utils import (
 from rich.console import Console
 from rich.syntax import Syntax
 
+from autoformal.lean.environments import repl_config as default_repl_config
+
 if TYPE_CHECKING:
     from autoformal.benchmarks import Problem
 
 console = Console()
 DEFAULT_TIMEOUT = 60
-DEFAULT_LEAN_VERSION = "v4.8.0"
-
-
-def make_repl_config(lean_version: str = DEFAULT_LEAN_VERSION, verbose: bool = False) -> LeanREPLConfig:
-    """Lean + Mathlib project used by the metric. The first call downloads and builds Mathlib."""
-    return LeanREPLConfig(project=TempRequireProject(lean_version=lean_version, require="mathlib"), verbose=verbose)
 
 
 def extract_exact_proof(lean_output: CommandResponse, proof_start_line: int | None = None) -> str | None:
@@ -107,7 +102,7 @@ def _open_context(
     repl_config: LeanREPLConfig | None, server: AutoLeanServer | None, src_header: str
 ) -> tuple[AutoLeanServer, int]:
     if server is None:
-        server = AutoLeanServer(config=repl_config or make_repl_config())
+        server = AutoLeanServer(config=repl_config or default_repl_config())
     context_run = server.run(Command(cmd=src_header), add_to_session_cache=True)
     if not isinstance(context_run, CommandResponse):
         raise RuntimeError(f"Lean could not process the header: {context_run}")
@@ -182,7 +177,7 @@ def beq_plus(
     Args:
         formalization_1, formalization_2: theorem statements, with or without a trailing `:=`.
         src_header: Lean header (imports, `open`s) shared by both.
-        repl_config: Lean project to run in; defaults to `make_repl_config()`.
+        repl_config: Lean project to run in; defaults to the default Lean environment.
         timeout_per_proof: seconds allowed per proof attempt.
         server: reuse a running server instead of starting one for this call.
 

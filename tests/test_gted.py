@@ -73,3 +73,11 @@ def test_non_typechecking_statement_is_still_scored(scorer):
     results = scorer.similarities([(HEADER, REF, HEADER, REF), (HEADER, REF, HEADER, broken)])
     assert results[0].similarity == 1.0
     assert results[1] is not None and results[1].similarity < 0.5
+
+
+@needs_lean
+def test_works_on_the_older_lean_version():
+    """The default is Lean 4.22 (which needs `lake env` for the hover server); this checks 4.8 still works."""
+    with GTEDScorer(num_workers=1, lean_env="lean-4.8") as s:
+        assert s.similarity(HEADER, REF, HEADER, REF).similarity == 1.0
+        assert s.similarity(HEADER, REF, HEADER, RENAMED).similarity > 0.9

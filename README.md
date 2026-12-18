@@ -91,11 +91,29 @@ export AWS_REGION=us-east-1
     --limit 5 --out results/indimath_test.jsonl
 ```
 
-Each output line has the final `code`, its `header`/`statement` split (the shape BEq+ and GTED take),
-whether it compiled, the number of refinements and every attempt. Re-running resumes. `--max-rounds 0`
-turns feedback off; `--context-dir` adds per-category Mathlib documentation (the paper's step 1,
-which this repo does not generate). The compile check cannot catch every bad name: in a plain Lean
-file an unknown lowercase identifier is auto-bound as a variable and compiles.
+Every run gets its own directory, `results/<benchmark>_<model>_<timestamp>/` (gitignored):
+
+```
+config.json      settings and environment (git commit, package versions)
+run.log          human-readable log
+results.jsonl    one line per finished problem: final code, its header/statement split (the shape BEq+
+                 and GTED take), compiled?, refinements used, token counts
+summary.json     compile rate, mean refinements, total tokens and model time so far
+problems/<id>/   attempt_<k>.json (prompt, raw reply, extracted code, compiler errors, tokens, timings)
+                 and attempt_<k>.lean for every attempt, plus result.json
+```
+
+`configs/probe_indimathbench.json` lists three IndiMathBench problems (short, medium, long) for quick
+end-to-end checks; use it with `--problem-set configs/probe_indimathbench.json` (or pick problems with
+`--problem-ids`). `configs/indimathbench_compiling_references.json` is the 303 usable problems whose
+reference formalization compiles in `lean-4.22` (the 5 that do not are listed under `excluded` with
+their first error); use it for full runs and for BEq+/GTED, which need a compiling reference.
+
+To resume an interrupted run, pass `--run-dir` with its directory; finished problems are skipped, and
+a different model or settings are refused. `--max-rounds 0` turns feedback off; `--context-dir` adds
+per-category Mathlib documentation (the paper's step 1, which this repo does not generate). The compile
+check cannot catch every bad name: in a plain Lean file an unknown lowercase identifier is auto-bound
+as a variable and compiles.
 
 ## Testing
 
@@ -121,8 +139,13 @@ AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py tests/test_gted.py   
   alpha-conversion; `alpha_rename=False` or `--no-alpha-rename` turns it off). GTED's released code
   has this disabled, and its `mark_freecost_nodes` has a bug that stops it from working even when
   enabled; ours fixes that. It is still a heuristic: `x + y` vs `y + x` scores as different.
-- BEq+ uses Lean `v4.8.0` by default (`autoformal.eval.beq.DEFAULT_LEAN_VERSION`), the
-  version the metric was validated on. Statements that need a newer Mathlib may not typecheck.
+- Lean environments are named in `autoformal/lean/environments.py`. `lean-4.22` (the default for everything) is the
+  IndiMathBench paper's setup (appendix C): Lean 4.22, Mathlib commit `f858fcc3...` (whose own
+  toolchain is `v4.22.0-rc3`). `lean-4.8` is Lean `v4.8.0`, which the BEq+ authors validated on; most
+  IndiMathBench references do not compile there (Mathlib is too old). Pick one with `--lean-env`.
+  Nothing needs installing by hand: the first use of an environment downloads the toolchain, clones
+  Mathlib at the pinned commit and fetches its prebuilt cache (about 5 minutes and 8 GB for
+  `lean-4.22`), cached inside the venv. Later runs start in seconds.
 
 ## Repository layout
 
@@ -135,7 +158,7 @@ final_project/
 │   ├── lean/                 # done: LeanValidator (compile a file, return errors)
 │   ├── eval/                 # BEq+/BEqL (beq.py), GTED (gted/), CLIs run_beq/run_gted; planned: compilation rate
 │   └── run.py                # done: run the harness over a benchmark, write JSONL
-├── configs/                  # planned: one YAML per experiment
+├── configs/                  # problem sets (probe_indimathbench.json); planned: one config per experiment
 ├── tests/
 ├── data/                     # downloaded benchmarks (gitignored)
 └── results/                  # run outputs (gitignored)

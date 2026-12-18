@@ -1,0 +1,10 @@
+{
+  "name": "probe_indimathbench",
+  "benchmark": "indimathbench",
+  "description": "Three IndiMathBench problems for quick end-to-end checks of the harness and metrics. Picked by length of the reference formalization (10th percentile, median, 90th percentile), which is a rough proxy for difficulty.",
+  "problems": [
+    {"id": "rmo_2012.2_2", "category": "Number Theory", "reference_chars": 121, "note": "short divisibility statement"},
+    {"id": "rmo_2004_2", "category": "Geometry", "reference_chars": 294, "note": "mid-sized word problem (numbers on a cube)"},
+    {"id": "inmo_2024_1", "category": "Geometry", "reference_chars": 957, "note": "long geometry problem; reference has helper definitions (aux_defs flag)"}
+  ]
+}

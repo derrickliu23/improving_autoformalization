@@ -15,8 +15,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from autoformal.eval import beq_plus, beql, make_repl_config
-from autoformal.eval.beq import DEFAULT_LEAN_VERSION, DEFAULT_TIMEOUT
+from autoformal.eval import beq_plus, beql
+from autoformal.eval.beq import DEFAULT_TIMEOUT
+from autoformal.lean import DEFAULT_ENV, ENVIRONMENTS, repl_config
 
 DEFAULT_HEADER = "import Mathlib\nimport Aesop\n\nset_option maxHeartbeats 400000\n\nopen BigOperators Real Nat Rat Finset\n"
 
@@ -28,7 +29,7 @@ def main() -> int:
     parser.add_argument("--file-b", type=Path, help="read the second statement from a file")
     parser.add_argument("--header", default=DEFAULT_HEADER, help="Lean header shared by both (imports, opens)")
     parser.add_argument("--metric", choices=["beq_plus", "beql"], default="beq_plus")
-    parser.add_argument("--lean-version", default=DEFAULT_LEAN_VERSION)
+    parser.add_argument("--lean-env", choices=list(ENVIRONMENTS), default=DEFAULT_ENV, help="Lean + Mathlib environment")
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help="seconds per proof attempt")
     args = parser.parse_args()
 
@@ -43,7 +44,7 @@ def main() -> int:
     metric = beq_plus if args.metric == "beq_plus" else beql
     equivalent = metric(
         texts[0], texts[1], args.header,
-        repl_config=make_repl_config(args.lean_version),
+        repl_config=repl_config(args.lean_env),
         timeout_per_proof=args.timeout,
         verbose=True,
     )
