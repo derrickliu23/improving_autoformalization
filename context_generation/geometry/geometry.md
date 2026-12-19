@@ -57,15 +57,31 @@ If you want minimal imports (all paths verified to exist):
 
 ### 1.2 Standard header (copy this)
 
+State every problem in a GENERAL Euclidean affine space: points are `A B C : P`, vectors live in `V`, and NO
+dimension is fixed. This is the preferred form, because the problems are meant to be stated in a general Euclidean
+setting. The two types are declared once with a `variable` block; `variable` lines (and `open`, `noncomputable section`)
+are allowed before the theorem.
+
 ```lean
 import Mathlib
 
-open EuclideanGeometry                       -- ∠, ∡, Sphere, Cospherical, orthogonalProjection, reflection, ...
-open scoped Real RealInnerProductSpace Affine -- π ; ⟪x, y⟫ ; ∥  (parallel)
+noncomputable section
+open Real EuclideanGeometry   -- π ; ∠, ∡, Sphere, Cospherical, orthogonalProjection, reflection, ...
+open scoped Affine            -- ∥  (parallel)
 
-/-- The Euclidean plane ℝ². Use THIS (L2 distance), never `ℝ × ℝ` (that has the sup metric!). -/
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
+
+-- "Let ABC be a triangle, `D` a point of segment `BC`..." : points are `P`, nothing else is assumed.
+theorem header_demo (A B C : P) (h : ¬ Collinear ℝ {A, B, C}) : ∠ B A C < π := by
+  sorry
 ```
+
+Add dimension-2 hypotheses to a single statement ONLY when the problem genuinely needs the plane (oriented angles
+`∡`, "the plane is divided into regions", a count of intersection points, ...), as extra instance arguments of that
+theorem: `[Fact (Module.finrank ℝ V = 2)]`, and additionally `[Module.Oriented ℝ V (Fin 2)]` for oriented angles
+(example 3.6). Never replace `P` by a concrete space such as `EuclideanSpace ℝ (Fin 2)` or `ℂ`: that is a different,
+weaker statement. If a problem mentions a point called `P`, rename that point (`P₁`, `P'`), since `P` is the type.
 
 ### 1.3 Notation and the namespace/scope each one needs
 
@@ -80,7 +96,7 @@ abbrev Pt := EuclideanSpace ℝ (Fin 2)
 | `[A -[ℝ] B]` | `segment ℝ A B` (closed segment as a `Set`) | `open scoped Convex` |
 | `A -ᵥ B`, `v +ᵥ A` | vector from `B` to `A`; translate a point by a vector | global (for `EuclideanSpace`/`ℂ`, `-ᵥ` is just `-`) |
 | `X ≅ Y` (`Congruent`), `X ∼ Y` (`Similar`) | congruence/similarity of indexed families of points | `open scoped Congruent` / `open scoped Similar` |
-| `!₂[x, y]` | a point of `EuclideanSpace ℝ (Fin 2)` | global (needs PiL2 import) |
+| `!₂[x, y]` | a point of `EuclideanSpace ℝ (Fin 2)` (only for problems given in coordinates, see 2.9) | global (needs PiL2 import) |
 | `Sᶜ`, `Kᗮ`, `U ⟂ V` | complement; orthogonal complement of submodule; submodules orthogonal | `ᗮ` and `⟂` global |
 | `s.IsTangentAt p l`, `T.circumcenter`, ... | dot-notation, no `open` needed | — |
 
@@ -93,23 +109,20 @@ vectors, the latter for points) and the name becomes ambiguous. Use the `∠` no
 
 ### 2.0 The type setup (the single most important thing)
 
-A "Euclidean plane" is any pair of types `V` (vectors) and `P` (points) with
-```lean
-variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
+A general Euclidean affine space is a pair of types `V` (vectors) and `P` (points), declared once in a `variable` block (see 1.2):
+```text
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
 ```
-Every angle/circle/triangle definition below is stated for such `V`, `P` (V is inferred from P automatically).
-For the plane take `P := EuclideanSpace ℝ (Fin 2)` (then `V = P`), or `P := ℂ`.
-For statements that need dimension 2 add `[Fact (Module.finrank ℝ V = 2)]`; oriented angles additionally need
-`[Module.Oriented ℝ V (Fin 2)]`. For plain statements in `Pt` you need neither: using `Pt` already fixes the plane.
-
-Coordinates: for `A : Pt`, `A 0` and `A 1` are the two real coordinates; build points with `!₂[x, y]`.
-`EuclideanSpace.dist_eq : dist x y = √(∑ i, dist (x i) (y i) ^ 2)`.
-In current Mathlib `EuclideanSpace ℝ (Fin 2)` is `WithLp 2 (Fin 2 → ℝ)`, a structure wrapper:
-to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!₂[f 0, f 1]`.
+Points are written `A B C : P` and vectors are elements of `V` (`A -ᵥ B : V`); `V` is inferred from `P` automatically.
+No dimension is fixed: this is the default and preferred setting for every problem. Every angle/circle/triangle
+definition below is stated for such `V`, `P`. Only when the problem genuinely needs dimension 2 add, as extra
+hypotheses of that theorem, `[Fact (Module.finrank ℝ V = 2)]` (and `[Module.Oriented ℝ V (Fin 2)]` for oriented
+angles `∡`, rotations, `areaForm`); never swap `P` for a concrete plane.
+`MeasureTheory.volume` does not exist on a generic `P` (no measure), so express areas with side lengths and `Real.sin` of an angle (2.1, 2.9).
 
 ### 2.1 Cookbook: sample phrase  ->  Lean
 
-(Write `A B C ... : Pt`; every hypothesis below is a Lean `Prop`.)
+(Write `A B C ... : P` with the `variable` block of 1.2; every hypothesis below is a Lean `Prop`.)
 
 | Informal | Lean |
 |---|---|
@@ -124,7 +137,7 @@ to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!�
 | `D` on side `BC` with `BD = 3 DC` | `D = AffineMap.lineMap B C (3/4 : ℝ)` (since `lineMap B C t = B + t • (C - B)`), or `Sbtw ℝ B D C ∧ dist B D = 3 * dist D C` |
 | `D` on line `BC` (anywhere) | `D ∈ line[ℝ, B, C]`  (or `Collinear ℝ {B, C, D}`) |
 | `P` on line `AB` beyond `A` | `Sbtw ℝ B A P` (A strictly between B and P) |
-| `A, B, C` collinear / not collinear | `Collinear ℝ ({A, B, C} : Set Pt)` / `¬ Collinear ℝ ({A, B, C} : Set Pt)` |
+| `A, B, C` collinear / not collinear | `Collinear ℝ ({A, B, C} : Set P)` / `¬ Collinear ℝ ({A, B, C} : Set P)` |
 | `ABC` is a (non-degenerate) triangle | `AffineIndependent ℝ ![A, B, C]`  (equivalently `¬ Collinear ℝ {A, B, C}`) |
 | lines `AB` and `CD` meet at `S` | `S ∈ line[ℝ, A, B] ∧ S ∈ line[ℝ, C, D]` (segments: `Wbtw ℝ A S B ∧ Wbtw ℝ C S D`) |
 | three lines concurrent | `∃ X, X ∈ l₁ ∧ X ∈ l₂ ∧ X ∈ l₃` |
@@ -142,7 +155,7 @@ to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!�
 | `B'` is the reflection of `B` in line `AD` | `midpoint ℝ B B' ∈ line[ℝ, A, D] ∧ inner ℝ (B' -ᵥ B) (D -ᵥ A) = 0` (bundled: `EuclideanGeometry.reflection line[ℝ, A, D] B`) |
 | `P` is the reflection of `Q` in point `M` | `M = midpoint ℝ P Q` (or `Equiv.pointReflection M Q = P`) |
 | isosceles with apex `P` | `dist P A = dist P B` |
-| equilateral `ABC` | `dist A B = dist B C ∧ dist B C = dist C A`, or `T.Equilateral` for a `T : Affine.Triangle ℝ Pt` |
+| equilateral `ABC` | `dist A B = dist B C ∧ dist B C = dist C A`, or `T.Equilateral` for a `T : Affine.Triangle ℝ P` |
 | right triangle, right angle at `B` | `∠ A B C = π / 2` |
 | acute / obtuse triangle | all three `∠ ... < π / 2` / some `∠ ... > π / 2` |
 | `P`, `Q` strictly on the same side of line `AC` | `(line[ℝ, A, C]).SSameSide P Q` |
@@ -150,19 +163,19 @@ to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!�
 | `P` inside triangle `ABC` | `P ∈ interior (convexHull ℝ {A, B, C})` |
 | convex quadrilateral `ABCD` | each side-line has the other two vertices strictly on one side: `(line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧ (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C` |
 | convex hexagon/pentagon | same idea for each side; or `ConvexIndependent ℝ ![A, B, C, D, E, F]` (no vertex in the hull of the others; says nothing about vertex ORDER) |
-| circle with centre `O` radius `r` | `s : EuclideanGeometry.Sphere Pt` with `s.center = O`, `s.radius = r`; or just `dist X O = r`; or `Metric.sphere O r` |
-| `X` lies on circle `Γ` | `X ∈ Γ` (for `Γ : Sphere Pt`) |
-| `A, B, C, D` concyclic | `Cospherical ({A, B, C, D} : Set Pt)` (in the plane this is concyclic) |
-| `ABCD` inscribed in a circle with centre `O` | `∃ r, dist A O = r ∧ dist B O = r ∧ dist C O = r ∧ dist D O = r`, or `∃ Γ : Sphere Pt, Γ.center = O ∧ A ∈ Γ ∧ B ∈ Γ ∧ ...` |
-| circumcircle `Γ` of triangle `ABC` | `Γ = T.circumsphere` with `T : Affine.Triangle ℝ Pt` (or just hypotheses `A ∈ Γ`, `B ∈ Γ`, `C ∈ Γ`) |
+| circle with centre `O` radius `r` | `s : EuclideanGeometry.Sphere P` with `s.center = O`, `s.radius = r`; or just `dist X O = r`; or `Metric.sphere O r` |
+| `X` lies on circle `Γ` | `X ∈ Γ` (for `Γ : Sphere P`) |
+| `A, B, C, D` concyclic | `Cospherical ({A, B, C, D} : Set P)` (in the plane this is concyclic) |
+| `ABCD` inscribed in a circle with centre `O` | `∃ r, dist A O = r ∧ dist B O = r ∧ dist C O = r ∧ dist D O = r`, or `∃ Γ : Sphere P, Γ.center = O ∧ A ∈ Γ ∧ B ∈ Γ ∧ ...` |
+| circumcircle `Γ` of triangle `ABC` | `Γ = T.circumsphere` with `T : Affine.Triangle ℝ P` (or just hypotheses `A ∈ Γ`, `B ∈ Γ`, `C ∈ Γ`) |
 | `O` circumcentre | `O = T.circumcenter`;  circumradius `R = T.circumradius` |
 | incircle / incentre / inradius | `T.insphere`, `T.incenter`, `T.inradius` |
 | excentre / exradius opposite vertex `i` | `T.excenter {i}`, `T.exradius {i}` (`i : Fin 3`; `{i}` is a `Finset (Fin 3)`) |
 | orthocentre | `Affine.Triangle.orthocenter T` (defined in namespace `Affine.Triangle`, not `Affine.Simplex`; use the explicit name, especially when `T` is an anonymous-constructor expression) |
 | centroid | `Finset.univ.centroid ℝ T.points` |
-| `H` is the orthocentre (loose points) | `H = Affine.Triangle.orthocenter (⟨![A, B, C], h⟩ : Affine.Triangle ℝ Pt)` where `h : AffineIndependent ℝ ![A, B, C]` |
+| `H` is the orthocentre (loose points) | `H = Affine.Triangle.orthocenter (⟨![A, B, C], h⟩ : Affine.Triangle ℝ P)` where `h : AffineIndependent ℝ ![A, B, C]` |
 | `AB` is a diameter of `Γ` | `Γ.IsDiameter A B` |
-| line `ℓ` tangent to `Γ` at `T` | `Γ.IsTangentAt T ℓ` with `ℓ : AffineSubspace ℝ Pt` (e.g. `line[ℝ, T, X]`) |
+| line `ℓ` tangent to `Γ` at `T` | `Γ.IsTangentAt T ℓ` with `ℓ : AffineSubspace ℝ P` (e.g. `line[ℝ, T, X]`) |
 | incircle touches `BC` at `K` | `T.insphere.IsTangentAt K line[ℝ, B, C]` (touch point is `T.touchpoint ∅ 0` for side opposite vertex 0) |
 | circles `Γ`, `Σ` externally / internally tangent | `Γ.IsExtTangent Σ'` / `Γ.IsIntTangent Σ'` (`Γ₁ Γ₂` names; see pitfalls on `Σ`) |
 | circles touch at `X` | `Γ.IsExtTangentAt Σ' X`, `Γ.IsIntTangentAt Σ' X` |
@@ -173,8 +186,8 @@ to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!�
 | circle `Γ` inside triangle touching `AB` and `AC` | `Γ.IsTangent line[ℝ, A, B] ∧ Γ.IsTangent line[ℝ, A, C]` plus an "inside" condition, e.g. `Γ.center ∈ interior (convexHull ℝ {A, B, C})` |
 | `a, b, c` sides of triangle | `a = dist B C`, `b = dist C A`, `c = dist A B` |
 | perimeter | `dist A B + dist B C + dist C A` |
-| area of triangle `ABC` | `(MeasureTheory.volume (convexHull ℝ ({A, B, C} : Set Pt))).toReal`, or `1/2 * dist A B * dist A C * Real.sin (∠ B A C)`, or shoelace in coordinates |
-| area of a convex quadrilateral | `MeasureTheory.volume (convexHull ℝ ({A, B, C, D} : Set Pt))` (ENNReal) |
+| area of triangle `ABC` | `1/2 * dist A B * dist A C * Real.sin (∠ B A C)` (works in generic `P`); `volume`/shoelace only for the concrete coordinate plane (2.9) |
+| area of a convex quadrilateral | sum of the two triangle areas cut by a diagonal (formula above); `MeasureTheory.volume (convexHull ...)` only in the concrete coordinate plane (2.9) |
 | triangles `ABC`, `DEF` similar | `Similar ![A, B, C] ![D, E, F]` (`open scoped Similar` gives `![A,B,C] ∼ ![D,E,F]`) |
 | triangles congruent | `Congruent ![A, B, C] ![D, E, F]` (notation `≅` after `open scoped Congruent`) |
 | rotation by angle `θ` about `O` | `o.rotation θ` on vectors (needs orientation `o`); `(o.rotation θ (A -ᵥ O)) +ᵥ O` |
@@ -211,7 +224,7 @@ to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!�
 * `AffineSubspace.Parallel` (`∥`, scoped in `Affine`): `s₁ ∥ s₂ ↔ ∃ v, s₂ = s₁.map (constVAdd ℝ P v)`.
   `Parallel.symm`, `Parallel.trans`, `Parallel.refl`, `Parallel.direction_eq`,
   `affineSpan_pair_parallel_iff_vectorSpan_eq : line[k, p₁, p₂] ∥ line[k, p₃, p₄] ↔ vectorSpan k {p₁, p₂} = vectorSpan k {p₃, p₄}`.
-* A line in the plane: `l : AffineSubspace ℝ Pt` with `Module.finrank ℝ l.direction = 1`.
+* A line: `l : AffineSubspace ℝ P` with `Module.finrank ℝ l.direction = 1` (add `[Fact (Module.finrank ℝ V = 2)]` if the lines must lie in a plane).
 * `AffineSubspace.perpBisector p₁ p₂` (perpendicular bisector as a subspace):
   `mem_perpBisector_iff_dist_eq : c ∈ perpBisector p₁ p₂ ↔ dist c p₁ = dist c p₂`,
   `mem_perpBisector_iff_inner_eq_zero`, `midpoint_mem_perpBisector`, `direction_perpBisector`, `perpBisector_comm`.
@@ -219,8 +232,8 @@ to turn a function `f : Fin 2 → ℝ` into a point use `WithLp.toLp 2 f` or `!�
 * `EuclideanGeometry.orthogonalProjection (s : AffineSubspace ℝ P) : P →ᴬ[ℝ] s` (foot of perpendicular),
   `orthogonalProjection_mem`, `vsub_orthogonalProjection_mem_direction_orthogonal`, `dist_orthogonalProjection_eq_infDist`;
   `EuclideanGeometry.reflection s : P ≃ᵃⁱ[ℝ] P`, `reflection_apply`, `reflection_reflection`, `dist_reflection`,
-  `reflection_eq_self_iff`. Both need `[Nonempty s] [s.direction.HasOrthogonalProjection]` (automatic in `Pt` for
-  finite-dimensional subspaces; if instance search fails supply `haveI : Nonempty line[ℝ, A, D] := ...` or use the
+  `reflection_eq_self_iff`. Both need `[Nonempty s] [s.direction.HasOrthogonalProjection]` (NOT automatic for a generic `P`
+  unless `V` is finite-dimensional/complete; if instance search fails supply `haveI : Nonempty line[ℝ, A, D] := ...` or use the
   characterization in the cookbook).
 * `AffineSubspace.signedInfDist` (signed distance to a subspace); `Affine.Simplex.signedInfDist` (trilinear coordinates).
 
@@ -326,10 +339,10 @@ structure Affine.Simplex (k P) (n : ℕ) where        -- n+1 affinely independen
   independent : AffineIndependent k points
 abbrev Affine.Triangle (k P) := Affine.Simplex k P 2   -- vertices T.points 0, T.points 1, T.points 2
 ```
-Construct from three loose points: `(⟨![A, B, C], h⟩ : Affine.Triangle ℝ Pt)` with `h : AffineIndependent ℝ ![A, B, C]`.
+Construct from three loose points: `(⟨![A, B, C], h⟩ : Affine.Triangle ℝ P)` with `h : AffineIndependent ℝ ![A, B, C]`.
 Vertices are `T.points 0 = A`, `T.points 1 = B`, `T.points 2 = C`.
 
-Everything below is called with dot notation on `T : Affine.Triangle ℝ Pt` (namespace `Affine.Simplex`; all take `ℝ`):
+Everything below is called with dot notation on `T : Affine.Triangle ℝ P` (namespace `Affine.Simplex`; all take `ℝ`):
 
 | Object | Lean | Notes |
 |---|---|---|
@@ -365,15 +378,31 @@ Side lengths: `a = dist (T.points 1) (T.points 2)` (opposite vertex 0), `b = dis
   Use with `![A, B, C]`. Lemmas `Similar.refl/symm/trans`, `Congruent.similar`, `similar_iff_exists_pairwise_edist_eq`.
 * `Congruent`/`Similar` are about the correspondence `A↔D, B↔E, C↔F` in the order given.
 
-### 2.9 Area, volume, coordinates, complex plane
+### 2.9 Area, signed area, and the concrete coordinate plane (only if a problem is given in coordinates)
 
-* Lebesgue measure: `MeasureTheory.volume : Measure Pt` (instance for finite-dimensional inner product spaces); value in `ENNReal`.
+* Areas in generic `P`: `1/2 * dist A B * dist A C * Real.sin (∠ B A C)` for a triangle; polygons by cutting into triangles.
+  Signed area in an oriented plane (extra hypotheses `[Fact (Module.finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)]`):
+  `Orientation.areaForm o x y` (`(o.areaForm (B -ᵥ A) (C -ᵥ A)) / 2` = signed area of `ABC`).
+* Only if a problem is GIVEN in coordinates (points like `(3, 4)`, a curve `y = x^2`, ...) is the concrete plane appropriate.
+  Then use `EuclideanSpace ℝ (Fin 2)` (L2 distance), never `ℝ × ℝ` (sup metric). For `A : EuclideanSpace ℝ (Fin 2)`,
+  `A 0`, `A 1` are the coordinates, points are built with `!₂[x, y]` (= `WithLp.toLp 2 ![x, y]`), and
+  `EuclideanSpace.dist_eq : dist x y = √(∑ i, dist (x i) (y i) ^ 2)`. Lebesgue measure `MeasureTheory.volume` exists on it
+  (value in `ENNReal`; `.toReal` for a real number), so a convex polygon has area `volume (convexHull ℝ vertices)`;
+  shoelace: `|(A 0 * B 1 - B 0 * A 1) + (B 0 * C 1 - C 0 * B 1) + (C 0 * A 1 - A 0 * C 1)| / 2`.
   `EuclideanSpace.volume_ball`, `InnerProductSpace.volume_ball`, `EuclideanSpace.volume_preserving_measurableEquiv`.
-  Area of a (convex) polygon: `MeasureTheory.volume (convexHull ℝ vertices)`; `(…).toReal` for a real number.
-* Signed area via an oriented plane: `Orientation.areaForm o x y` (`(o.areaForm (B -ᵥ A) (C -ᵥ A)) / 2` = signed area of `ABC`).
-* Shoelace in `Pt`: `|(A 0 * B 1 - B 0 * A 1) + (B 0 * C 1 - C 0 * B 1) + (C 0 * A 1 - A 0 * C 1)| / 2`.
-* Complex plane `ℂ` is also a Euclidean plane: `dist z w = ‖z - w‖`, `∠ z w u` works directly, `Complex.arg`, `Complex.exp`,
-  `Complex.I`, `Complex.abs` is `‖·‖`; regular polygons: `Complex.isPrimitiveRoot_exp`, `Complex.exp (2 * π * Complex.I * k / n)`.
+  The complex plane `ℂ` is likewise a concrete plane (`dist z w = ‖z - w‖`, `∠ z w u` works, `Complex.exp`, `Complex.I`);
+  use it only for statements phrased with complex numbers.
+
+```lean
+import Mathlib
+
+open MeasureTheory
+
+-- Coordinates only: the triangle with vertices (0,0), (4,0), (0,3) has area 6.
+theorem ex_coordinate_area :
+    volume (convexHull ℝ ({!₂[0, 0], !₂[4, 0], !₂[0, 3]} : Set (EuclideanSpace ℝ (Fin 2)))) = 6 := by
+  sorry
+```
 
 ### 2.10 Support for counting / number-theory style geometry questions
 
@@ -385,37 +414,36 @@ Side lengths: `a = dist (T.points 1) (T.points 2)` (opposite vertex 0), `b = dis
 
 ## 3. Minimal Usage Examples
 
-All blocks are complete files (they compile modulo `sorry`, which marks the omitted proofs). All statements are
-illustrative and are NOT the sample problems. Each shows a different formalization idiom.
+All blocks are complete files (they compile modulo `sorry`, which marks the omitted proofs). Every block uses the same
+generic header from 1.2: `variable {V : Type*} {P : Type*} ...`, points `A B C : P`, no dimension fixed. All statements
+are illustrative and are NOT the sample problems. Each shows a different formalization idiom.
 
 ### 3.1 Points, distances, betweenness, ratios
 
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real RealInnerProductSpace Affine
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
 -- `Q` lies on segment `XY` with `XQ = 2 QY`; conclusion expressed with `dist`.
-theorem ex_ratio (X Y Q : Pt) (hXY : X ≠ Y) (hQ : Wbtw ℝ X Q Y)
+theorem ex_ratio (X Y Q : P) (hXY : X ≠ Y) (hQ : Wbtw ℝ X Q Y)
     (hr : dist X Q = 2 * dist Q Y) :
     dist X Q = 2 / 3 * dist X Y := by
   sorry
 
 -- The same hypothesis phrased with `lineMap` (`Q = X + (2/3) • (Y - X)`).
-theorem ex_ratio' (X Y Q : Pt) (hQ : Q = AffineMap.lineMap X Y (2 / 3 : ℝ)) :
+theorem ex_ratio' (X Y Q : P) (hQ : Q = AffineMap.lineMap X Y (2 / 3 : ℝ)) :
     dist X Q = 2 * dist Q Y := by
   sorry
 
--- Vectors: a parallelogram `ABCD` (`AB = DC` as vectors) has diagonals with a common midpoint.
-theorem ex_parallelogram (A B C D : Pt) (h : B -ᵥ A = C -ᵥ D) :
+-- Vectors: a parallelogram `ABCD` (`AB = DC` as vectors in `V`) has diagonals with a common midpoint.
+theorem ex_parallelogram (A B C D : P) (h : B -ᵥ A = C -ᵥ D) :
     midpoint ℝ A C = midpoint ℝ B D := by
-  sorry
-
--- Coordinates: points are written `!₂[x, y]`, coordinates are read as `A 0`, `A 1`.
-theorem ex_coordinates : dist (!₂[0, 0] : Pt) (!₂[3, 4] : Pt) = 5 := by
   sorry
 ```
 
@@ -424,19 +452,21 @@ theorem ex_coordinates : dist (!₂[0, 0] : Pt) (!₂[3, 4] : Pt) = 5 := by
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real RealInnerProductSpace Affine
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
 -- `∠ A B C` is the angle AT B. 90° = π/2, 30° = π/6 (degrees must be converted to radians by hand).
-theorem ex_angles (A B C : Pt) (hABC : AffineIndependent ℝ ![A, B, C])
+theorem ex_angles (A B C : P) (hABC : AffineIndependent ℝ ![A, B, C])
     (hB : ∠ A B C = π / 2) (hA : ∠ B A C = π / 6) :
     dist B C = dist A C / 2 := by
   sorry
 
 -- Angle bisector theorem. There is no bisector definition: say `∠ B A D = ∠ D A C` and `D` on segment `BC`.
-theorem ex_bisector (A B C D : Pt) (hABC : AffineIndependent ℝ ![A, B, C])
+theorem ex_bisector (A B C D : P) (hABC : AffineIndependent ℝ ![A, B, C])
     (hD : Sbtw ℝ B D C) (hbis : ∠ B A D = ∠ D A C) :
     dist B D * dist A C = dist D C * dist A B := by
   sorry
@@ -447,27 +477,29 @@ theorem ex_bisector (A B C D : Pt) (hABC : AffineIndependent ℝ ![A, B, C])
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real RealInnerProductSpace Affine
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
 -- Parallel lines: `∥` is `AffineSubspace.Parallel`; perpendicularity: inner product of direction vectors is 0.
-theorem ex_parallel_perp (A B C D E F : Pt) (hAB : A ≠ B) (hCD : C ≠ D)
+theorem ex_parallel_perp (A B C D E F : P) (hAB : A ≠ B) (hCD : C ≠ D)
     (hpar : line[ℝ, A, B] ∥ line[ℝ, C, D])
     (hperp : inner ℝ (F -ᵥ E) (B -ᵥ A) = 0) :
     inner ℝ (F -ᵥ E) (D -ᵥ C) = 0 := by
   sorry
 
--- Foot `H` of the perpendicular from `P` to line `AB`, stated with membership + orthogonality.
+-- Foot `H` of the perpendicular from `Q` to line `AB`, stated with membership + orthogonality.
 -- Conclusion: Pythagoras.
-theorem ex_foot (A B P H : Pt) (hAB : A ≠ B)
-    (hH : H ∈ line[ℝ, A, B]) (hperp : inner ℝ (P -ᵥ H) (B -ᵥ A) = 0) :
-    dist P A ^ 2 = dist P H ^ 2 + dist H A ^ 2 := by
+theorem ex_foot (A B Q H : P) (hAB : A ≠ B)
+    (hH : H ∈ line[ℝ, A, B]) (hperp : inner ℝ (Q -ᵥ H) (B -ᵥ A) = 0) :
+    dist Q A ^ 2 = dist Q H ^ 2 + dist H A ^ 2 := by
   sorry
 
 -- Reflection `B'` of `B` in the line `AD`: the midpoint of `BB'` is on the line and `BB' ⟂ AD`.
-theorem ex_reflection (A D B B' : Pt) (hAD : A ≠ D)
+theorem ex_reflection (A D B B' : P) (hAD : A ≠ D)
     (hmid : midpoint ℝ B B' ∈ line[ℝ, A, D])
     (hperp : inner ℝ (B' -ᵥ B) (D -ᵥ A) = 0) :
     dist A B' = dist A B := by
@@ -479,33 +511,35 @@ theorem ex_reflection (A D B B' : Pt) (hAD : A ≠ D)
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real RealInnerProductSpace Affine
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
 -- A bundled triangle `T`; its vertices are `T.points 0`, `T.points 1`, `T.points 2`.
-theorem ex_equilateral_centres (T : Affine.Triangle ℝ Pt) (hT : T.Equilateral) :
+theorem ex_equilateral_centres (T : Affine.Triangle ℝ P) (hT : T.Equilateral) :
     T.incenter = T.circumcenter := by
   sorry
 
 -- Exradius opposite vertex 0 (the signs set is `{0} : Finset (Fin 3)`) is larger than the inradius.
-theorem ex_exradius (T : Affine.Triangle ℝ Pt) : T.inradius < T.exradius {0} := by
+theorem ex_exradius (T : Affine.Triangle ℝ P) : T.inradius < T.exradius {0} := by
   sorry
 
 -- Loose points A B C with a non-degeneracy hypothesis, then build the triangle on the fly.
-theorem ex_orthocenter (A B C H : Pt) (hABC : AffineIndependent ℝ ![A, B, C])
-    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ Pt)) :
+theorem ex_orthocenter (A B C H : P) (hABC : AffineIndependent ℝ ![A, B, C])
+    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P)) :
     inner ℝ (H -ᵥ A) (C -ᵥ B) = 0 := by
   sorry
 
 -- Circumcircle as a `Sphere`: the circumcentre is at the circumradius from every vertex.
-theorem ex_circumcircle (T : Affine.Triangle ℝ Pt) (X : Pt) (hX : X ∈ T.circumsphere) :
+theorem ex_circumcircle (T : Affine.Triangle ℝ P) (X : P) (hX : X ∈ T.circumsphere) :
     dist X T.circumcenter = T.circumradius := by
   sorry
 
 -- Incircle touching side BC (opposite vertex 0) at K; K is the touch point.
-theorem ex_incircle_touch (T : Affine.Triangle ℝ Pt) (K : Pt) (hK : K = T.touchpoint ∅ 0) :
+theorem ex_incircle_touch (T : Affine.Triangle ℝ P) (K : P) (hK : K = T.touchpoint ∅ 0) :
     T.insphere.IsTangentAt K line[ℝ, T.points 1, T.points 2] := by
   sorry
 ```
@@ -515,83 +549,76 @@ theorem ex_incircle_touch (T : Affine.Triangle ℝ Pt) (K : Pt) (hK : K = T.touc
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real RealInnerProductSpace Affine
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
--- A circle is a `Sphere Pt` (centre + radius); `A ∈ s` means `dist A s.center = s.radius`.
-theorem ex_chord (s : Sphere Pt) (A B : Pt) (hA : A ∈ s) (hB : B ∈ s) (hAB : A ≠ B) :
+-- A circle is a `Sphere P` (centre + radius); `A ∈ s` means `dist A s.center = s.radius`.
+theorem ex_chord (s : Sphere P) (A B : P) (hA : A ∈ s) (hB : B ∈ s) (hAB : A ≠ B) :
     inner ℝ (midpoint ℝ A B -ᵥ s.center) (B -ᵥ A) = 0 := by
   sorry
 
 -- Concyclic points: `Cospherical` of a `Set`; `SOppSide` = strictly opposite sides of line `AC`.
-theorem ex_cyclic_quad (A B C D : Pt) (hcyc : Cospherical ({A, B, C, D} : Set Pt))
+theorem ex_cyclic_quad (A B C D : P) (hcyc : Cospherical ({A, B, C, D} : Set P))
     (hopp : (line[ℝ, A, C]).SOppSide B D) :
     ∠ A B C + ∠ C D A = π := by
   sorry
 
 -- Internal tangency of two circles with given radii.
-theorem ex_internal_tangent (Γ₁ Γ₂ : Sphere Pt) (h : Γ₁.IsIntTangent Γ₂)
+theorem ex_internal_tangent (Γ₁ Γ₂ : Sphere P) (h : Γ₁.IsIntTangent Γ₂)
     (h1 : Γ₁.radius = 2) (h2 : Γ₂.radius = 5) :
     dist Γ₁.center Γ₂.center = 3 := by
   sorry
 
 -- Tangent line at `T`: `IsTangentAt` takes a point and an `AffineSubspace` (here the line through T and X).
-theorem ex_tangent_line (s : Sphere Pt) (T X : Pt) (hX : X ≠ T)
+theorem ex_tangent_line (s : Sphere P) (T X : P) (hX : X ≠ T)
     (hTan : s.IsTangentAt T line[ℝ, T, X]) :
     inner ℝ (X -ᵥ T) (T -ᵥ s.center) = 0 := by
   sorry
 
 -- A circle passing through three given points that is tangent to a line (existence statement).
-theorem ex_exists_circle (A B C : Pt) (ℓ : AffineSubspace ℝ Pt) :
-    ∃ Γ : Sphere Pt, A ∈ Γ ∧ B ∈ Γ ∧ C ∈ Γ ∧ Γ.IsTangent ℓ := by
+theorem ex_exists_circle (A B C : P) (ℓ : AffineSubspace ℝ P) :
+    ∃ Γ : Sphere P, A ∈ Γ ∧ B ∈ Γ ∧ C ∈ Γ ∧ Γ.IsTangent ℓ := by
   sorry
 
 -- A convex quadrilateral, encoded by "the other two vertices lie strictly on one side of each side-line".
-def ConvexQuad (A B C D : Pt) : Prop :=
+def ConvexQuad (A B C D : P) : Prop :=
   (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧
   (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C
 
-theorem ex_convex_quad (A B C D : Pt) (h : ConvexQuad A B C D)
+theorem ex_convex_quad (A B C D : P) (h : ConvexQuad A B C D)
     (hsum : ∠ D A B + ∠ A B C = π) :
     line[ℝ, A, D] ∥ line[ℝ, B, C] := by
   sorry
 ```
 
-### 3.6 Oriented angles (abstract plane) and the inscribed-angle converse
+### 3.6 Oriented angles: the plane is an EXTRA hypothesis, `P` stays generic
 
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real
+noncomputable section
+open Real EuclideanGeometry
 
-section
--- Abstract oriented Euclidean plane: dimension 2 and a chosen orientation are type-class arguments.
-variable {V Ω : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace Ω]
-  [NormedAddTorsor V Ω] [Fact (Module.finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)]
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
+-- `∡` needs dimension 2 and an orientation: add them as instance arguments of THIS theorem only.
 -- `(2 : ℤ) • ∡ ...` is the angle between LINES (mod π): the usual way to state concyclicity robustly.
-theorem ex_oriented (A B C D : Ω) (h : (2 : ℤ) • ∡ A B D = (2 : ℤ) • ∡ A C D)
-    (hn : ¬ Collinear ℝ ({A, B, D} : Set Ω)) :
-    Cospherical ({A, B, C, D} : Set Ω) := by
-  sorry
-end
-
--- To use oriented angles on the concrete plane, provide the two instances once:
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
-
-instance : Fact (Module.finrank ℝ Pt = 2) := ⟨by simp⟩
-
-noncomputable instance : Module.Oriented ℝ Pt (Fin 2) :=
-  ⟨Basis.orientation (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis⟩
-
-theorem ex_oriented_plane (A B C : Pt) : ∡ A B C = - ∡ C B A := by
+theorem ex_oriented [Fact (Module.finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)]
+    (A B C D : P) (h : (2 : ℤ) • ∡ A B D = (2 : ℤ) • ∡ A C D)
+    (hn : ¬ Collinear ℝ ({A, B, D} : Set P)) :
+    Cospherical ({A, B, C, D} : Set P) := by
   sorry
 
--- For the complex plane: `instance : Fact (Module.finrank ℝ ℂ = 2) := ⟨Complex.finrank_real_complex⟩`
--- and `noncomputable instance : Module.Oriented ℝ ℂ (Fin 2) := ⟨Complex.orientation⟩`.
+-- To compare an oriented angle with a number, coerce the real into `Real.Angle`.
+theorem ex_oriented_right [Fact (Module.finrank ℝ V = 2)] [Module.Oriented ℝ V (Fin 2)]
+    (A B C : P) (h : ∡ A B C = ((π / 2 : ℝ) : Real.Angle)) :
+    ∠ A B C = π / 2 := by
+  sorry
 ```
 
 ### 3.7 Areas, regular polygons, counting, collections of lines, similarity
@@ -599,40 +626,39 @@ theorem ex_oriented_plane (A B C : Pt) : ∡ A B C = - ∡ C B A := by
 ```lean
 import Mathlib
 
-open EuclideanGeometry MeasureTheory
-open scoped Real RealInnerProductSpace Affine Similar
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine Similar
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
--- Area of a triangle as Lebesgue measure of its convex hull (an `ENNReal`).
-theorem ex_area :
-    volume (convexHull ℝ ({!₂[0, 0], !₂[4, 0], !₂[0, 3]} : Set Pt)) = 6 := by
+-- Area of a triangle in a generic space: half the product of two sides and the sine of the angle between them.
+theorem ex_area_right (A B C : P) (h : AffineIndependent ℝ ![A, B, C]) (hA : ∠ B A C = π / 2)
+    (hAB : dist A B = 3) (hAC : dist A C = 4) :
+    1 / 2 * dist A B * dist A C * Real.sin (∠ B A C) = 6 := by
   sorry
 
--- Area of a right triangle as a real number: take `.toReal` of the (ENNReal) measure.
-theorem ex_area_right (A B C : Pt) (h : AffineIndependent ℝ ![A, B, C]) (hA : ∠ B A C = π / 2) :
-    (volume (convexHull ℝ ({A, B, C} : Set Pt))).toReal = 1 / 2 * dist A B * dist A C := by
+-- A regular hexagon `A 0, ..., A 5` (indices in `ZMod 6`, so `A (i + 1)` wraps around): equal sides,
+-- all angles 120°. Planarity is a genuine extra hypothesis here, so the plane is added as an instance argument.
+theorem ex_regular_hexagon [Fact (Module.finrank ℝ V = 2)] (A : ZMod 6 → P)
+    (hside : ∀ i, dist (A i) (A (i + 1)) = dist (A 0) (A 1))
+    (hang : ∀ i, ∠ (A i) (A (i + 1)) (A (i + 2)) = 2 * π / 3) :
+    dist (A 0) (A 3) = 2 * dist (A 0) (A 1) := by
   sorry
 
--- Regular n-gon in the complex plane inscribed in the unit circle: vertex k is exp(2πik/n).
-noncomputable def vertex (n k : ℕ) : ℂ := Complex.exp (2 * π * Complex.I * k / n)
-
-theorem ex_regular_polygon (n : ℕ) (hn : 3 ≤ n) :
-    dist (vertex n 1) (vertex n 0) = dist (vertex n 2) (vertex n 1) := by
-  sorry
-
--- Collections of lines in the plane: a line is an `AffineSubspace` of direction-dimension 1.
+-- Collections of lines: a line is an `AffineSubspace` of direction-dimension 1 (here inside a plane).
 -- "no two parallel"; the intersection points of distinct lines of `L`.
-theorem ex_lines (L : Finset (AffineSubspace ℝ Pt))
+theorem ex_lines [Fact (Module.finrank ℝ V = 2)] (L : Finset (AffineSubspace ℝ P))
     (hline : ∀ l ∈ L, Module.finrank ℝ l.direction = 1)
     (hpar : ∀ l ∈ L, ∀ m ∈ L, l ≠ m → ¬ (l ∥ m)) :
-    Set.ncard {p : Pt | ∃ l ∈ L, ∃ m ∈ L, l ≠ m ∧ p ∈ l ∧ p ∈ m} ≤ L.card.choose 2 := by
+    Set.ncard {p : P | ∃ l ∈ L, ∃ m ∈ L, l ≠ m ∧ p ∈ l ∧ p ∈ m} ≤ L.card.choose 2 := by
   sorry
 -- "no three concurrent" would be:
---   ∀ l ∈ L, ∀ m ∈ L, ∀ n ∈ L, l ≠ m → m ≠ n → l ≠ n → ¬ ∃ p : Pt, p ∈ l ∧ p ∈ m ∧ p ∈ n
+--   ∀ l ∈ L, ∀ m ∈ L, ∀ n ∈ L, l ≠ m → m ≠ n → l ≠ n → ¬ ∃ p : P, p ∈ l ∧ p ∈ m ∧ p ∈ n
 
 -- Similar triangles: families `![A, B, C]` and `![D, E, F]`; `∼` needs `open scoped Similar`.
-theorem ex_similar (A B C D E F : Pt) (h : ![A, B, C] ∼ ![D, E, F]) :
+theorem ex_similar (A B C D E F : P) (h : ![A, B, C] ∼ ![D, E, F]) :
     dist A B * dist D F = dist A C * dist D E := by
   sorry
 
@@ -646,7 +672,7 @@ theorem ex_count :
 
 -- "Find all possible values": the set of values equals a (placeholder) answer set.
 theorem ex_find_all :
-    {θ : ℝ | ∃ A B C : Pt, AffineIndependent ℝ ![A, B, C] ∧ dist A B = dist A C ∧
+    {θ : ℝ | ∃ A B C : P, AffineIndependent ℝ ![A, B, C] ∧ dist A B = dist A C ∧
         ∠ A B C = π / 3 ∧ θ = ∠ B A C} = {π / 3} := by
   sorry
 ```
@@ -656,17 +682,19 @@ theorem ex_find_all :
 ```lean
 import Mathlib
 
-open EuclideanGeometry
-open scoped Real RealInnerProductSpace Affine
+noncomputable section
+open Real EuclideanGeometry
+open scoped Affine
 
-abbrev Pt := EuclideanSpace ℝ (Fin 2)
+variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor V P]
 
 -- "Let ABC be a triangle with circumcentre O and let M be the midpoint of BC. The line through M
 --  parallel to AC meets line AB at N. Show that N is the midpoint of AB and that OM is perpendicular to BC."
 -- (own statement; shows hypotheses, constructions and a conjunctive conclusion)
-theorem ex_olympiad_style (A B C O M N : Pt)
+theorem ex_olympiad_style (A B C O M N : P)
     (hABC : AffineIndependent ℝ ![A, B, C])
-    (hO : O = (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ Pt).circumcenter)
+    (hO : O = (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P).circumcenter)
     (hM : M = midpoint ℝ B C)
     (hN₁ : N ∈ line[ℝ, A, B])
     (hN₂ : line[ℝ, M, N] ∥ line[ℝ, A, C]) :
@@ -679,14 +707,13 @@ theorem ex_olympiad_style (A B C O M N : Pt)
 ## 4. Common Pitfalls & Gotchas
 
 **Types and instances**
-1. Use `EuclideanSpace ℝ (Fin 2)` (or `ℂ`), never `ℝ × ℝ`: the product has the sup (L∞) metric, so `dist`, `∠`, circles, etc. would be wrong.
-2. `Fact (Module.finrank ℝ V = 2)` and `Module.Oriented ℝ V (Fin 2)` are NOT inferred automatically for `EuclideanSpace ℝ (Fin 2)` or `ℂ`
-   (`Complex.finrank_real_complex_fact` is a theorem, not an instance). Only needed for `∡`, rotations, `areaForm`; plain `∠`, `dist`, `Sphere`, `Affine.Triangle` need nothing.
-3. Do not call your type variable `P` if problems name points `P`: write `abbrev Pt := ...` (or `Ω`) and keep `P Q R` free for points.
-4. Points of `EuclideanSpace ℝ (Fin 2)` are wrapped functions: use `!₂[x, y]` or `WithLp.toLp 2 ![x, y]`; read coordinates with `A 0`, `A 1`.
-5. In a statement with several points whose types are not forced, give an ascription: `({A, B, C} : Set Pt)`, `(!₂[0, 0] : Pt)`; otherwise Lean can fail to infer the set/point type.
-6. `Collinear ℝ s`, `Cospherical s`, `convexHull ℝ s` take a `Set`, not a `Finset`/list; write `({A, B, C} : Set Pt)`. `Collinear` needs the field explicitly, `Cospherical` does not.
-7. A triangle `Affine.Triangle ℝ Pt` is a bundled structure whose non-degeneracy proof is part of the data. With loose points, hypothesise `AffineIndependent ℝ ![A, B, C]` (or `¬ Collinear ℝ {A, B, C}` and convert with `affineIndependent_iff_not_collinear_set`), then write `(⟨![A, B, C], h⟩ : Affine.Triangle ℝ Pt)`. Centres (`circumcenter`, `incenter`, ...) are only defined this way; `orthocenter` lives in namespace `Affine.Triangle`, so write `Affine.Triangle.orthocenter (⟨![A, B, C], h⟩ : Affine.Triangle ℝ Pt)` (the dot form fails on an ascribed anonymous constructor), so a problem about incentres of sub-triangles (e.g. of `ABD`) needs an independence hypothesis for each.
+1. Default to the generic setting of 1.2 (`variable {V : Type*} {P : Type*} ...`, points `A B C : P`). Do not replace `P` by `EuclideanSpace ℝ (Fin 2)` or `ℂ` unless the problem itself is given in coordinates/complex numbers; and never use `ℝ × ℝ` (it has the sup metric, so `dist`, `∠`, circles would be wrong).
+2. `Fact (Module.finrank ℝ V = 2)` and `Module.Oriented ℝ V (Fin 2)` are never inferred: add them as extra instance arguments of the statement, and only when the problem needs the plane (`∡`, rotations, `areaForm`, counting regions/intersection points). Plain `∠`, `dist`, `Sphere`, `Affine.Triangle` need nothing.
+3. The type is called `P`, so a point of the problem named `P` must be renamed (`P₁`, `P'`, `X`); keep `A B C ... Q R` for the other points. The `variable` block is also why `V` never appears in the statement: it is inferred from `P`.
+4. Only in a problem given in coordinates: points of `EuclideanSpace ℝ (Fin 2)` are wrapped functions, so use `!₂[x, y]` or `WithLp.toLp 2 ![x, y]`; read coordinates with `A 0`, `A 1` (see 2.9).
+5. In a statement with several points whose types are not forced, give an ascription: `({A, B, C} : Set P)`; otherwise Lean can fail to infer the set type.
+6. `Collinear ℝ s`, `Cospherical s`, `convexHull ℝ s` take a `Set`, not a `Finset`/list; write `({A, B, C} : Set P)`. `Collinear` needs the field explicitly, `Cospherical` does not.
+7. A triangle `Affine.Triangle ℝ P` is a bundled structure whose non-degeneracy proof is part of the data. With loose points, hypothesise `AffineIndependent ℝ ![A, B, C]` (or `¬ Collinear ℝ {A, B, C}` and convert with `affineIndependent_iff_not_collinear_set`), then write `(⟨![A, B, C], h⟩ : Affine.Triangle ℝ P)`. Centres (`circumcenter`, `incenter`, ...) are only defined this way; `orthocenter` lives in namespace `Affine.Triangle`, so write `Affine.Triangle.orthocenter (⟨![A, B, C], h⟩ : Affine.Triangle ℝ P)` (the dot form fails on an ascribed anonymous constructor), so a problem about incentres of sub-triangles (e.g. of `ABD`) needs an independence hypothesis for each.
 8. Vertex indices are `Fin 3`: `T.points 0, 1, 2`; excircle sign sets are `Finset (Fin 3)` such as `{0}` (exsphere OPPOSITE vertex 0), `∅` is the incircle.
 9. Bundled `orthogonalProjection` and `reflection` require `[Nonempty s] [s.direction.HasOrthogonalProjection]` and return a subtype / affine isometry; instance search sometimes fails for `line[ℝ, A, D]`. Prefer the characterization with `∈ line[...]` and `inner = 0` (section 2.1).
 
@@ -710,7 +737,7 @@ theorem ex_olympiad_style (A B C O M N : Pt)
 24. Mathlib has no polygon, no bisector, no area-of-triangle definition, no Ceva/Menelaus; do not invent names (`EuclideanGeometry.IsBisector`, `Triangle.area`, `Polygon` do not exist). Encode them as in section 2.1.
 25. Recent renames: `notMem` (e.g. `SSameSide.left_notMem`), `inner 𝕜 x y`, `IsTangentAt`; deprecated old names (`not_mem`, `inner x y`) will fail. `Affine.Simplex.incenter` requires `[NeZero n]`, automatically satisfied for triangles.
 26. `Sbtw ℝ A B C` is about the affine line over `ℝ`; the field argument is not optional. Same for `Collinear ℝ`, `AffineIndependent ℝ`, `midpoint ℝ`, `line[ℝ, A, B]`, `Wbtw ℝ`.
-27. `A -ᵥ B` and `A - B` coincide for `EuclideanSpace` and `ℂ`, but in the generic torsor setting only `-ᵥ` type-checks; use `-ᵥ` in all vector expressions for uniformity.
+27. `A -ᵥ B` and `A - B` coincide for `EuclideanSpace` and `ℂ`, but for points `A B : P` only `-ᵥ` type-checks (and `A + B` does not exist); always use `-ᵥ`/`+ᵥ` in vector expressions.
 
 ---------------------------------------------------------------------------------------------------
 

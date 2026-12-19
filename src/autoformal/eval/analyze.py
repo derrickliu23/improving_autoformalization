@@ -36,11 +36,13 @@ DEFAULT_RUNS = {
     "Qwen refine": "eval80_qwen_refine",
     "DeepSeek zero-shot": "eval80_deepseek_zeroshot",
     "DeepSeek refine": "eval80_deepseek_refine",
+    "GLM-5 zero-shot": "eval80_glm_zeroshot",
+    "GLM-5 refine": "eval80_glm_refine",
 }
-DEFAULT_PAIRS = [("Qwen refine", "DeepSeek refine"), ("Qwen zero-shot", "DeepSeek zero-shot")]
 
 # Validated default palette, slots 1 and 2 (adjacent pair): the model is the hue, the setting is the fill.
-BLUE, ORANGE = "#257de0", "#f47230"
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"  # slots 1-3; model = hue
+MODEL_COLOR = {"Qwen": BLUE, "DeepSeek": ORANGE, "GLM": AQUA}
 GREEN = "#008a17"
 INK, MUTED, GRID, GREY = "#191919", "#666666", "#e3e3e3", "#9c9c9c"
 
@@ -201,7 +203,7 @@ def _style(ax):
 
 def _run_look(label: str) -> dict:
     """Model = hue; zero-shot = hatched and lighter, refine = solid."""
-    color = BLUE if label.startswith("Qwen") else ORANGE
+    color = next((c for m, c in MODEL_COLOR.items() if label.startswith(m)), GREY)
     zero = "zero-shot" in label
     return {"color": color, "alpha": 0.55 if zero else 1.0, "hatch": "////" if zero else None}
 
@@ -213,7 +215,7 @@ def plot_beq_by_group(runs, groups, path):
     names = list(groups)
     fig, ax = plt.subplots(figsize=(10, 4.6), facecolor="white")
     _style(ax)
-    width = 0.2
+    width = min(0.2, 0.8 / len(runs))
     for k, run in enumerate(runs):
         look = _run_look(run.label)
         xs = np.arange(len(names)) + (k - (len(runs) - 1) / 2) * width
@@ -228,7 +230,7 @@ def plot_beq_by_group(runs, groups, path):
     ax.set_title("BEq+ successes by problem group", loc="left", color=INK, fontsize=12)
     ax.legend(handles=[Patch(facecolor=_run_look(r.label)["color"], alpha=_run_look(r.label)["alpha"],
                              hatch=_run_look(r.label)["hatch"], edgecolor="white", label=r.label) for r in runs],
-              frameon=False, fontsize=9, loc="upper left", ncol=2)
+              frameon=False, fontsize=9, loc="upper left", ncol=3)
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
@@ -239,9 +241,9 @@ def plot_gted_by_group(runs, groups, path):
     from matplotlib.patches import Patch
 
     names = list(groups)
-    fig, ax = plt.subplots(figsize=(11, 4.8), facecolor="white")
+    fig, ax = plt.subplots(figsize=(13, 5.0), facecolor="white")
     _style(ax)
-    width = 0.2
+    width = min(0.2, 0.8 / len(runs))
     rng = np.random.default_rng(0)
     for k, run in enumerate(runs):
         look = _run_look(run.label)
@@ -269,7 +271,7 @@ def plot_gted_by_group(runs, groups, path):
     ax.set_title("GTED by problem group (small numbers: compiled problems per box)", loc="left", color=INK, fontsize=12)
     ax.legend(handles=[Patch(facecolor=_run_look(r.label)["color"], alpha=_run_look(r.label)["alpha"],
                              hatch=_run_look(r.label)["hatch"], edgecolor=GREY, label=r.label) for r in runs],
-              frameon=False, fontsize=9, loc="lower left", ncol=4)
+              frameon=False, fontsize=9, loc="lower left", ncol=len(runs))
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
@@ -336,17 +338,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results-dir", type=Path, default=Path("results"))
     ap.add_argument("--run", action="append", metavar="LABEL=DIR",
-                    help="a scored run (DIR under --results-dir); repeat. Default: the four eval80 runs")
+                    help="a scored run (DIR under --results-dir); repeat. Default: the eval80 runs (Qwen, DeepSeek, GLM-5; those scored)")
     ap.add_argument("--problem-set", type=Path, default=Path("configs/indimathbench_eval80_answerfree.json"))
     ap.add_argument("--pair", nargs=2, action="append", metavar=("A", "B"),
-                    help="two run labels to compare; repeat. Default: refine vs refine and zero-shot vs zero-shot")
+                    help="two run labels to compare; repeat. Default: every two models under the same setting")
     ap.add_argument("--out", type=Path, default=Path("results/analysis_eval80"))
     args = ap.parse_args()
 
     specs = dict(kv.split("=", 1) for kv in args.run) if args.run else DEFAULT_RUNS
-    runs = [Run(label, args.results_dir / d) for label, d in specs.items()]
+    runs = [Run(label, args.results_dir / d) for label, d in specs.items() if (args.results_dir / d / "eval.jsonl").exists()]
     by_label = {r.label: r for r in runs}
-    pairs = [tuple(p) for p in args.pair] if args.pair else [p for p in DEFAULT_PAIRS if all(l in by_label for l in p)]
+    if args.pair:
+        pairs = [tuple(p) for p in args.pair]
+    else:  # every two models under the same setting (refine with refine, zero-shot with zero-shot)
+        pairs = [(a.label, b.label) for i, a in enumerate(runs) for b in runs[i + 1:]
+                 if a.label.split(" ", 1)[1] == b.label.split(" ", 1)[1]]
     groups, category = load_groups(args.problem_set)
     all_ids = groups["All"]
     args.out.mkdir(parents=True, exist_ok=True)

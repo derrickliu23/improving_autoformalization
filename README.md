@@ -120,6 +120,11 @@ does for "solve"-type problems). Rebuild it with `python -m autoformal.benchmark
 `--reasoning-effort high` (or `none`) is sent to models that take it: DeepSeek V3.2 thinks only with `high`. A
 thinking model needs a larger `--max-tokens` (we use 32000; the default 8192 can be used up by the reasoning alone).
 
+`scripts/run_eval80.sh` runs the whole evaluation (Qwen3-235B, DeepSeek V3.2 and GLM-5, each zero-shot without docs and
+with refinement and `docs/context`, then BEq+/GTED, then `python -m autoformal.eval.analyze` for tables and plots in
+`results/analysis_eval80/`). It resumes where it stopped if you run it again. Z.ai's GLM 5.4 is not enabled on the
+Bedrock account used here; `zai.glm-5` is.
+
 To browse the references, `python -m autoformal.benchmarks.export indimathbench --out data/indimathbench_references`
 writes one `<problem id>.lean` per problem (all 312), each starting with a comment holding the id,
 category and natural-language statement, then the reference file as loaded (the original, except `inmo_2011_4`, whose `def ... : Prop`

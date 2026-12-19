@@ -236,7 +236,8 @@ def test_initial_prompt_asks_for_one_theorem_per_problem_named_after_the_id():
             return Completion(GOOD, 1, 1, "end_turn")
 
     formalize("rmo_1", "q", Spy(), FakeValidator())
-    assert "one `theorem` per problem, named after the problem id" in seen[0]
-    assert "state all of them in that one theorem, joined with `∧`" in seen[0]
-    assert "start it with `import Mathlib`" in seen[0] and "end each theorem with `:= by sorry`" in seen[0]
+    assert "exactly one `theorem` for the problem, named after the problem id" in seen[0]
+    assert "state all of them in that one theorem" in seen[0]
+    assert "start it with `import Mathlib`" in seen[0] and "no other imports" in seen[0]
+    assert "end each theorem with `:= by sorry` after its complete statement" in seen[0]
     assert seen[0].count("Problem rmo_1:") == 1

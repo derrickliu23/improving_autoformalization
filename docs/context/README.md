@@ -19,3 +19,11 @@ How they were made (IndiMathBench Step 1; setup and exact prompts in `context_ge
   their agents. Compiling shows the examples are valid Lean, not that the documents help a model.
 - A first Algebra document made with the paper's unmodified prompt formalized sampled problems in its examples; it is
   kept in `context_generation/archive/algebra_paperprompt/` and is not used.
+
+## Revision of the Geometry document (2026-12-19)
+
+`geometry.md` was revised after the first evaluation: the original taught the concrete plane
+`EuclideanSpace ℝ (Fin 2)`, and models followed it (39 of 40 outputs), while the benchmark's references use a generic
+`variable {V P ...}` space. The new version makes the generic setup the default (details and the check results in
+`context_generation/geometry/REVISION.md`; the first version is `context_generation/geometry/old_geometry.md`).
+The results of the first evaluation are kept under `results/v1_*` (not in git).
