@@ -1,7 +1,7 @@
 import pytest
 
 from autoformal.benchmarks import BENCHMARKS, data_dir, load_benchmark
-from autoformal.benchmarks.problem import Problem, normalize_statement, split_lean_file, strip_proof
+from autoformal.benchmarks.problem import Problem, normalize_statement, split_lean_file, split_theorems, strip_proof
 
 
 # --- strip_proof -------------------------------------------------------------
@@ -78,7 +78,7 @@ EXPECTED = {  # (usable valid, usable test)
     "minif2f_v2c": (244, 244),
     "minif2f_v2s": (244, 244),
     "proofnet_sharp": (185, 186),
-    "indimathbench": (0, 308),  # 312 minus 3 multi-theorem and 1 with no theorem
+    "indimathbench": (0, 312),  # all of them: multi-theorem kept, inmo_2011_4 patched (def -> theorem)
 }
 
 
@@ -102,3 +102,86 @@ def test_records_well_formed(name):
         assert not p.formal_statement.rstrip().endswith((":=", "by", "sorry")), p.id
         if not p.formal_statement.startswith(("theorem", "lemma", "/-", "--")):
             assert "aux_defs" in p.flags, p.id
+
+
+# --- multi-theorem references -------------------------------------------------
+
+MULTI = """\
+variables (f : ℤ → ℤ)
+
+-- Problem (a)
+theorem a (h : f 0 = 0) :
+  f 1 = 0 := 
+  sorry
+
+/-- Doc for b.
+Second line at column 0. -/
+def helper (n : ℕ) : ℕ := n + 1
+
+/-- Doc for c. -/
+theorem c (n : ℕ) : helper n > 0 := by
+  sorry
+"""
+
+
+def test_split_theorems_separates_shared_parts_and_strips_proofs_and_docs():
+    shared, theorems = split_theorems(MULTI)
+    assert theorems == ["theorem a (h : f 0 = 0) :\n  f 1 = 0", "theorem c (n : ℕ) : helper n > 0"]
+    assert shared.startswith("variables (f : ℤ → ℤ)")
+    assert "def helper (n : ℕ) : ℕ := n + 1" in shared and "Doc for b." in shared
+    assert "theorem" not in shared
+
+
+def test_split_theorems_single_theorem_with_defs():
+    shared, theorems = split_theorems("def d : ℕ := 1\n\ntheorem t : d = 1")
+    assert shared == "def d : ℕ := 1" and theorems == ["theorem t : d = 1"]
+
+
+def test_multi_theorem_problems_are_kept_and_give_one_part_per_theorem():
+    header = "import Mathlib\n"
+    text = header + "\n" + MULTI
+    h, stmt, flags = split_lean_file(text)
+    assert "multi_theorem" in flags
+    p = Problem(id="m", benchmark="demo", split="test", informal="", header=h, formal_statement=stmt, flags=flags)
+    assert p.usable
+    assert p.theorems == ("theorem a (h : f 0 = 0) :\n  f 1 = 0", "theorem c (n : ℕ) : helper n > 0")
+    assert p.shared.startswith("variables (f : ℤ → ℤ)") and "theorem" not in p.shared
+    parts = p.parts()
+    assert [t.split(" ")[1] for _, t in parts] == ["a", "c"]
+    assert all("variables (f : ℤ → ℤ)" in ph and "def helper" in ph for ph, _ in parts)
+    assert all(ph.startswith("import Mathlib") for ph, _ in parts)
+
+
+def test_single_theorem_with_helpers_puts_them_in_the_header():
+    p = Problem(id="s", benchmark="demo", split="test", informal="", header="import Mathlib\n",
+                formal_statement="def d : ℕ := 1\n\ntheorem t : d = 1")
+    assert p.theorems == ("theorem t : d = 1",) and p.shared == "def d : ℕ := 1"
+    assert p.parts() == [("import Mathlib\n\ndef d : ℕ := 1\n", "theorem t : d = 1")]  # helpers move into the header
+
+
+# --- def-statement references -------------------------------------------------
+
+def test_def_statement_to_theorem():
+    from autoformal.benchmarks.loaders import def_statement_to_theorem
+
+    text = "import Mathlib\nnoncomputable section\n\ndef P (n : ℕ) : Prop := n = n\n\n/-- doc -/\ndef Stmt : Prop :=\n  ∀ n : ℕ, P n\n\nend\n"
+    out = def_statement_to_theorem(text)
+    assert "def P (n : ℕ) : Prop := n = n" in out  # helper defs stay
+    assert out.endswith("theorem Stmt :\n  ∀ n : ℕ, P n\n  := by\n  sorry\n")
+    assert def_statement_to_theorem("theorem t : True := by sorry") is None
+    assert def_statement_to_theorem("def d : ℕ := 1") is None
+
+
+@needs_data
+def test_inmo_2011_4_is_loaded_as_a_theorem():
+    (p,) = [q for q in load_benchmark("indimathbench") if q.id == "inmo_2011_4"]
+    assert "def_to_theorem" in p.flags and p.usable
+    assert "theorem IMO2011_Q4_Statement" in p.formal_statement
+    assert "def IMO2011_Q4_Statement" in p.meta["original_formal"]
+
+
+def test_indimathbench_problems_carry_their_informal_solutions():
+    problems = load_benchmark("indimathbench")
+    assert all(p.meta["informal_solutions"] for p in problems)
+    (p,) = [q for q in problems if q.id == "rmo_2013.3_1"]
+    assert "120" in p.meta["informal_solutions"][0]

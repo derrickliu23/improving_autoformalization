@@ -105,13 +105,43 @@ problems/<id>/   attempt_<k>.json (prompt, raw reply, extracted code, compiler e
 
 `configs/probe_indimathbench.json` lists three IndiMathBench problems (short, medium, long) for quick
 end-to-end checks; use it with `--problem-set configs/probe_indimathbench.json` (or pick problems with
-`--problem-ids`). `configs/indimathbench_compiling_references.json` is the 303 usable problems whose
-reference formalization compiles in `lean-4.22` (the 5 that do not are listed under `excluded` with
+`--problem-ids`). `configs/indimathbench_compiling_references.json` is the 307 problems whose
+reference formalization compiles in `lean-4.22` (the other 5 are listed under `excluded` with
 their first error); use it for full runs and for BEq+/GTED, which need a compiling reference.
+
+`configs/indimathbench_eval80_answerfree.json` is the evaluation set: 80 problems, 20 per category, avoiding
+the problems used to write the Mathlib documentation and, as far as possible, problems that ask for an answer
+(find/determine/is it possible, by keyword), because the reference formalization has to contain an answer the
+model cannot know. Set Theory has only 11 such problems, so 9 answer-seeking ones fill it; they carry
+`"with_solution": true`, and `run.py` then puts the problem's first informal solution in the prompt (as the paper
+does for "solve"-type problems). Rebuild it with `python -m autoformal.benchmarks.subset --answer-free
+--fill-with-solutions --out ...`. Report the 9 with-solution problems separately from the other 71.
+
+`--reasoning-effort high` (or `none`) is sent to models that take it: DeepSeek V3.2 thinks only with `high`. A
+thinking model needs a larger `--max-tokens` (we use 32000; the default 8192 can be used up by the reasoning alone).
+
+To browse the references, `python -m autoformal.benchmarks.export indimathbench --out data/indimathbench_references`
+writes one `<problem id>.lean` per problem (all 312), each starting with a comment holding the id,
+category and natural-language statement, then the reference file as loaded (the original, except `inmo_2011_4`, whose `def ... : Prop`
+statement the loader turns into a theorem).
+
+**Multi-theorem problems.** Three IndiMathBench references (`inmo_2006_6`, `inmo_2007_2`, `inmo_2012_6`)
+have two theorems. The loader keeps them (flag `multi_theorem`). `beq_plus_problem` and
+`GTEDScorer.problem_similarity` split the reference and the model's file into theorems, pair them
+**by position** (so the model must write them in the same order), copy each file's non-theorem parts
+(helper defs, `variable` lines) into the header of every theorem, and require all pairs to be
+equivalent (BEq+) or average them (GTED). A different number of theorems counts as a failure (BEq+)
+or no score (GTED). This is a heuristic, not a Lean parser (`split_theorems`).
+
+`--model` takes several ids (`--model <id1> <id2> ...`): they run one after another, each in its own run
+directory under the run directory (`<run-dir>/<model id>`), sharing one Lean process. Some models are only
+reachable through an inference profile id (e.g. `us.openai.gpt-6.1-terra`; `aws bedrock list-inference-profiles`),
+and an account may not have access to every model it lists.
 
 To resume an interrupted run, pass `--run-dir` with its directory; finished problems are skipped, and
 a different model or settings are refused. `--max-rounds 0` turns feedback off; `--context-dir` adds
-per-category Mathlib documentation (the paper's step 1, which this repo does not generate). The compile
+per-category Mathlib documentation (the paper's step 1): `--context-dir docs/context` uses the four documents
+generated for this repo (how they were made: `docs/context/README.md` and `context_generation/`). The compile
 check cannot catch every bad name: in a plain Lean file an unknown lowercase identifier is auto-bound
 as a variable and compiles.
 

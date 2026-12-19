@@ -26,7 +26,7 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
-from autoformal.benchmarks.problem import strip_proof
+from autoformal.benchmarks.problem import Problem, strip_proof
 from autoformal.lean.environments import DEFAULT_ENV
 
 from .hover import ExtractorPool, HoverProcessor, HoverRewriter
@@ -172,6 +172,23 @@ class GTEDScorer:
         if result is None:
             raise GTEDError("could not build a tree for one of the statements")
         return result
+
+    def problem_similarity(self, problem: Problem, prediction: str, prediction_header: str = "") -> float | None:
+        """Mean GTED similarity of a prediction against a benchmark problem's reference.
+
+        For a multi-theorem reference the theorems are matched in order (see
+        `autoformal.eval.pairs`) and the similarities averaged. None if the prediction has a
+        different number of theorems or a tree could not be built for some theorem.
+        """
+        from autoformal.eval.pairs import paired_theorems
+
+        pairs = paired_theorems(problem, prediction, prediction_header)
+        if pairs is None:
+            return None
+        results = self.similarities([(p.ref_header, p.ref_statement, p.pred_header, p.pred_statement) for p in pairs])
+        if any(r is None for r in results):
+            return None
+        return sum(r.similarity for r in results) / len(results)
 
 
 def gted_similarity(

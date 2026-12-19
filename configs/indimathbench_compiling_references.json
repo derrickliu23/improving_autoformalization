@@ -1,7 +1,7 @@
 {
  "name": "indimathbench_compiling_references",
  "benchmark": "indimathbench",
- "description": "All usable IndiMathBench problems whose reference formalization compiles in the lean-4.22 environment (Lean v4.22.0-rc3, Mathlib f858fcc3). Excludes the usable problems listed under `excluded`, whose reference files fail to compile there. Built from the reference check of all reference files; inmo_2011_4 (no theorem) is already dropped by the loader.",
+ "description": "IndiMathBench problems whose reference formalization compiles in the lean-4.22 environment (Lean v4.22.0-rc3, Mathlib f858fcc3). Of the 312 problems, 5 references fail to compile and are excluded (listed under `excluded`). Multi-theorem problems are included; inmo_2011_4 is included with its `def ... : Prop` statement turned into a theorem by the loader.",
  "excluded": [
   {"id": "rmo_2000_2", "reason": "3:8: error: failed to synthesize"},
   {"id": "rmo_2000_3", "reason": "10:17: error: expected token"},
@@ -225,6 +225,8 @@
   {"id": "inmo_2006_3"},
   {"id": "inmo_2006_4"},
   {"id": "inmo_2006_5"},
+  {"id": "inmo_2006_6"},
+  {"id": "inmo_2007_2"},
   {"id": "inmo_2007_3"},
   {"id": "inmo_2007_5"},
   {"id": "inmo_2007_6"},
@@ -246,6 +248,7 @@
   {"id": "inmo_2011_1"},
   {"id": "inmo_2011_2"},
   {"id": "inmo_2011_3"},
+  {"id": "inmo_2011_4"},
   {"id": "inmo_2011_5"},
   {"id": "inmo_2011_6"},
   {"id": "inmo_2012_1"},
@@ -253,6 +256,7 @@
   {"id": "inmo_2012_3"},
   {"id": "inmo_2012_4"},
   {"id": "inmo_2012_5"},
+  {"id": "inmo_2012_6"},
   {"id": "inmo_2013_1"},
   {"id": "inmo_2013_2"},
   {"id": "inmo_2013_3"},

@@ -318,19 +318,35 @@ def beq_plus_problem(
     timeout_per_proof: int = DEFAULT_TIMEOUT,
     verbose: bool = False,
     server: AutoLeanServer | None = None,
+    prediction_header: str = "",
 ) -> bool:
     """BEq+ of a model's `prediction` statement against a benchmark problem's reference.
 
-    The header is the problem's own, so the prediction must not rely on a different one.
-    Problems flagged `aux_defs` carry helper definitions in their statement; those are
-    not handled specially here.
+    For a multi-theorem reference the prediction's theorems are matched to the reference's in
+    order (see `autoformal.eval.pairs`) and every pair must be proved equivalent; a different
+    number of theorems is a failure. Non-theorem parts are copied into the header of each pair.
+    `prediction_header` is the model file's own header: its `open`/`set_option` lines are added to the
+    problem's header (its imports are ignored), since its statement may depend on them. Helper
+    definitions that the model's file declares under a name the reference's helpers also use are handled by
+    renaming the reference's copy (`without_collisions`), since both sets of helpers share one header.
     """
-    return beq_plus(
-        problem.formal_statement,
-        prediction,
-        problem.header,
-        repl_config=repl_config,
-        timeout_per_proof=timeout_per_proof,
-        verbose=verbose,
-        server=server,
+    from .pairs import paired_theorems, without_collisions
+
+    pairs = paired_theorems(problem, prediction, prediction_header)
+    if pairs is None:
+        return False
+    pairs = [without_collisions(p) for p in pairs]
+    if server is None and len(pairs) > 1:
+        server = AutoLeanServer(config=repl_config or default_repl_config())  # one Lean process for all parts
+    return all(
+        beq_plus(
+            pair.ref_statement,
+            pair.pred_statement,
+            pair.joint_header,
+            repl_config=repl_config,
+            timeout_per_proof=timeout_per_proof,
+            verbose=verbose,
+            server=server,
+        )
+        for pair in pairs
     )

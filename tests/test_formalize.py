@@ -88,12 +88,13 @@ def test_context_and_solution_appear_in_the_prompt_only_when_given():
     plain = MockModel([GOOD])
     formalize("p1", "q", plain, FakeValidator())
     text = plain.calls[0][0][0].content
-    assert "Reference documentation" not in text and "Solution (for context" not in text
+    assert "Mathlib library documentation" not in text and "Solution (for context" not in text
 
     rich = MockModel([GOOD])
     formalize("p1", "q", rich, FakeValidator(), context="DOCS HERE", solution="x = 5")
     text = rich.calls[0][0][0].content
-    assert "DOCS HERE" in text and "Solution (for context" in text and "x = 5" in text
+    assert "Below is Mathlib library documentation" in text and "DOCS HERE" in text and "Solution (for context" in text and "x = 5" in text
+    assert "so that you have the answer to help you formalize the statement containing the answer" in text
 
 
 # --- Bedrock -------------------------------------------------------------------
@@ -213,3 +214,29 @@ def test_run_logger_layout_and_resume(tmp_path):
     with pytest.raises(SystemExit):
         again.write_config({"model": "other", "benchmark": "b", "max_rounds": 6})
     again.close()
+
+
+def test_extract_skips_a_quoted_answer_template_and_finds_the_real_code():
+    reply = (
+        "The required format is:\n<answer>\n```lean\n[Your corrected Lean code here]\n```\n</answer>\n"
+        "So here is mine:\n</answer>\n\n```lean\ntheorem t : 1 = 1 := by sorry\n```\n"
+    )
+    assert extract_lean(reply) == "theorem t : 1 = 1 := by sorry"
+
+
+
+def test_initial_prompt_asks_for_one_theorem_per_problem_named_after_the_id():
+    seen = []
+
+    class Spy:
+        name = "spy"
+
+        def generate(self, messages, system=None):
+            seen.append(messages[0].content)
+            return Completion(GOOD, 1, 1, "end_turn")
+
+    formalize("rmo_1", "q", Spy(), FakeValidator())
+    assert "one `theorem` per problem, named after the problem id" in seen[0]
+    assert "state all of them in that one theorem, joined with `∧`" in seen[0]
+    assert "start it with `import Mathlib`" in seen[0] and "end each theorem with `:= by sorry`" in seen[0]
+    assert seen[0].count("Problem rmo_1:") == 1

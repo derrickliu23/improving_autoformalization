@@ -70,6 +70,21 @@ def test_beq_plus_rejects_ill_typed(server):
 
 
 @needs_lean
+def test_beq_plus_problem_multi_theorem_pairs_in_order(server):
+    from autoformal.benchmarks.problem import split_lean_file
+    from autoformal.eval import beq_plus_problem
+
+    ref = "import Mathlib\n\ntheorem a (x : ℕ) : x + 0 = x := by sorry\n\ntheorem b (x y : ℕ) : x + y = y + x := by sorry\n"
+    header, stmt, flags = split_lean_file(ref)
+    problem = Problem(id="m", benchmark="demo", split="test", informal="", header=header, formal_statement=stmt, flags=flags)
+    same = "theorem p (n : ℕ) : n + 0 = n := by sorry\n\ntheorem q (m k : ℕ) : m + k = k + m := by sorry"
+    swapped = "theorem q (m k : ℕ) : m + k = k + m := by sorry\n\ntheorem p (n : ℕ) : n + 0 = n := by sorry"
+    assert beq_plus_problem(problem, same, server=server)
+    assert not beq_plus_problem(problem, swapped, server=server)  # order is assumed to match
+    assert not beq_plus_problem(problem, "theorem p (n : ℕ) : n + 0 = n := by sorry", server=server)  # missing part
+
+
+@needs_lean
 def test_beq_plus_problem(server):
     from autoformal.eval import beq_plus_problem
 
@@ -98,3 +113,19 @@ def test_beq_plus_on_the_authors_lean_version():
         assert not beq_plus(ALG419, NOT_EQUIVALENT[0].values[1], HEADER, server=srv)
     finally:
         srv.kill()
+
+
+@needs_lean
+def test_beq_plus_problem_with_a_helper_the_reference_also_declares(server):
+    """Without renaming, the model's `def f` is a redeclaration that Lean rejects, so its statement silently
+    uses the reference's `f`: a model whose own `f` is 0 would get a wrong True."""
+    from autoformal.benchmarks.problem import split_lean_file
+    from autoformal.eval import beq_plus_problem
+
+    ref = "import Mathlib\n\ndef f (n : ℕ) : ℕ := n + 1\n\ntheorem t (n : ℕ) : 0 < f n := by sorry\n"
+    header, stmt, flags = split_lean_file(ref)
+    problem = Problem(id="c", benchmark="demo", split="test", informal="", header=header, formal_statement=stmt, flags=flags)
+    wrong = "def f (n : ℕ) : ℕ := 0\n\ntheorem u (n : ℕ) : 0 < f n := by sorry"  # same text, but its own f is 0
+    right = "def f (n : ℕ) : ℕ := n + 1\n\ntheorem u (n : ℕ) : 0 < f n := by sorry"
+    assert not beq_plus_problem(problem, wrong, server=server)
+    assert beq_plus_problem(problem, right, server=server)

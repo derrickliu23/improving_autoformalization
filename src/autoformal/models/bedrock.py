@@ -21,12 +21,15 @@ class BedrockModel:
         region: str | None = None,
         max_tokens: int = 8192,
         temperature: float | None = None,
+        reasoning_effort: str | None = None,
         client: Any = None,
     ):
         self.name = model_id
         self.model_id = model_id
         self.max_tokens = max_tokens
         self.temperature = temperature
+        # Sent as `reasoning_effort` in additionalModelRequestFields (DeepSeek V3.2: "high" turns thinking on).
+        self.reasoning_effort = reasoning_effort
         if client is None:
             import boto3
             from botocore.config import Config
@@ -51,6 +54,8 @@ class BedrockModel:
             "messages": [{"role": m.role, "content": [{"text": m.content}]} for m in messages],
             "inferenceConfig": inference,
         }
+        if self.reasoning_effort:
+            kwargs["additionalModelRequestFields"] = {"reasoning_effort": self.reasoning_effort}
         if system:
             kwargs["system"] = [{"text": system}]
         response = self.client.converse(**kwargs)

@@ -9,7 +9,10 @@
             f <- MODEL(p, ctxt, f, PARSEERRORS(errors))
         return f
 
-The two prompts are the paper's (C.3.1 initial generation, C.3.2 iterative refinement), verbatim.
+The two prompts are the paper's (C.3.1 initial generation, C.3.2 iterative refinement), verbatim, except
+that the initial prompt has one added sentence (one theorem per problem or part, named after the problem id).
+Without it, models sometimes wrote only `def`s or a different number of theorems, and the metrics pair
+theorems by position.
 What the paper leaves open, and what is chosen here:
   * Where `ctxt` goes: the paper shows no placeholder for it in the prompts. It is added as a
     documentation block between the instructions and the problem. With `context=None` this is the
@@ -31,6 +34,8 @@ from autoformal.models import ChatModel, Message
 
 INITIAL_PROMPT = """You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.
 
+Write one `theorem` per problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem, joined with `∧`. Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need), and end each theorem with `:= by sorry`.
+
 **Output format** (and nothing else):
 ```lean
 ...
@@ -40,11 +45,16 @@ INITIAL_PROMPT = """You are an expert at writing Lean code. Your task is to conv
 {question}
 {solution}"""
 
-SOLUTION_BLOCK = """Solution (for context - incorporate the necessary details into the theorem statement, but do **not** include a proof):
+# The first sentence is the paper's (Appendix C.3.1); the second is ours.
+SOLUTION_BLOCK = """Solution (for context - incorporate the necessary details into the theorem statement, but do **not** include a proof). This is provided so that you have the answer to help you formalize the statement containing the answer:
 {solution}
 """
 
-CONTEXT_BLOCK = """Reference documentation (Mathlib imports, notation and examples relevant to this problem):
+# The opening is the paper's (Figure 2 shows "Below is Mathlib library documentation on some relevant packages
+# that you might need to use for your task. This is not an exhaustive ..."; the rest of the sentence is cut off
+# there, "list." is ours).
+CONTEXT_BLOCK = """Below is Mathlib library documentation on some relevant packages that you might need to use for your task. This is not an exhaustive list.
+
 {context}
 ---
 """
@@ -70,6 +80,7 @@ Make sure the lean code is formatted in ```lean <code> ``` in the <answer> block
 
 MAX_ROUNDS = 6  # "up to six iterations"
 
+_PLACEHOLDER = "[Your corrected Lean code here]"  # from the refinement prompt
 _ANSWER = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)
 _FENCE = re.compile(r"```(?:lean4?)?[ \t]*\n(.*?)```", re.DOTALL)
 _LEAN_OPEN = re.compile(r"^```lean4?[ \t]*\n", re.MULTILINE)
@@ -87,14 +98,23 @@ def extract_lean(reply: str) -> str | None:
     first, because models sometimes put a fenced block inside a doc comment in the code. If the reply
     has no ```lean fence, the last plain ``` block is used.
     """
-    answers = _ANSWER.findall(reply)
-    scope = answers[-1] if answers else reply
+    # Models sometimes quote the prompt's `<answer>` template while reasoning ("the format is
+    # <answer>```lean [Your corrected Lean code here]```</answer>"), so an answer block that still
+    # holds the placeholder is skipped; the last real one wins, else the whole reply is searched.
+    answers = [a for a in _ANSWER.findall(reply) if _PLACEHOLDER not in a]
+    for scope in (*reversed(answers), reply):
+        code = _code_in(scope)
+        if code:
+            return code
+    return None
+
+
+def _code_in(scope: str) -> str | None:
     parts = _LEAN_OPEN.split(scope)
     if len(parts) > 1:
         body = parts[-1]
         closes = list(_BARE_FENCE.finditer(body))
-        code = (body[: closes[-1].start()] if closes else body).strip()
-        return code or None
+        return (body[: closes[-1].start()] if closes else body).strip() or None
     blocks = _FENCE.findall(scope)
     return blocks[-1].strip() if blocks else None
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from .problem import Problem, normalize_statement, split_lean_file
@@ -62,6 +63,26 @@ def load_proofnet_sharp(root: Path) -> list[Problem]:
     return problems
 
 
+_THEOREM_LINE = re.compile(r"^\s*(?:theorem|lemma)\s", re.MULTILINE)
+_PROP_DEF = re.compile(r"^def (\w+) : Prop :=[ \t]*\n", re.MULTILINE)
+
+
+def def_statement_to_theorem(text: str) -> str | None:
+    """Turn a file whose statement is a final `def Name : Prop := body` into `theorem Name : body`.
+
+    Some references state the problem as a `Prop`-valued def instead of a theorem. The meaning
+    is the same; only the keyword and the missing proof differ. Returns None if the file already
+    has a theorem or has no such final def. A trailing `end` (of a `noncomputable section`) is
+    dropped, since Lean accepts a section that is open at the end of the file.
+    """
+    matches = list(_PROP_DEF.finditer(text))
+    if _THEOREM_LINE.search(text) or not matches:
+        return None
+    m = matches[-1]
+    body = re.sub(r"\n\s*end\s*$", "", text[m.end():].rstrip())
+    return f"{text[:m.start()]}theorem {m.group(1)} :\n{body}\n  := by\n  sorry\n"
+
+
 def load_indimathbench(root: Path) -> list[Problem]:
     """IndiMathBench (Biyani et al., 2025). 312 problems, no official split.
 
@@ -71,7 +92,13 @@ def load_indimathbench(root: Path) -> list[Problem]:
     rows = json.loads(_require(root / "indimathbench" / "indimathbench.json").read_text())
     problems = []
     for row in rows:
-        header, statement, flags = split_lean_file(row["formal_statement"])
+        raw, meta = row["formal_statement"], {}
+        patched = def_statement_to_theorem(raw)
+        if patched is not None:
+            meta["original_formal"], raw = raw, patched
+        header, statement, flags = split_lean_file(raw)
+        if patched is not None:
+            flags = (*flags, "def_to_theorem")
         problems.append(Problem(
             id=row["problem_id"],
             benchmark="indimathbench",
@@ -81,6 +108,6 @@ def load_indimathbench(root: Path) -> list[Problem]:
             formal_statement=statement,
             category=row["problem_category"],
             flags=flags,
-            meta={"raw_formal": row["formal_statement"]},
+            meta={"raw_formal": raw, "informal_solutions": row.get("informal_solutions", []), **meta},
         ))
     return problems

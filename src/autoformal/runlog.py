@@ -78,7 +78,10 @@ class RunLogger:
         path = self.dir / "config.json"
         if path.exists():
             old = json.loads(path.read_text())["settings"]
-            diff = {k: (old.get(k), v) for k, v in settings.items() if k in ("model", "benchmark", "split", "max_rounds", "temperature", "max_tokens", "context_dir", "lean_env") and old.get(k) != v}
+            # `or None`: settings added later (reasoning_effort, solution_ids) are absent from old configs.
+            keys = ("model", "benchmark", "split", "max_rounds", "temperature", "max_tokens", "context_dir", "lean_env",
+                    "reasoning_effort", "solution_ids")
+            diff = {k: (old.get(k), v) for k, v in settings.items() if k in keys and (old.get(k) or None) != (v or None)}
             if diff:
                 raise SystemExit(f"{self.dir} was started with different settings: {diff}")
             return

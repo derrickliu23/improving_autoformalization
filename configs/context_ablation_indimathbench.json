@@ -1,0 +1,47 @@
+{
+ "name": "context_ablation_indimathbench",
+ "benchmark": "indimathbench",
+ "description": "Eight problems (2 per category, seed 1) for comparing the refinement loop with and without the Mathlib documentation. Chosen from problems whose reference compiles in lean-4.22 and that were NOT in the sample the documentation was written from.",
+ "problems": [
+  {
+   "id": "rmo_2006_7",
+   "category": "Algebra",
+   "reference_chars": 169
+  },
+  {
+   "id": "rmo_2012.3_3",
+   "category": "Algebra",
+   "reference_chars": 117
+  },
+  {
+   "id": "rmo_2013.1_5",
+   "category": "Geometry",
+   "reference_chars": 412
+  },
+  {
+   "id": "rmo_2015.2_5",
+   "category": "Geometry",
+   "reference_chars": 497
+  },
+  {
+   "id": "inmo_2013_2",
+   "category": "Number Theory",
+   "reference_chars": 175
+  },
+  {
+   "id": "rmo_2016.1_3",
+   "category": "Number Theory",
+   "reference_chars": 177
+  },
+  {
+   "id": "inmo_2020_6",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 897
+  },
+  {
+   "id": "inmo_2023_1",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 347
+  }
+ ]
+}

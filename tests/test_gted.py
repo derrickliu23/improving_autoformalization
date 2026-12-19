@@ -81,3 +81,15 @@ def test_works_on_the_older_lean_version():
     with GTEDScorer(num_workers=1, lean_env="lean-4.8") as s:
         assert s.similarity(HEADER, REF, HEADER, REF).similarity == 1.0
         assert s.similarity(HEADER, REF, HEADER, RENAMED).similarity > 0.9
+
+
+@needs_lean
+def test_problem_similarity_multi_theorem_averages_over_ordered_pairs():
+    from autoformal.benchmarks.problem import Problem, split_lean_file
+
+    ref = "import Mathlib\n\ntheorem a (x : ℕ) : x + 0 = x := by sorry\n\ntheorem b (x y : ℕ) : x + y = y + x := by sorry\n"
+    header, stmt, flags = split_lean_file(ref)
+    problem = Problem(id="m", benchmark="demo", split="test", informal="", header=header, formal_statement=stmt, flags=flags)
+    with GTEDScorer(num_workers=1) as s:
+        assert s.problem_similarity(problem, stmt) == 1.0
+        assert s.problem_similarity(problem, "theorem a (x : ℕ) : x + 0 = x := by sorry") is None  # missing part

@@ -29,8 +29,9 @@ def load_benchmark(
     """Load a benchmark as a list of `Problem`s, in file order.
 
     split: "valid", "test", or None for both. IndiMathBench has only "test".
-    include_unusable: keep problems whose reference is not a single theorem
-        (see `EXCLUDING_FLAGS`). Off by default so metrics never see them.
+    include_unusable: keep problems whose reference has no theorem or whose proof could not be
+        stripped (see `EXCLUDING_FLAGS`). Off by default so metrics never see them. Multi-theorem
+        references are kept (flag `multi_theorem`; see `Problem.parts`).
     """
     if name not in _LOADERS:
         raise KeyError(f"unknown benchmark {name!r}; choose from {', '.join(BENCHMARKS)}")
