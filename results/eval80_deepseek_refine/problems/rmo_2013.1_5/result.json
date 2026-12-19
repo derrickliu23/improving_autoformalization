@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.1_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_1_5 (A B C D E : P)\n    (hABC : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hA : ∠ B A C = π / 2)\n    (hAB : dist A B = dist A C)\n    (hD : D = AffineMap.lineMap B C ((1 : ℝ)/4))\n    (hE : E = AffineMap.lineMap B C ((2 : ℝ)/3)) :\n    ∠ D A E = π / 4 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40065,
+  "output_tokens": 6034,
+  "model_seconds": 168.46,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_1_5 (A B C D E : P)\n    (hABC : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hA : ∠ B A C = π / 2)\n    (hAB : dist A B = dist A C)\n    (hD : D = AffineMap.lineMap B C ((1 : ℝ)/4))\n    (hE : E = AffineMap.lineMap B C ((2 : ℝ)/3)) :\n    ∠ D A E = π / 4",
+  "flags": [
+    "aux_defs"
+  ]
+}

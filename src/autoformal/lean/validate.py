@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import time
 
 from lean_interact import AutoLeanServer, Command, LeanREPLConfig
 from lean_interact.interface import CommandResponse
@@ -31,9 +32,14 @@ class LeanValidator:
     first use; use as a context manager, or call `close()`.
     """
 
-    def __init__(self, config: LeanREPLConfig | None = None, timeout: int = 120):
+    def __init__(self, config: LeanREPLConfig | None = None, timeout: int = 120,
+                 memory_retries: int = 20, memory_wait: float = 60.0):
         self._config = config
         self.timeout = timeout
+        # LeanInteract raises MemoryError when system memory stays above 80% through its own restarts,
+        # e.g. while several runs share the machine. Wait for memory to free up instead of failing the run.
+        self.memory_retries = memory_retries
+        self.memory_wait = memory_wait
         self._server: AutoLeanServer | None = None
 
     def validate(self, code: str) -> list[str]:
@@ -44,12 +50,25 @@ class LeanValidator:
 
             self._server = AutoLeanServer(config=self._config or repl_config())
         try:
-            out = self._server.run(Command(cmd=code), timeout=self.timeout)
+            out = self._run(code)
         except TimeoutError:
             return [f"Lean timed out after {self.timeout}s"]
         if not isinstance(out, CommandResponse):
             return [f"Lean failed to process the file: {out}"]
         return format_errors(code, out.messages)
+
+    def _run(self, code: str):
+        for attempt in range(self.memory_retries + 1):
+            try:
+                return self._server.run(Command(cmd=code), timeout=self.timeout)
+            except MemoryError:
+                if attempt == self.memory_retries:
+                    raise
+                self.close()
+                time.sleep(self.memory_wait)
+                from .environments import repl_config
+
+                self._server = AutoLeanServer(config=self._config or repl_config())
 
     def close(self) -> None:
         if self._server is not None:

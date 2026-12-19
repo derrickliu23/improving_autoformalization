@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2013_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2013_1 (Γ₁ Γ₂ : Sphere P) (O₁ O₂ R P₁ Q₁ K : P)\n    (hO₁_center : O₁ = Γ₁.center)\n    (hO₂_center : O₂ = Γ₂.center)\n    (hR : Γ₁.IsExtTangentAt Γ₂ R)\n    (hP₁ : Γ₂.IsTangentAt P₁ (line[ℝ, K, P₁]))\n    (hQ₁ : Γ₂.IsTangentAt Q₁ (line[ℝ, K, Q₁]))\n    (hKP₁ : K ≠ P₁)\n    (hKQ₁ : K ≠ Q₁)\n    (hO₁_on_l1 : O₁ ∈ line[ℝ, K, P₁])\n    (hO₂_on_l2 : O₂ ∈ line[ℝ, K, Q₁])\n    (hNotParallel : ¬ line[ℝ, K, P₁] ∥ line[ℝ, K, Q₁])\n    (hKP_eq_KQ : dist K P₁ = dist K Q₁) :\n    dist P₁ Q₁ = dist Q₁ R ∧ dist Q₁ R = dist R P₁ := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 38792,
+  "output_tokens": 1429,
+  "model_seconds": 20.64,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2013_1 (Γ₁ Γ₂ : Sphere P) (O₁ O₂ R P₁ Q₁ K : P)\n    (hO₁_center : O₁ = Γ₁.center)\n    (hO₂_center : O₂ = Γ₂.center)\n    (hR : Γ₁.IsExtTangentAt Γ₂ R)\n    (hP₁ : Γ₂.IsTangentAt P₁ (line[ℝ, K, P₁]))\n    (hQ₁ : Γ₂.IsTangentAt Q₁ (line[ℝ, K, Q₁]))\n    (hKP₁ : K ≠ P₁)\n    (hKQ₁ : K ≠ Q₁)\n    (hO₁_on_l1 : O₁ ∈ line[ℝ, K, P₁])\n    (hO₂_on_l2 : O₂ ∈ line[ℝ, K, Q₁])\n    (hNotParallel : ¬ line[ℝ, K, P₁] ∥ line[ℝ, K, Q₁])\n    (hKP_eq_KQ : dist K P₁ = dist K Q₁) :\n    dist P₁ Q₁ = dist Q₁ R ∧ dist Q₁ R = dist R P₁",
+  "flags": [
+    "aux_defs"
+  ]
+}

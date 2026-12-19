@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2010_6:\nDefine a sequence \\((a_n)_{n \\geq 0}\\) by \\( a_0 = 0, a_1 = 1 \\) and\n\\[\na_n = 2a_{n-1} + a_{n-2},\n\\]\nfor \\( n \\geq 2 \\).\n\n(a) For every \\( m > 0 \\) and \\( 0 \\leq j \\leq m \\), prove that \\( 2a_m \\) divides \\( a_{m+j} + (-1)^ja_{m-j} \\).\n\n(b) Suppose \\( 2^k \\) divides \\( n \\) for some natural numbers \\( n \\) and \\( k \\). Prove that \\( 2^k \\) divides \\( a_n \\).\n",
+  "reply": "```lean\nimport Mathlib\n\ndef a : ℕ → ℤ\n| 0 => 0\n| 1 => 1\n| n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 : \n  (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m → (2 * a m) ∣ (a (m + j) + (-1) ^ j * a (m - j))) ∧\n  (∀ n k : ℕ, 2^k ∣ n → (2^k : ℤ) ∣ a n) := by sorry\n```",
+  "code": "import Mathlib\n\ndef a : ℕ → ℤ\n| 0 => 0\n| 1 => 1\n| n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 : \n  (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m → (2 * a m) ∣ (a (m + j) + (-1) ^ j * a (m - j))) ∧\n  (∀ n k : ℕ, 2^k ∣ n → (2^k : ℤ) ∣ a n) := by sorry",
+  "errors": [],
+  "input_tokens": 351,
+  "output_tokens": 8072,
+  "stop_reason": "end_turn",
+  "model_seconds": 112.69705962500302,
+  "validate_seconds": 0.03801495803054422,
+  "problem_id": "inmo_2010_6"
+}

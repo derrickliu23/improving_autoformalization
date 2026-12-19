@@ -1,6 +1,6 @@
 """Build a category-balanced evaluation subset of IndiMathBench and write it as a problem-set JSON.
 
-    python -m autoformal.benchmarks.subset --per-category 20 --seed 0 \\
+    python -m autoformal.benchmarks.subset --per-category 20 --seed 0 --answer-free --fill-with-solutions \\
         --out configs/indimathbench_eval80.json
 
 Problems come from a pool that avoids the ones used to write the Mathlib documentation

@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2003_5:\nLet ABC be a triangle with sides a, b, c. Consider a triangle A1B1C1 with sides equal to \\( a + \\frac{b}{2}, b + \\frac{c}{2}, c + \\frac{a}{2} \\). Show that\n\n\\[ [A_1B_1C_1] \\geq \\frac{9}{4}[ABC], \\]\n\nwhere [XY Z] denotes the area of the triangle XY Z.\n",
+  "reply": "```lean\nimport Mathlib\n\nopen Real\n\n-- Helper to compute area of triangle using Heron's formula\ndef triangleArea (x y z : ℝ) : ℝ :=\n  let s := (x + y + z) / 2\n  sqrt (s * (s - x) * (s - y) * (s - z))\n\ntheorem inmo_2003_5 :\n  ∀ a b c : ℝ,\n    a > 0 → b > 0 → c > 0 →\n    -- Triangle inequalities for original triangle ABC\n    a + b > c → a + c > b → b + c > a →\n    -- Triangle inequalities for A1B1C1\n    (a + b/2) + (b + c/2) > c + a/2 →\n    (b + c/2) + (c + a/2) > a + b/2 →\n    (c + a/2) + (a + b/2) > b + c/2 →\n    -- Area inequality\n    triangleArea (a + b/2) (b + c/2) (c + a/2) ≥ (9/4) * triangleArea a b c :=\nby sorry\n```",
+  "code": "import Mathlib\n\nopen Real\n\n-- Helper to compute area of triangle using Heron's formula\ndef triangleArea (x y z : ℝ) : ℝ :=\n  let s := (x + y + z) / 2\n  sqrt (s * (s - x) * (s - y) * (s - z))\n\ntheorem inmo_2003_5 :\n  ∀ a b c : ℝ,\n    a > 0 → b > 0 → c > 0 →\n    -- Triangle inequalities for original triangle ABC\n    a + b > c → a + c > b → b + c > a →\n    -- Triangle inequalities for A1B1C1\n    (a + b/2) + (b + c/2) > c + a/2 →\n    (b + c/2) + (c + a/2) > a + b/2 →\n    (c + a/2) + (a + b/2) > b + c/2 →\n    -- Area inequality\n    triangleArea (a + b/2) (b + c/2) (c + a/2) ≥ (9/4) * triangleArea a b c :=\nby sorry",
+  "errors": [
+    "6:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\n    def triangleArea (x y z : ℝ) : ℝ :="
+  ],
+  "input_tokens": 291,
+  "output_tokens": 269,
+  "stop_reason": "end_turn",
+  "model_seconds": 4.268779542006087,
+  "validate_seconds": 0.04337370797293261,
+  "problem_id": "inmo_2003_5"
+}

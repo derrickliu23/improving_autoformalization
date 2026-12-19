@@ -109,7 +109,7 @@ end-to-end checks; use it with `--problem-set configs/probe_indimathbench.json` 
 reference formalization compiles in `lean-4.22` (the other 5 are listed under `excluded` with
 their first error); use it for full runs and for BEq+/GTED, which need a compiling reference.
 
-`configs/indimathbench_eval80_answerfree.json` is the evaluation set: 80 problems, 20 per category, avoiding
+`configs/indimathbench_eval80.json` is the evaluation set: 80 problems, 20 per category, avoiding
 the problems used to write the Mathlib documentation and, as far as possible, problems that ask for an answer
 (find/determine/is it possible, by keyword), because the reference formalization has to contain an answer the
 model cannot know. Set Theory has only 11 such problems, so 9 answer-seeking ones fill it; they carry

@@ -1,0 +1,18 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2016_1_6 : ∀ {α : Type*} [LinearOrderedCancelAddCommMonoid α] [NoZeroSMulDivisors ℕ α] (a : ℕ → α),\n    (∀ m n, m < n → a m < a n) → (∃ (b : ℕ → α) (f : ℕ → ℕ), StrictMono f ∧ ∀ n, b n = a (f n) ∧ ∃ c r : α, r ≠ 0 ∧ ∀ k, b k = c * r ^ k) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:38: error: invalid binder annotation, type is not a class instance\n  LinearOrderedCancelAddCommMonoid α\n\nNote: Use the command `set_option checkBinderAnnotations false` to disable the check\n    theorem rmo_2016_1_6 : ∀ {α : Type*} [LinearOrderedCancelAddCommMonoid α] [NoZeroSMulDivisors ℕ α] (a : ℕ → α),",
+    "3:0: error: unused universe parameter 'u_1'\n    theorem rmo_2016_1_6 : ∀ {α : Type*} [LinearOrderedCancelAddCommMonoid α] [NoZeroSMulDivisors ℕ α] (a : ℕ → α),"
+  ],
+  "input_tokens": 249,
+  "output_tokens": 133,
+  "model_seconds": 1.76,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2016_1_6 : ∀ {α : Type*} [LinearOrderedCancelAddCommMonoid α] [NoZeroSMulDivisors ℕ α] (a : ℕ → α),\n    (∀ m n, m < n → a m < a n) → (∃ (b : ℕ → α) (f : ℕ → ℕ), StrictMono f ∧ ∀ n, b n = a (f n) ∧ ∃ c r : α, r ≠ 0 ∧ ∀ k, b k = c * r ^ k)",
+  "flags": []
+}

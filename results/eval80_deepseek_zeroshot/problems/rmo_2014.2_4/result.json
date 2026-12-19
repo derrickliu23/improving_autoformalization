@@ -1,0 +1,24 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Data.Nat.Prime\nimport Mathlib.Data.Finset.Basic\nimport Mathlib.Algebra.BigOperators.Basic\nimport Mathlib.Data.Rat.Basic\n\nopen Finset\nopen BigOperators\n\ndef P (n : ℕ) : ℕ :=\n  if h : n ≥ 2 then\n    (filter Nat.Prime (range (n + 1))).max' (by\n      have h2 : 2 ∈ filter Nat.Prime (range (n + 1)) := by\n        simp [h, Nat.prime_two]\n      exact ⟨2, h2⟩)\n  else 0\n\ndef N (n : ℕ) : ℕ :=\n  if h : n ≥ 2 then\n    Nat.nextPrime (P n + 1)\n  else 0\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (hprime : Nat.Prime (n + 1)) :\n    (∑ k in Icc 2 n, (1 : ℚ) / ((P k : ℚ) * (N k : ℚ))) = (n - 1 : ℚ) / (2 * (n : ℚ) + 2) := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/Prime.olean' of module Mathlib.Data.Nat.Prime does not exist\n    import Mathlib.Data.Nat.Prime",
+    "6:5: error: unknown namespace 'Finset'\n    open Finset",
+    "7:5: error: unknown namespace 'BigOperators'\n    open BigOperators",
+    "9:20: error: unexpected token 'if'; expected term\n    def P (n : ℕ) : ℕ :=",
+    "17:20: error: unexpected token 'if'; expected term\n    def N (n : ℕ) : ℕ :=",
+    "22:37: error: expected token\n    theorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (hprime : Nat.Prime (n + 1)) :"
+  ],
+  "input_tokens": 359,
+  "output_tokens": 6109,
+  "model_seconds": 162.98,
+  "header": "import Mathlib.Data.Nat.Prime\nimport Mathlib.Data.Finset.Basic\nimport Mathlib.Algebra.BigOperators.Basic\nimport Mathlib.Data.Rat.Basic\n\nopen Finset\nopen BigOperators\n\n",
+  "statement": "def P (n : ℕ) : ℕ :=\n  if h : n ≥ 2 then\n    (filter Nat.Prime (range (n + 1))).max' (by\n      have h2 : 2 ∈ filter Nat.Prime (range (n + 1)) := by\n        simp [h, Nat.prime_two]\n      exact ⟨2, h2⟩)\n  else 0\n\ndef N (n : ℕ) : ℕ :=\n  if h : n ≥ 2 then\n    Nat.nextPrime (P n + 1)\n  else 0\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (hprime : Nat.Prime (n + 1)) :\n    (∑ k in Icc 2 n, (1 : ℚ) / ((P k : ℚ) * (N k : ℚ))) = (n - 1 : ℚ) / (2 * (n : ℚ) + 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

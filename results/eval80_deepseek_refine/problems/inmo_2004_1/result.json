@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2004_1",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2004_1 (A B C D K L M N Q : P)\n    (h_conv : ConvexQuad A B C D)\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (hQ_mid : Q = midpoint ℝ K M)\n    (hQ_line : Q ∈ line[ℝ, B, D])\n    (hQ_dist : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (h_ratio : dist L K * dist C B = dist L M * dist C D) :\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n      ∠ A B C = π / 2 ∧ ∠ B C D = π / 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19841,
+  "output_tokens": 4858,
+  "model_seconds": 138.97,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2004_1 (A B C D K L M N Q : P)\n    (h_conv : ConvexQuad A B C D)\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (hQ_mid : Q = midpoint ℝ K M)\n    (hQ_line : Q ∈ line[ℝ, B, D])\n    (hQ_dist : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (h_ratio : dist L K * dist C B = dist L M * dist C D) :\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n      ∠ A B C = π / 2 ∧ ∠ B C D = π / 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

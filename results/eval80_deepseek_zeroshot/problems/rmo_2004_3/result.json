@@ -1,0 +1,21 @@
+{
+  "problem_id": "rmo_2004_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Data.Int.Gcd\nimport Mathlib.Data.Int.Parity\n\ndef lam_seq (m : ℤ) : ℕ → ℤ\n  | 0 => 2\n  | 1 => -m\n  | n+2 => -m * lam_seq m (n+1) + lam_seq m n\n\ntheorem rmo_2004_3 (m : ℤ) (hm : Odd m) : ∀ n : ℕ, Int.gcd (lam_seq m n) (lam_seq m (n+1)) = 1 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Int/Parity.olean' of module Mathlib.Data.Int.Parity does not exist\n    import Mathlib.Data.Int.Gcd",
+    "6:8: error: unexpected token '-'; expected term\n    | 1 => -m",
+    "9:86: error: unexpected token '+'; expected ')', ',' or ':'\n    theorem rmo_2004_3 (m : ℤ) (hm : Odd m) : ∀ n : ℕ, Int.gcd (lam_seq m n) (lam_seq m (n+1)) = 1 := by sorry"
+  ],
+  "input_tokens": 270,
+  "output_tokens": 8262,
+  "model_seconds": 211.54,
+  "header": "import Mathlib.Data.Int.Gcd\nimport Mathlib.Data.Int.Parity\n\n",
+  "statement": "def lam_seq (m : ℤ) : ℕ → ℤ\n  | 0 => 2\n  | 1 => -m\n  | n+2 => -m * lam_seq m (n+1) + lam_seq m n\n\ntheorem rmo_2004_3 (m : ℤ) (hm : Odd m) : ∀ n : ℕ, Int.gcd (lam_seq m n) (lam_seq m (n+1)) = 1",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ninductive Color : Type\n  | red\n  | blue\n  | green\n\nopen Color\n\ndef dot (a b : ℤ × ℤ) : ℤ := a.1 * b.1 + a.2 * b.2\n\ndef IsRightTriangle (a b c : ℤ × ℤ) : Prop :=\n  dot (b - a) (c - a) = 0 ∨ dot (a - b) (c - b) = 0 ∨ dot (a - c) (b - c) = 0\n\ntheorem inmo_2008_4 : ∀ (f : ℤ × ℤ → Color), f (0,0) = red → f (0,1) = blue → (∃ p, f p = green) → ∃ a b c, f a = red ∧ f b = blue ∧ f c = green ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ IsRightTriangle a b c := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 267,
+  "output_tokens": 5598,
+  "model_seconds": 166.96,
+  "header": "import Mathlib\n\n",
+  "statement": "inductive Color : Type\n  | red\n  | blue\n  | green\n\nopen Color\n\ndef dot (a b : ℤ × ℤ) : ℤ := a.1 * b.1 + a.2 * b.2\n\ndef IsRightTriangle (a b c : ℤ × ℤ) : Prop :=\n  dot (b - a) (c - a) = 0 ∨ dot (a - b) (c - b) = 0 ∨ dot (a - c) (b - c) = 0\n\ntheorem inmo_2008_4 : ∀ (f : ℤ × ℤ → Color), f (0,0) = red → f (0,1) = blue → (∃ p, f p = green) → ∃ a b c, f a = red ∧ f b = blue ∧ f c = green ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ IsRightTriangle a b c",
+  "flags": [
+    "aux_defs"
+  ]
+}

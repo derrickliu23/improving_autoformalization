@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen EuclideanGeometry\n\ntheorem inmo_2009_1\n    (A B C P M N : EuclideanSpace ℝ (Fin 2))\n    (h_noncollinear : ¬ Collinear ℝ ({A, B, C} : Set _))\n    (hP_interior : P ∈ interior (convexHull ℝ ({A, B, C} : Set _)))\n    (h_angle_BPC : Angle B P C = π / 2)\n    (h_angle_eq : Angle B A P = Angle B C P)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (h_dist : dist B P = 2 * dist P M) :\n    Collinear ℝ ({A, P, N} : Set _) :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "8:19: error: Function expected at\n  Angle\nbut this term has type\n  ?m.4580\n\nNote: Expected a function because this term is being applied to the argument\n  B\n    (h_angle_BPC : Angle B P C = π / 2)",
+    "9:18: error: Function expected at\n  Angle\nbut this term has type\n  ?m.4580\n\nNote: Expected a function because this term is being applied to the argument\n  B\n    (h_angle_eq : Angle B A P = Angle B C P)",
+    "9:32: error: Function expected at\n  Angle\nbut this term has type\n  ?m.4580\n\nNote: Expected a function because this term is being applied to the argument\n  B\n    (h_angle_eq : Angle B A P = Angle B C P)"
+  ],
+  "input_tokens": 275,
+  "output_tokens": 4025,
+  "model_seconds": 53.81,
+  "header": "import Mathlib\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2009_1\n    (A B C P M N : EuclideanSpace ℝ (Fin 2))\n    (h_noncollinear : ¬ Collinear ℝ ({A, B, C} : Set _))\n    (hP_interior : P ∈ interior (convexHull ℝ ({A, B, C} : Set _)))\n    (h_angle_BPC : Angle B P C = π / 2)\n    (h_angle_eq : Angle B A P = Angle B C P)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (h_dist : dist B P = 2 * dist P M) :\n    Collinear ℝ ({A, P, N} : Set _)",
+  "flags": []
+}

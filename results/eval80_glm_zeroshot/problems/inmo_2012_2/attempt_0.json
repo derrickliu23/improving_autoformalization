@@ -1,0 +1,22 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2012_2:\nLet \\( p_1 < p_2 < p_3 < p_4 \\) and \\( q_1 < q_2 < q_3 < q_4 \\) be two sets of prime numbers such that \\( p_4 - p_1 = 8 \\) and \\( q_4 - q_1 = 8 \\). Suppose \\( p_1 > 5 \\) and \\( q_1 > 5 \\). Prove that 30 divides \\( p_1 - q_1 \\).\n",
+  "reply": "```lean\nimport Mathlib\n\nopen Nat\n\ntheorem inmo_2012_2 (p1 p2 p3 p4 q1 q2 q3 q4 : ℕ)\n    (hp1 : Prime p1) (hp2 : Prime p2) (hp3 : Prime p3) (hp4 : Prime p4)\n    (hq1 : Prime q1) (hq2 : Prime q2) (hq3 : Prime q3) (hq4 : Prime q4)\n    (hpgt : p1 > 5) (hqgt : q1 > 5)\n    (hpord : p1 < p2 ∧ p2 < p3 ∧ p3 < p4)\n    (hqord : q1 < q2 ∧ q2 < q3 ∧ q3 < q4)\n    (hpgap : p4 - p1 = 8)\n    (hqgap : q4 - q1 = 8) :\n    (30 : ℤ) ∣ (p1 : ℤ) - q1 := by sorry\n```",
+  "code": "import Mathlib\n\nopen Nat\n\ntheorem inmo_2012_2 (p1 p2 p3 p4 q1 q2 q3 q4 : ℕ)\n    (hp1 : Prime p1) (hp2 : Prime p2) (hp3 : Prime p3) (hp4 : Prime p4)\n    (hq1 : Prime q1) (hq2 : Prime q2) (hq3 : Prime q3) (hq4 : Prime q4)\n    (hpgt : p1 > 5) (hqgt : q1 > 5)\n    (hpord : p1 < p2 ∧ p2 < p3 ∧ p3 < p4)\n    (hqord : q1 < q2 ∧ q2 < q3 ∧ q3 < q4)\n    (hpgap : p4 - p1 = 8)\n    (hqgap : q4 - q1 = 8) :\n    (30 : ℤ) ∣ (p1 : ℤ) - q1 := by sorry",
+  "errors": [
+    "6:11: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime p1 : Prop\n  \n  Nat.Prime p1 : Prop\n    (hp1 : Prime p1) (hp2 : Prime p2) (hp3 : Prime p3) (hp4 : Prime p4)",
+    "6:28: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime p2 : Prop\n  \n  Nat.Prime p2 : Prop\n    (hp1 : Prime p1) (hp2 : Prime p2) (hp3 : Prime p3) (hp4 : Prime p4)",
+    "6:45: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime p3 : Prop\n  \n  Nat.Prime p3 : Prop\n    (hp1 : Prime p1) (hp2 : Prime p2) (hp3 : Prime p3) (hp4 : Prime p4)",
+    "6:62: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime p4 : Prop\n  \n  Nat.Prime p4 : Prop\n    (hp1 : Prime p1) (hp2 : Prime p2) (hp3 : Prime p3) (hp4 : Prime p4)",
+    "7:11: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime q1 : Prop\n  \n  Nat.Prime q1 : Prop\n    (hq1 : Prime q1) (hq2 : Prime q2) (hq3 : Prime q3) (hq4 : Prime q4)",
+    "7:28: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime q2 : Prop\n  \n  Nat.Prime q2 : Prop\n    (hq1 : Prime q1) (hq2 : Prime q2) (hq3 : Prime q3) (hq4 : Prime q4)",
+    "7:45: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime q3 : Prop\n  \n  Nat.Prime q3 : Prop\n    (hq1 : Prime q1) (hq2 : Prime q2) (hq3 : Prime q3) (hq4 : Prime q4)",
+    "7:62: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime q4 : Prop\n  \n  Nat.Prime q4 : Prop\n    (hq1 : Prime q1) (hq2 : Prime q2) (hq3 : Prime q3) (hq4 : Prime q4)"
+  ],
+  "input_tokens": 296,
+  "output_tokens": 11847,
+  "stop_reason": "end_turn",
+  "model_seconds": 198.13028391695116,
+  "validate_seconds": 0.0295985410339199,
+  "problem_id": "inmo_2012_2"
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- Let $(a_1, a_2, a_3, \\ldots)$ be a strictly increasing sequence of positive integers in an\narithmetic progression. Prove that there is an infinite subsequence of the given sequence\nwhose terms are in a geometric progression. -/\ntheorem rmo_2016_1_6 (a : ℕ → ℕ) (hmono : StrictMono a) (hap : ∃ d : ℕ, ∀ n, a (n + 1) = a n + d)\n    (hpos : ∀ n, 0 < a n) :\n    ∃ (φ : ℕ → ℕ) (r : ℕ), StrictMono φ ∧ 2 ≤ r ∧ ∀ n, a (φ (n + 1)) = r * a (φ n) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23294,
+  "output_tokens": 7852,
+  "model_seconds": 128.53,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- Let $(a_1, a_2, a_3, \\ldots)$ be a strictly increasing sequence of positive integers in an\narithmetic progression. Prove that there is an infinite subsequence of the given sequence\nwhose terms are in a geometric progression. -/\ntheorem rmo_2016_1_6 (a : ℕ → ℕ) (hmono : StrictMono a) (hap : ∃ d : ℕ, ∀ n, a (n + 1) = a n + d)\n    (hpos : ∀ n, 0 < a n) :\n    ∃ (φ : ℕ → ℕ) (r : ℕ), StrictMono φ ∧ 2 ≤ r ∧ ∀ n, a (φ (n + 1)) = r * a (φ n)",
+  "flags": []
+}

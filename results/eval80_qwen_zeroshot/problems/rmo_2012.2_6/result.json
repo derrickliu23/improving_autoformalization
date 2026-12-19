@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2012.2_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2012_2_6 : ∀ (x y z : ℝ), x + y + z = 0 → x * y + y * z + z * x = -3 → ∃ c : ℝ, x^3 * y + y^3 * z + z^3 * x = c := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 246,
+  "output_tokens": 83,
+  "model_seconds": 0.72,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2012_2_6 : ∀ (x y z : ℝ), x + y + z = 0 → x * y + y * z + z * x = -3 → ∃ c : ℝ, x^3 * y + y^3 * z + z^3 * x = c",
+  "flags": []
+}

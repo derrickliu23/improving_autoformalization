@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Matrix\nopen Finset\n\ntheorem rmo_2001_4 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ) (hn : Nat.Odd n)\n    (h_symm : ∀ i j, A i j = A j i) (h_row : ∀ i, image (A i) univ = Icc 1 n) :\n    image (fun i : Fin n => A i i) univ = Icc 1 n := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:64: error: unknown constant 'Nat.Odd'\n    theorem rmo_2001_4 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ) (hn : Nat.Odd n)"
+  ],
+  "input_tokens": 289,
+  "output_tokens": 6899,
+  "model_seconds": 177.42,
+  "header": "import Mathlib\n\nopen Matrix\nopen Finset\n\n",
+  "statement": "theorem rmo_2001_4 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ) (hn : Nat.Odd n)\n    (h_symm : ∀ i j, A i j = A j i) (h_row : ∀ i, image (A i) univ = Icc 1 n) :\n    image (fun i : Fin n => A i i) univ = Icc 1 n",
+  "flags": []
+}

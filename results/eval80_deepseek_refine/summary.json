@@ -1,0 +1,10 @@
+{
+  "problems": 80,
+  "compiled": 78,
+  "refinements": 40,
+  "input_tokens": 2539740,
+  "output_tokens": 489430,
+  "model_seconds": 15204.6,
+  "compile_rate": 0.975,
+  "mean_refinements": 0.5
+}

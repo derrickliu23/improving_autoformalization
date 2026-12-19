@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.2_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem rmo_2015_2_2 (a b s t : ℝ) (hne : s ≠ t) \n    (hs : (X^2 + C a * X + C b : ℝ[X]).eval s = t) \n    (ht : (X^2 + C a * X + C b : ℝ[X]).eval t = s) :\n    (X^2 + C a * X + C (b - s * t) : ℝ[X]).IsRoot (b - s * t) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17793,
+  "output_tokens": 7105,
+  "model_seconds": 126.4,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem rmo_2015_2_2 (a b s t : ℝ) (hne : s ≠ t) \n    (hs : (X^2 + C a * X + C b : ℝ[X]).eval s = t) \n    (ht : (X^2 + C a * X + C b : ℝ[X]).eval t = s) :\n    (X^2 + C a * X + C (b - s * t) : ℝ[X]).IsRoot (b - s * t)",
+  "flags": []
+}

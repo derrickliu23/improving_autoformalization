@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- A stromino is a 3 × 1 rectangle placed either horizontally or vertically on a 5 × 5 board.\n    This predicate defines when a finset of three squares forms a stromino. -/\ndef IsStromino (t : Finset (Fin 5 × Fin 5)) : Prop :=\n  t.card = 3 ∧\n  ((∃ r : Fin 5, ∃ c : Fin 5, ∃ hle : (c : ℕ) ≤ 2,\n      let c1 : Fin 5 := ⟨(c : ℕ) + 1, by\n        have hc_val : (c : ℕ) < 5 := c.2\n        omega⟩\n      let c2 : Fin 5 := ⟨(c : ℕ) + 2, by\n        have hc_val : (c : ℕ) < 5 := c.2\n        omega⟩\n      t = {(r, c), (r, c1), (r, c2)}) ∨\n   (∃ c : Fin 5, ∃ r : Fin 5, ∃ hle : (r : ℕ) ≤ 2,\n      let r1 : Fin 5 := ⟨(r : ℕ) + 1, by\n        have hr_val : (r : ℕ) < 5 := r.2\n        omega⟩\n      let r2 : Fin 5 := ⟨(r : ℕ) + 2, by\n        have hr_val : (r : ℕ) < 5 := r.2\n        omega⟩\n      t = {(r, c), (r1, c), (r2, c)}))\n\n/-- It is impossible to cover a 5 × 5 board with 16 strominos such that every square is covered\n    by either one or two strominos. -/\ntheorem inmo_2020_6 : ¬ ∃ (S : Finset (Finset (Fin 5 × Fin 5))),\n    #S = 16 ∧\n    (∀ t ∈ S, IsStromino t) ∧\n    (∀ p : Fin 5 × Fin 5, ∃ t ∈ S, p ∈ t) ∧\n    (∀ p : Fin 5 × Fin 5, 1 ≤ (S.filter (fun t => p ∈ t)).card ∧ (S.filter (fun t => p ∈ t)).card ≤ 2) := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 75468,
+  "output_tokens": 15208,
+  "model_seconds": 513.34,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- A stromino is a 3 × 1 rectangle placed either horizontally or vertically on a 5 × 5 board.\n    This predicate defines when a finset of three squares forms a stromino. -/\ndef IsStromino (t : Finset (Fin 5 × Fin 5)) : Prop :=\n  t.card = 3 ∧\n  ((∃ r : Fin 5, ∃ c : Fin 5, ∃ hle : (c : ℕ) ≤ 2,\n      let c1 : Fin 5 := ⟨(c : ℕ) + 1, by\n        have hc_val : (c : ℕ) < 5 := c.2\n        omega⟩\n      let c2 : Fin 5 := ⟨(c : ℕ) + 2, by\n        have hc_val : (c : ℕ) < 5 := c.2\n        omega⟩\n      t = {(r, c), (r, c1), (r, c2)}) ∨\n   (∃ c : Fin 5, ∃ r : Fin 5, ∃ hle : (r : ℕ) ≤ 2,\n      let r1 : Fin 5 := ⟨(r : ℕ) + 1, by\n        have hr_val : (r : ℕ) < 5 := r.2\n        omega⟩\n      let r2 : Fin 5 := ⟨(r : ℕ) + 2, by\n        have hr_val : (r : ℕ) < 5 := r.2\n        omega⟩\n      t = {(r, c), (r1, c), (r2, c)}))\n\n/-- It is impossible to cover a 5 × 5 board with 16 strominos such that every square is covered\n    by either one or two strominos. -/\ntheorem inmo_2020_6 : ¬ ∃ (S : Finset (Finset (Fin 5 × Fin 5))),\n    #S = 16 ∧\n    (∀ t ∈ S, IsStromino t) ∧\n    (∀ p : Fin 5 × Fin 5, ∃ t ∈ S, p ∈ t) ∧\n    (∀ p : Fin 5 × Fin 5, 1 ≤ (S.filter (fun t => p ∈ t)).card ∧ (S.filter (fun t => p ∈ t)).card ≤ 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

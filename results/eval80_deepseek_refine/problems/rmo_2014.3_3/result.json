@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2014.3_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem rmo_2014_3_3 : {n : ℕ | 0 < n ∧ n < 2310 ∧ 2310 ∣ n * (2310 - n)} = ∅ := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20456,
+  "output_tokens": 3050,
+  "model_seconds": 90.26,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2014_3_3 : {n : ℕ | 0 < n ∧ n < 2310 ∧ 2310 ∣ n * (2310 - n)} = ∅",
+  "flags": []
+}

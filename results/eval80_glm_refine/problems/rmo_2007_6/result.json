@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2007_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset Real Polynomial\nopen scoped Nat\n\ntheorem rmo_2007_6 :\n    (5 : ℝ) < √5 + (5 : ℝ) ^ ((1 : ℝ) / 3) + (5 : ℝ) ^ ((1 : ℝ) / 4) ∧\n    (8 : ℝ) > √8 + (8 : ℝ) ^ ((1 : ℝ) / 3) + (8 : ℝ) ^ ((1 : ℝ) / 4) ∧\n    ∀ n : ℕ, 9 ≤ n → (n : ℝ) > √n + (n : ℝ) ^ ((1 : ℝ) / 3) + (n : ℝ) ^ ((1 : ℝ) / 4) :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17776,
+  "output_tokens": 6671,
+  "model_seconds": 117.96,
+  "header": "import Mathlib\n\nopen Finset Real Polynomial\nopen scoped Nat\n\n",
+  "statement": "theorem rmo_2007_6 :\n    (5 : ℝ) < √5 + (5 : ℝ) ^ ((1 : ℝ) / 3) + (5 : ℝ) ^ ((1 : ℝ) / 4) ∧\n    (8 : ℝ) > √8 + (8 : ℝ) ^ ((1 : ℝ) / 3) + (8 : ℝ) ^ ((1 : ℝ) / 4) ∧\n    ∀ n : ℕ, 9 ≤ n → (n : ℝ) > √n + (n : ℝ) ^ ((1 : ℝ) / 3) + (n : ℝ) ^ ((1 : ℝ) / 4)",
+  "flags": []
+}

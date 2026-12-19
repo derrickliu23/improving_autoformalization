@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen scoped Nat Finset\n\ndef P (n : ℕ) : ℕ :=\n  if h : 2 ≤ n then\n    let s := Finset.filter Nat.Prime (Finset.Icc 2 n)\n    have hne : s.Nonempty := ⟨2, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨le_refl 2, h⟩, Nat.prime_two⟩⟩\n    s.max' hne\n  else 0\n\ndef N (n : ℕ) : ℕ :=\n  let p := P n\n  have hex : ∃ q, Nat.Prime q ∧ q > p := by\n    obtain ⟨q, hq, hqp⟩ := Nat.exists_infinite_primes (p + 1)\n    exact ⟨q, hqp, Nat.lt_of_lt_of_le (Nat.lt_succ_self p) hq⟩\n  Nat.find hex\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (h_pn : Nat.Prime (n + 1)) :\n    ∑ k ∈ Finset.Icc 2 n, (1 : ℚ) / (P k * N k) = (n - 1) / (2 * n + 2) := by\n  sorry",
+  "compiled": true,
+  "rounds": 4,
+  "errors": [],
+  "input_tokens": 105804,
+  "output_tokens": 27444,
+  "model_seconds": 491.15,
+  "header": "import Mathlib\n\nopen scoped Nat Finset\n\n",
+  "statement": "def P (n : ℕ) : ℕ :=\n  if h : 2 ≤ n then\n    let s := Finset.filter Nat.Prime (Finset.Icc 2 n)\n    have hne : s.Nonempty := ⟨2, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨le_refl 2, h⟩, Nat.prime_two⟩⟩\n    s.max' hne\n  else 0\n\ndef N (n : ℕ) : ℕ :=\n  let p := P n\n  have hex : ∃ q, Nat.Prime q ∧ q > p := by\n    obtain ⟨q, hq, hqp⟩ := Nat.exists_infinite_primes (p + 1)\n    exact ⟨q, hqp, Nat.lt_of_lt_of_le (Nat.lt_succ_self p) hq⟩\n  Nat.find hex\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (h_pn : Nat.Prime (n + 1)) :\n    ∑ k ∈ Finset.Icc 2 n, (1 : ℚ) / (P k * N k) = (n - 1) / (2 * n + 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

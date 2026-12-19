@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2014.2_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem rmo_2014_2_2 (x y z : ℝ) (hx : x > 0) (hy : y > 0) (hz : z > 0) :\n    (y ^ 2 + z ^ 2) / x + (z ^ 2 + x ^ 2) / y + (x ^ 2 + y ^ 2) / z ≥ 2 * (x + y + z) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 252,
+  "output_tokens": 791,
+  "model_seconds": 28.51,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2014_2_2 (x y z : ℝ) (hx : x > 0) (hy : y > 0) (hz : z > 0) :\n    (y ^ 2 + z ^ 2) / x + (z ^ 2 + x ^ 2) / y + (x ^ 2 + y ^ 2) / z ≥ 2 * (x + y + z)",
+  "flags": []
+}

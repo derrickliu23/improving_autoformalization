@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\nnoncomputable def triangle_area (A B C : P) : ℝ :=\n  let a := dist B C\n  let b := dist C A\n  let c := dist A B\n  let s := (a + b + c) / 2\n  Real.sqrt (s * (s - a) * (s - b) * (s - c))\n\ntheorem inmo_2003_5 (A B C A1 B1 C1 : P)\n  (hABC : AffineIndependent ℝ ![A, B, C])\n  (hA1B1C1 : AffineIndependent ℝ ![A1, B1, C1])\n  (hB1C1 : dist B1 C1 = dist B C + dist C A / 2)\n  (hC1A1 : dist C1 A1 = dist C A + dist A B / 2)\n  (hA1B1 : dist A1 B1 = dist A B + dist B C / 2) :\n  triangle_area A1 B1 C1 ≥ (9/4) * triangle_area A B C := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19862,
+  "output_tokens": 6719,
+  "model_seconds": 206.53,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\nnoncomputable def triangle_area (A B C : P) : ℝ :=\n  let a := dist B C\n  let b := dist C A\n  let c := dist A B\n  let s := (a + b + c) / 2\n  Real.sqrt (s * (s - a) * (s - b) * (s - c))\n\ntheorem inmo_2003_5 (A B C A1 B1 C1 : P)\n  (hABC : AffineIndependent ℝ ![A, B, C])\n  (hA1B1C1 : AffineIndependent ℝ ![A1, B1, C1])\n  (hB1C1 : dist B1 C1 = dist B C + dist C A / 2)\n  (hC1A1 : dist C1 A1 = dist C A + dist A B / 2)\n  (hA1B1 : dist A1 B1 = dist A B + dist B C / 2) :\n  triangle_area A1 B1 C1 ≥ (9/4) * triangle_area A B C",
+  "flags": [
+    "aux_defs"
+  ]
+}

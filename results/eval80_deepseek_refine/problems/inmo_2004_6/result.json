@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2004_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Set\n\ntheorem inmo_2004_6 : Odd (Set.ncard { x : ℕ × ℕ × ℕ × ℕ × ℕ |\n    match x with\n    | (a, b, c, d, e) => 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧\n        a * b * c * d * e = 5 * (b * c * d * e + a * c * d * e + a * b * d * e + a * b * c * e + a * b * c * d) }) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 48637,
+  "output_tokens": 7681,
+  "model_seconds": 217.99,
+  "header": "import Mathlib\n\nopen Set\n\n",
+  "statement": "theorem inmo_2004_6 : Odd (Set.ncard { x : ℕ × ℕ × ℕ × ℕ × ℕ |\n    match x with\n    | (a, b, c, d, e) => 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧\n        a * b * c * d * e = 5 * (b * c * d * e + a * c * d * e + a * b * d * e + a * b * c * e + a * b * c * d) })",
+  "flags": []
+}

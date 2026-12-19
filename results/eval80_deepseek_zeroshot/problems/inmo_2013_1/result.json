@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2013_1",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Geometry.Euclidean.Basic\nopen EuclideanGeometry\nopen Set\n\ntheorem inmo_2013_1 {V : Type _} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 2)]\n    {Point : Type _} [MetricSpace Point] [NormedAddTorsor V Point] (O1 O2 R P Q K : Point) (r1 r2 : ℝ)\n    (h_r1_pos : 0 < r1) (h_r2_pos : 0 < r2) (hR1 : dist O1 R = r1) (hR2 : dist O2 R = r2)\n    (h_tangent : dist O1 O2 = r1 + r2) (hP : dist O2 P = r2) (hQ : dist O1 Q = r1)\n    (h_coll1 : Collinear ℝ ({P, O1, K} : Set Point)) (h_coll2 : Collinear ℝ ({Q, O2, K} : Set Point))\n    (h_perp1 : inner (P -ᵥ O2) (K -ᵥ P) = 0) (h_perp2 : inner (Q -ᵥ O1) (K -ᵥ Q) = 0)\n    (h_dist : dist K P = dist K Q) : dist P R = dist Q R ∧ dist Q R = dist P Q := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "10:21: error: Application type mismatch: In the application\n  @inner (P -ᵥ O2)\nthe argument\n  P -ᵥ O2\nhas type\n  V : outParam (Type ?u.820)\nbut is expected to have type\n  Type ?u.1511 : Type (?u.1511 + 1)\n    (h_perp1 : inner (P -ᵥ O2) (K -ᵥ P) = 0) (h_perp2 : inner (Q -ᵥ O1) (K -ᵥ Q) = 0)",
+    "10:62: error: Application type mismatch: In the application\n  @inner (Q -ᵥ O1)\nthe argument\n  Q -ᵥ O1\nhas type\n  V : outParam (Type ?u.820)\nbut is expected to have type\n  Type ?u.2877 : Type (?u.2877 + 1)\n    (h_perp1 : inner (P -ᵥ O2) (K -ᵥ P) = 0) (h_perp2 : inner (Q -ᵥ O1) (K -ᵥ Q) = 0)",
+    "5:87: error: Function expected at\n  finrank\nbut this term has type\n  ?m.112\n\nNote: Expected a function because this term is being applied to the argument\n  ℝ\n    theorem inmo_2013_1 {V : Type _} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 2)]",
+    "9:15: error: Function expected at\n  Collinear\nbut this term has type\n  ?m.817\n\nNote: Expected a function because this term is being applied to the argument\n  ℝ\n    (h_coll1 : Collinear ℝ ({P, O1, K} : Set Point)) (h_coll2 : Collinear ℝ ({Q, O2, K} : Set Point))",
+    "9:64: error: Function expected at\n  Collinear\nbut this term has type\n  ?m.817\n\nNote: Expected a function because this term is being applied to the argument\n  ℝ\n    (h_coll1 : Collinear ℝ ({P, O1, K} : Set Point)) (h_coll2 : Collinear ℝ ({Q, O2, K} : Set Point))"
+  ],
+  "input_tokens": 284,
+  "output_tokens": 9383,
+  "model_seconds": 287.55,
+  "header": "import Mathlib.Geometry.Euclidean.Basic\nopen EuclideanGeometry\nopen Set\n\n",
+  "statement": "theorem inmo_2013_1 {V : Type _} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 2)]\n    {Point : Type _} [MetricSpace Point] [NormedAddTorsor V Point] (O1 O2 R P Q K : Point) (r1 r2 : ℝ)\n    (h_r1_pos : 0 < r1) (h_r2_pos : 0 < r2) (hR1 : dist O1 R = r1) (hR2 : dist O2 R = r2)\n    (h_tangent : dist O1 O2 = r1 + r2) (hP : dist O2 P = r2) (hQ : dist O1 Q = r1)\n    (h_coll1 : Collinear ℝ ({P, O1, K} : Set Point)) (h_coll2 : Collinear ℝ ({Q, O2, K} : Set Point))\n    (h_perp1 : inner (P -ᵥ O2) (K -ᵥ P) = 0) (h_perp2 : inner (Q -ᵥ O1) (K -ᵥ Q) = 0)\n    (h_dist : dist K P = dist K Q) : dist P R = dist Q R ∧ dist Q R = dist P Q",
+  "flags": []
+}

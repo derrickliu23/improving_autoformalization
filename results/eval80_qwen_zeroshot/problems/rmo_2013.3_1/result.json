@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.3_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2013_3_1 := by\n  let eight_digit_count := \n    -- Count the number of 8-tuples (a1, ..., a8) where a1 >= 1, each ai is a digit (0-9), \n    -- and sum of digits is 4.\n    Finset.sum (Finset.range 10) fun a1 =>\n    Finset.sum (Finset.range 10) fun a2 =>\n    Finset.sum (Finset.range 10) fun a3 =>\n    Finset.sum (Finset.range 10) fun a4 =>\n    Finset.sum (Finset.range 10) fun a5 =>\n    Finset.sum (Finset.range 10) fun a6 =>\n    Finset.sum (Finset.range 10) fun a7 =>\n    Finset.sum (Finset.range 10) fun a8 =>\n      if a1 ≥ 1 ∧ a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 = 4 then 1 else 0\n  eight_digit_count = 120 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:20: error: unexpected token ':='; expected ':'\n    theorem rmo_2013_3_1 := by"
+  ],
+  "input_tokens": 587,
+  "output_tokens": 259,
+  "model_seconds": 4.19,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_3_1 := by\n  let eight_digit_count := \n    -- Count the number of 8-tuples (a1, ..., a8) where a1 >= 1, each ai is a digit (0-9), \n    -- and sum of digits is 4.\n    Finset.sum (Finset.range 10) fun a1 =>\n    Finset.sum (Finset.range 10) fun a2 =>\n    Finset.sum (Finset.range 10) fun a3 =>\n    Finset.sum (Finset.range 10) fun a4 =>\n    Finset.sum (Finset.range 10) fun a5 =>\n    Finset.sum (Finset.range 10) fun a6 =>\n    Finset.sum (Finset.range 10) fun a7 =>\n    Finset.sum (Finset.range 10) fun a8 =>\n      if a1 ≥ 1 ∧ a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 = 4 then 1 else 0\n  eight_digit_count = 120",
+  "flags": []
+}

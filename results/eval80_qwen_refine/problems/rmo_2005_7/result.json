@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2005_7",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2005_7 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h : a + b + c = 1) :\n    let lam := min (a ^ 3 + a ^ 2 * b * c) (min (b ^ 3 + a * b ^ 2 * c) (c ^ 3 + a * b * c ^ 2));\n    discrim 1 1 (4 * lam) ≥ 0 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 35597,
+  "output_tokens": 485,
+  "model_seconds": 7.75,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem rmo_2005_7 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h : a + b + c = 1) :\n    let lam := min (a ^ 3 + a ^ 2 * b * c) (min (b ^ 3 + a * b ^ 2 * c) (c ^ 3 + a * b * c ^ 2));\n    discrim 1 1 (4 * lam) ≥ 0",
+  "flags": []
+}

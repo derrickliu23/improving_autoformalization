@@ -1,0 +1,23 @@
+{
+  "problem_id": "rmo_2013.5_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nopen Nat\n\ntheorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:51: error: Ambiguous term\n  gcd\nPossible interpretations:\n  b₁.gcd c₁ : ℕ\n  \n  GCDMonoid.gcd b₁ c₁ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+    "4:72: error: Ambiguous term\n  gcd\nPossible interpretations:\n  c₁.gcd a₁ : ℕ\n  \n  GCDMonoid.gcd c₁ a₁ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+    "4:93: error: Ambiguous term\n  gcd\nPossible interpretations:\n  a₁.gcd b₁ : ℕ\n  \n  GCDMonoid.gcd a₁ b₁ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+    "4:114: error: Ambiguous term\n  lcm\nPossible interpretations:\n  b₂.lcm c₂ : ℕ\n  \n  GCDMonoid.lcm b₂ c₂ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+    "4:135: error: Ambiguous term\n  lcm\nPossible interpretations:\n  c₂.lcm a₂ : ℕ\n  \n  GCDMonoid.lcm c₂ a₂ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+    "4:156: error: Ambiguous term\n  lcm\nPossible interpretations:\n  a₂.lcm b₂ : ℕ\n  \n  GCDMonoid.lcm a₂ b₂ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry",
+    "4:167: error: Ambiguous term\n  gcd\nPossible interpretations:\n  b₃.gcd c₃ : ℕ\n  \n  GCDMonoid.gcd b₃ c₃ : ℕ\n    theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂ := by sorry"
+  ],
+  "input_tokens": 344,
+  "output_tokens": 113,
+  "model_seconds": 1.91,
+  "header": "import Mathlib\nopen Nat\n\n",
+  "statement": "theorem rmo_2013_5_5 : ∀ (a₁ b₁ c₁ : ℕ), let a₂ := gcd b₁ c₁; let b₂ := gcd c₁ a₁; let c₂ := gcd a₁ b₁; let a₃ := lcm b₂ c₂; let b₃ := lcm c₂ a₂; let c₃ := lcm a₂ b₂; gcd b₃ c₃ = a₂",
+  "flags": []
+}

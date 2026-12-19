@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Polynomial\n\ntheorem inmo_2008_6 (P : Polynomial ℤ) :\n    (∃ (Q : Polynomial ℤ) (S : Polynomial ℤ), P * Q = S.comp (X ^ 2)) ∧\n    (∃ (R : Polynomial ℤ) (T : Polynomial ℤ), P * R = T.comp (X ^ 3)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 250,
+  "output_tokens": 3580,
+  "model_seconds": 113.71,
+  "header": "import Mathlib\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2008_6 (P : Polynomial ℤ) :\n    (∃ (Q : Polynomial ℤ) (S : Polynomial ℤ), P * Q = S.comp (X ^ 2)) ∧\n    (∃ (R : Polynomial ℤ) (T : Polynomial ℤ), P * R = T.comp (X ^ 3))",
+  "flags": []
+}

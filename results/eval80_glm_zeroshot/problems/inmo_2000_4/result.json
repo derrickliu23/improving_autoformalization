@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nimport Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine\n\nopen EuclideanGeometry\n\ntheorem inmo_2000_4\n    (P Q R S : EuclideanSpace ℝ (Fin 2))\n    (h_convex : Convex ℝ (convexHull ℝ (Set.range ![P, Q, R, S])))\n    (hPQ_eq_RS : dist P Q = dist R S)\n    (hQR_SP : (Real.sqrt 3 + 1) * dist Q R = dist S P)\n    (h_angle_diff : angle R S P - angle S P Q = Real.pi / 6) :\n    angle P Q R - angle Q R S = Real.pi / 2 :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 240,
+  "output_tokens": 4194,
+  "model_seconds": 101.1,
+  "header": "import Mathlib\nimport Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2000_4\n    (P Q R S : EuclideanSpace ℝ (Fin 2))\n    (h_convex : Convex ℝ (convexHull ℝ (Set.range ![P, Q, R, S])))\n    (hPQ_eq_RS : dist P Q = dist R S)\n    (hQR_SP : (Real.sqrt 3 + 1) * dist Q R = dist S P)\n    (h_angle_diff : angle R S P - angle S P Q = Real.pi / 6) :\n    angle P Q R - angle Q R S = Real.pi / 2",
+  "flags": []
+}

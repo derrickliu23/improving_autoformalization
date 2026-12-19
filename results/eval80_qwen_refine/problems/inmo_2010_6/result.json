@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat\n\ndef inmo_2010_6_seq : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * inmo_2010_6_seq (n + 1) + inmo_2010_6_seq n\n\ntheorem inmo_2010_6 (m : ℕ) (j : ℕ) (k : ℕ) (n : ℕ) :\n    (0 < m ∧ j ≤ m → 2 * inmo_2010_6_seq m ∣ inmo_2010_6_seq (m + j) + ((-1 : ℤ)^j * inmo_2010_6_seq (m - j))) ∧\n    (2^k ∣ n → 2^k ∣ inmo_2010_6_seq n) :=\n  by sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40488,
+  "output_tokens": 685,
+  "model_seconds": 14.58,
+  "header": "import Mathlib\n\nopen scoped Nat\n\n",
+  "statement": "def inmo_2010_6_seq : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * inmo_2010_6_seq (n + 1) + inmo_2010_6_seq n\n\ntheorem inmo_2010_6 (m : ℕ) (j : ℕ) (k : ℕ) (n : ℕ) :\n    (0 < m ∧ j ≤ m → 2 * inmo_2010_6_seq m ∣ inmo_2010_6_seq (m + j) + ((-1 : ℤ)^j * inmo_2010_6_seq (m - j))) ∧\n    (2^k ∣ n → 2^k ∣ inmo_2010_6_seq n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

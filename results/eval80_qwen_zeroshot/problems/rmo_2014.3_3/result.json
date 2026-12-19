@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2014.3_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2014_3_3 : ¬∃ n : ℕ, n < 2310 ∧ 2310 ∣ n * (2310 - n) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 232,
+  "output_tokens": 57,
+  "model_seconds": 1.99,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2014_3_3 : ¬∃ n : ℕ, n < 2310 ∧ 2310 ∣ n * (2310 - n)",
+  "flags": []
+}

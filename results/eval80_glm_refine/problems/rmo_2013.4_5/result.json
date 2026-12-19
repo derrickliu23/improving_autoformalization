@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.4_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_4_5 (A B C P' H Q R : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P))\n    (hP_mid : midpoint ℝ A P' ∈ line[ℝ, B, C])\n    (hP_perp : inner ℝ (P' -ᵥ A) (C -ᵥ B) = 0)\n    (hQ_circ : Cospherical ({A, B, P', Q} : Set P))\n    (hQ_line : Q ∈ line[ℝ, B, H])\n    (hQ_ne : Q ≠ B)\n    (hR_circ : Cospherical ({A, C, P', R} : Set P))\n    (hR_line : R ∈ line[ℝ, C, H])\n    (hR_ne : R ≠ C) :\n    ∠ Q P' H = ∠ H P' R ∧ ∠ P' Q H = ∠ H Q R ∧ ∠ P' R H = ∠ H R Q := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19259,
+  "output_tokens": 14621,
+  "model_seconds": 287.5,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_4_5 (A B C P' H Q R : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P))\n    (hP_mid : midpoint ℝ A P' ∈ line[ℝ, B, C])\n    (hP_perp : inner ℝ (P' -ᵥ A) (C -ᵥ B) = 0)\n    (hQ_circ : Cospherical ({A, B, P', Q} : Set P))\n    (hQ_line : Q ∈ line[ℝ, B, H])\n    (hQ_ne : Q ≠ B)\n    (hR_circ : Cospherical ({A, C, P', R} : Set P))\n    (hR_line : R ∈ line[ℝ, C, H])\n    (hR_ne : R ≠ C) :\n    ∠ Q P' H = ∠ H P' R ∧ ∠ P' Q H = ∠ H Q R ∧ ∠ P' R H = ∠ H R Q",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2013_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2013_3 (a b c d : ℕ) (ha_pos : 0 < a) (hb_pos : 0 < b) (hc_pos : 0 < c) (hd_pos : 0 < d)\n    (h_ineq1 : a ≥ b) (h_ineq2 : b ≥ c) (h_ineq3 : c ≥ d) : \n    ¬∃ (x : ℤ), (x ^ 4 - (a : ℤ) * x ^ 3 - (b : ℤ) * x ^ 2 - (c : ℤ) * x - (d : ℤ)) = 0 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 18206,
+  "output_tokens": 2958,
+  "model_seconds": 84.16,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2013_3 (a b c d : ℕ) (ha_pos : 0 < a) (hb_pos : 0 < b) (hc_pos : 0 < c) (hd_pos : 0 < d)\n    (h_ineq1 : a ≥ b) (h_ineq2 : b ≥ c) (h_ineq3 : c ≥ d) : \n    ¬∃ (x : ℤ), (x ^ 4 - (a : ℤ) * x ^ 3 - (b : ℤ) * x ^ 2 - (c : ℤ) * x - (d : ℤ)) = 0",
+  "flags": []
+}

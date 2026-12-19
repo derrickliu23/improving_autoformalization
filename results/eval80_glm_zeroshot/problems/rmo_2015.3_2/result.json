@@ -1,0 +1,23 @@
+{
+  "problem_id": "rmo_2015.3_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef P (a b : ℝ) (x : ℝ) : ℝ := x^2 + a * x + b\n\ntheorem rmo_2015_3_2 (a b : ℝ) :\n    let y1 := (P a b (-1))^2\n    let y2 := (P a b 0)^2\n    let y3 := (P a b 1)^2\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:4: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ := by",
+    "9:13: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ := by",
+    "9:22: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ := by",
+    "9:50: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ := by",
+    "9:58: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ := by"
+  ],
+  "input_tokens": 250,
+  "output_tokens": 9484,
+  "model_seconds": 157.41,
+  "header": "import Mathlib\n\n",
+  "statement": "def P (a b : ℝ) (x : ℝ) : ℝ := x^2 + a * x + b\n\ntheorem rmo_2015_3_2 (a b : ℝ) :\n    let y1 := (P a b (-1))^2\n    let y2 := (P a b 0)^2\n    let y3 := (P a b 1)^2\n    y1 ∈ ℤ ∧ y2 ∈ ℤ ∧ y3 ∈ ℤ ∧ 2 * y2 = y1 + y3 → a ∈ ℤ ∧ b ∈ ℤ",
+  "flags": [
+    "aux_defs"
+  ]
+}

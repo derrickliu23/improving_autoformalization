@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2011_3 (P Q : ℤ[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) (hdeg : P.natDegree = Q.natDegree)\n    (hprime : Prime (P.leadingCoeff - Q.leadingCoeff)) (hdiff_pos : 0 < P.leadingCoeff - Q.leadingCoeff)\n    (hcoeff : P.coeff (P.natDegree - 1) = Q.coeff (P.natDegree - 1))\n    (hprod : P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0) :\n    ∀ r : ℚ, aeval r P = 0 ∧ aeval r Q = 0 → ∃ k : ℤ, (k : ℚ) = r := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 18296,
+  "output_tokens": 6863,
+  "model_seconds": 218.26,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 (P Q : ℤ[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) (hdeg : P.natDegree = Q.natDegree)\n    (hprime : Prime (P.leadingCoeff - Q.leadingCoeff)) (hdiff_pos : 0 < P.leadingCoeff - Q.leadingCoeff)\n    (hcoeff : P.coeff (P.natDegree - 1) = Q.coeff (P.natDegree - 1))\n    (hprod : P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0) :\n    ∀ r : ℚ, aeval r P = 0 ∧ aeval r Q = 0 → ∃ k : ℤ, (k : ℚ) = r",
+  "flags": []
+}

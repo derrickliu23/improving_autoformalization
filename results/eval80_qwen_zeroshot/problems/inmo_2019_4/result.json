@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2019_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nimport Mathlib.NumberTheory.Prime\n\nopen Nat\n\ntheorem inmo_2019_4 : ∀ {n M : ℕ} (hn : n ≥ 1) (hM : M > n ^ (n - 1)),\n    ∃ (ps : Fin n → ℕ), (∀ i, Prime (ps i)) ∧ (∀ i, ps i ∣ M + (i + 1)) ∧ (Set.InjOn ps Set.univ) :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/Prime.olean' of module Mathlib.NumberTheory.Prime does not exist\n    import Mathlib",
+    "4:5: error: unknown namespace 'Nat'\n    open Nat",
+    "6:42: error: expected token\n    theorem inmo_2019_4 : ∀ {n M : ℕ} (hn : n ≥ 1) (hM : M > n ^ (n - 1)),"
+  ],
+  "input_tokens": 278,
+  "output_tokens": 113,
+  "model_seconds": 1.55,
+  "header": "import Mathlib\nimport Mathlib.NumberTheory.Prime\n\nopen Nat\n\n",
+  "statement": "theorem inmo_2019_4 : ∀ {n M : ℕ} (hn : n ≥ 1) (hM : M > n ^ (n - 1)),\n    ∃ (ps : Fin n → ℕ), (∀ i, Prime (ps i)) ∧ (∀ i, ps i ∣ M + (i + 1)) ∧ (Set.InjOn ps Set.univ)",
+  "flags": []
+}

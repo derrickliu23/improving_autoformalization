@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nimport Mathlib.Data.Complex.Basic\n\nopen Real Complex\n\ntheorem inmo_2000_5 : ∀ (a b c : ℝ) (λ : ℂ),\n    (1 ≥ a ∧ a ≥ b ∧ b ≥ c ∧ c ≥ 0) →\n    (λ ^ 3 + a * λ ^ 2 + b * λ + c = 0) →\n    abs λ ≤ 1 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:37: error: unexpected token 'λ'; expected '_' or identifier\n    theorem inmo_2000_5 : ∀ (a b c : ℝ) (λ : ℂ),"
+  ],
+  "input_tokens": 253,
+  "output_tokens": 102,
+  "model_seconds": 1.31,
+  "header": "import Mathlib\nimport Mathlib.Data.Complex.Basic\n\nopen Real Complex\n\n",
+  "statement": "theorem inmo_2000_5 : ∀ (a b c : ℝ) (λ : ℂ),\n    (1 ≥ a ∧ a ≥ b ∧ b ≥ c ∧ c ≥ 0) →\n    (λ ^ 3 + a * λ ^ 2 + b * λ + c = 0) →\n    abs λ ≤ 1",
+  "flags": []
+}

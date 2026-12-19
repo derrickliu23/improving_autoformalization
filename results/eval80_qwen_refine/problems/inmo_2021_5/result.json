@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2021_5 (A B C D E : P)\n    (hconvex : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n               (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (hABD : ∠ A B D = π / 6)\n    (hBCA : ∠ B C A = 5 * π / 12)\n    (hACD : ∠ A C D = 5 * π / 36)\n    (hCB : dist C B = dist C D)\n    (h_tri_DAC : AffineIndependent ℝ ![D, A, C])\n    (hE : E ≠ C ∧ E ∈ line[ℝ, C, B] ∧ E ∈ (⟨![D, A, C], h_tri_DAC⟩ : Affine.Triangle ℝ P).circumsphere) :\n    dist C E = dist B D := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 38767,
+  "output_tokens": 803,
+  "model_seconds": 16.45,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2021_5 (A B C D E : P)\n    (hconvex : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n               (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (hABD : ∠ A B D = π / 6)\n    (hBCA : ∠ B C A = 5 * π / 12)\n    (hACD : ∠ A C D = 5 * π / 36)\n    (hCB : dist C B = dist C D)\n    (h_tri_DAC : AffineIndependent ℝ ![D, A, C])\n    (hE : E ≠ C ∧ E ∈ line[ℝ, C, B] ∧ E ∈ (⟨![D, A, C], h_tri_DAC⟩ : Affine.Triangle ℝ P).circumsphere) :\n    dist C E = dist B D",
+  "flags": [
+    "aux_defs"
+  ]
+}

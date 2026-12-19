@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2014_1",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Geometry.Euclidean.Triangle\nimport Mathlib.Geometry.Euclidean.Between\n\nopen Affine\nopen EuclideanGeometry\n\ntheorem inmo_2014_1 (P : Type*) [MetricSpace P] [NormedAddTorsor V P] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n    (A B C D : P) (h_triangle : AffineIndependent ℝ ![A, B, C]) (hD : Wbtw B D C)\n    (h_dist : dist A B + dist B D = dist A C + dist C D)\n    (h_concyclic : ∃ (O : P) (r : ℝ), r ≥ 0 ∧ dist O B = r ∧ dist O C = r ∧\n        dist O (⟨A, B, D⟩.centroid) = r ∧ dist O (⟨A, C, D⟩.centroid) = r) :\n    dist A B = dist A C := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Euclidean/Between.olean' of module Mathlib.Geometry.Euclidean.Between does not exist\n    import Mathlib.Geometry.Euclidean.Triangle",
+    "4:5: error: unknown namespace 'Affine'\n    open Affine",
+    "5:5: error: unknown namespace 'EuclideanGeometry'\n    open EuclideanGeometry",
+    "7:29: error: unexpected token '*'; expected ')'\n    theorem inmo_2014_1 (P : Type*) [MetricSpace P] [NormedAddTorsor V P] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]"
+  ],
+  "input_tokens": 239,
+  "output_tokens": 9893,
+  "model_seconds": 277.54,
+  "header": "import Mathlib.Geometry.Euclidean.Triangle\nimport Mathlib.Geometry.Euclidean.Between\n\nopen Affine\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2014_1 (P : Type*) [MetricSpace P] [NormedAddTorsor V P] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n    (A B C D : P) (h_triangle : AffineIndependent ℝ ![A, B, C]) (hD : Wbtw B D C)\n    (h_dist : dist A B + dist B D = dist A C + dist C D)\n    (h_concyclic : ∃ (O : P) (r : ℝ), r ≥ 0 ∧ dist O B = r ∧ dist O C = r ∧\n        dist O (⟨A, B, D⟩.centroid) = r ∧ dist O (⟨A, C, D⟩.centroid) = r) :\n    dist A B = dist A C",
+  "flags": []
+}

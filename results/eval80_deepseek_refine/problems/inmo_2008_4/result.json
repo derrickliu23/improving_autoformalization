@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\n\nopen Real EuclideanGeometry\nopen scoped EuclideanGeometry\n\ninductive Color where\n  | red\n  | blue\n  | green\n\ndef toPoint (p : ℤ × ℤ) : EuclideanSpace ℝ (Fin 2) :=\n  ![ (p.1 : ℝ), (p.2 : ℝ) ]\n\ntheorem inmo_2008_4 (col : ℤ × ℤ → Color)\n    (h0 : col (0, 0) = Color.red)\n    (h1 : col (0, 1) = Color.blue)\n    (h_range : Set.range col = Set.univ) :\n    ∃ (a b c : ℤ × ℤ),\n      a ≠ b ∧ b ≠ c ∧ a ≠ c ∧\n      (∠ (toPoint a) (toPoint b) (toPoint c) = π / 2 ∨\n       ∠ (toPoint b) (toPoint c) (toPoint a) = π / 2 ∨\n       ∠ (toPoint c) (toPoint a) (toPoint b) = π / 2) ∧\n      (col a ≠ col b ∧ col b ≠ col c ∧ col a ≠ col c) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19848,
+  "output_tokens": 6556,
+  "model_seconds": 190.67,
+  "header": "import Mathlib\n\nnoncomputable section\n\nopen Real EuclideanGeometry\nopen scoped EuclideanGeometry\n\n",
+  "statement": "inductive Color where\n  | red\n  | blue\n  | green\n\ndef toPoint (p : ℤ × ℤ) : EuclideanSpace ℝ (Fin 2) :=\n  ![ (p.1 : ℝ), (p.2 : ℝ) ]\n\ntheorem inmo_2008_4 (col : ℤ × ℤ → Color)\n    (h0 : col (0, 0) = Color.red)\n    (h1 : col (0, 1) = Color.blue)\n    (h_range : Set.range col = Set.univ) :\n    ∃ (a b c : ℤ × ℤ),\n      a ≠ b ∧ b ≠ c ∧ a ≠ c ∧\n      (∠ (toPoint a) (toPoint b) (toPoint c) = π / 2 ∨\n       ∠ (toPoint b) (toPoint c) (toPoint a) = π / 2 ∨\n       ∠ (toPoint c) (toPoint a) (toPoint b) = π / 2) ∧\n      (col a ≠ col b ∧ col b ≠ col c ∧ col a ≠ col c)",
+  "flags": [
+    "aux_defs"
+  ]
+}

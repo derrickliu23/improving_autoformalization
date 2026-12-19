@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\nopen BigOperators\n\ndef f (n : ℕ) : ℕ :=\n  Finset.sum (Finset.Ico 1 (n + 1)) (λ a =>\n    Finset.card (Finset.filter (λ b => 2 * b ≤ n - a ∧ 2 * (a + b) > n) (Finset.Ico a (n + 1))))\n\ntheorem inmo_2000_6 : (f 1999 > f 1996) ∧ (f 2000 = f 1997) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 273,
+  "output_tokens": 6218,
+  "model_seconds": 207.52,
+  "header": "import Mathlib\n\nopen Finset\nopen BigOperators\n\n",
+  "statement": "def f (n : ℕ) : ℕ :=\n  Finset.sum (Finset.Ico 1 (n + 1)) (λ a =>\n    Finset.card (Finset.filter (λ b => 2 * b ≤ n - a ∧ 2 * (a + b) > n) (Finset.Ico a (n + 1))))\n\ntheorem inmo_2000_6 : (f 1999 > f 1996) ∧ (f 2000 = f 1997)",
+  "flags": [
+    "aux_defs"
+  ]
+}

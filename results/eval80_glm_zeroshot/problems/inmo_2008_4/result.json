@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ninductive Color : Type where\n  | Red | Blue | Green\n\ndef dot (a b : ℤ × ℤ) : ℤ := a.1 * b.1 + a.2 * b.2\n\ntheorem inmo_2008_4\n    (f : ℤ × ℤ → Color)\n    (h0 : f (0,0) = Color.Red)\n    (h1 : f (0,1) = Color.Blue)\n    (hGreen : ∃ p, f p = Color.Green) :\n    ∃ A B C : ℤ × ℤ,\n      A ≠ B ∧ B ≠ C ∧ C ≠ A ∧\n      f A ≠ f B ∧ f B ≠ f C ∧ f A ≠ f C ∧\n      (dot (B - A) (C - A) = 0 ∨ dot (A - B) (C - B) = 0 ∨ dot (A - C) (B - C) = 0) :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 269,
+  "output_tokens": 4923,
+  "model_seconds": 105.87,
+  "header": "import Mathlib\n\n",
+  "statement": "inductive Color : Type where\n  | Red | Blue | Green\n\ndef dot (a b : ℤ × ℤ) : ℤ := a.1 * b.1 + a.2 * b.2\n\ntheorem inmo_2008_4\n    (f : ℤ × ℤ → Color)\n    (h0 : f (0,0) = Color.Red)\n    (h1 : f (0,1) = Color.Blue)\n    (hGreen : ∃ p, f p = Color.Green) :\n    ∃ A B C : ℤ × ℤ,\n      A ≠ B ∧ B ≠ C ∧ C ≠ A ∧\n      f A ≠ f B ∧ f B ≠ f C ∧ f A ≠ f C ∧\n      (dot (B - A) (C - A) = 0 ∨ dot (A - B) (C - B) = 0 ∨ dot (A - C) (B - C) = 0)",
+  "flags": [
+    "aux_defs"
+  ]
+}

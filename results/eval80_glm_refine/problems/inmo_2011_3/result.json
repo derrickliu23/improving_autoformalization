@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2011_3 (P Q : ℤ[X]) \n    (hdeg_pos : 0 < P.natDegree)\n    (hdeg : P.natDegree = Q.natDegree)\n    (hprime : Nat.Prime (P.leadingCoeff - Q.leadingCoeff).toNat)\n    (hcoeff : P.coeff (P.natDegree - 1) = Q.coeff (P.natDegree - 1))\n    (hnonzero : P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0)\n    (r : ℚ) (hrP : aeval r P = 0) (hrQ : aeval r Q = 0) :\n    r.den = 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17846,
+  "output_tokens": 13873,
+  "model_seconds": 234.51,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 (P Q : ℤ[X]) \n    (hdeg_pos : 0 < P.natDegree)\n    (hdeg : P.natDegree = Q.natDegree)\n    (hprime : Nat.Prime (P.leadingCoeff - Q.leadingCoeff).toNat)\n    (hcoeff : P.coeff (P.natDegree - 1) = Q.coeff (P.natDegree - 1))\n    (hnonzero : P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0)\n    (r : ℚ) (hrP : aeval r P = 0) (hrQ : aeval r Q = 0) :\n    r.den = 1",
+  "flags": []
+}

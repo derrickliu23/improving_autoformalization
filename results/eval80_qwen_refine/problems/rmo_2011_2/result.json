@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2011_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2011_2 :\n    ∀ (a : Fin 2011 → Fin 2011),\n      Function.Bijective a →\n      ∃ j k : Fin 2011, j < k ∧ Int.natAbs (↑(a j).val - ↑j.val) = Int.natAbs (↑(a k).val - ↑k.val) := by\n  sorry",
+  "compiled": true,
+  "rounds": 5,
+  "errors": [],
+  "input_tokens": 158419,
+  "output_tokens": 6571,
+  "model_seconds": 111.96,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2011_2 :\n    ∀ (a : Fin 2011 → Fin 2011),\n      Function.Bijective a →\n      ∃ j k : Fin 2011, j < k ∧ Int.natAbs (↑(a j).val - ↑j.val) = Int.natAbs (↑(a k).val - ↑k.val)",
+  "flags": []
+}

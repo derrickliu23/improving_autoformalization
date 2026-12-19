@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2014_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:33: error: don't know how to synthesize implicit argument 'α'\n  @Even ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) Pi.instAdd\n    ((Sum.elim fun k => if k = 0 then 0 else n / ↑k) + ↑n.sqrt)\ncontext:\nn : ℕ\n⊢ Type ?u.323\n\nNote: All holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be\n    theorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n) := by sorry",
+    "3:39: error: don't know how to synthesize implicit argument 'γ'\n  @HAdd.hAdd ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ)\n    ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) instHAdd (Sum.elim fun k => if k = 0 then 0 else n / ↑k) ↑n.sqrt\ncontext:\nn : ℕ\n⊢ outParam (Type ?u.323)\n\nNote: All holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be\n    theorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n) := by sorry",
+    "3:39: error: don't know how to synthesize implicit argument 'β'\n  @HAdd.hAdd ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ)\n    ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) instHAdd (Sum.elim fun k => if k = 0 then 0 else n / ↑k) ↑n.sqrt\ncontext:\nn : ℕ\n⊢ Type ?u.323\n\nNote: All holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be\n    theorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n) := by sorry",
+    "3:39: error: don't know how to synthesize implicit argument 'α'\n  @HAdd.hAdd ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ)\n    ((?m.1063 n → ℕ) → Fin n.succ.succ ⊕ ?m.1063 n → ℕ) instHAdd (Sum.elim fun k => if k = 0 then 0 else n / ↑k) ↑n.sqrt\ncontext:\nn : ℕ\n⊢ Type ?u.323\n\nNote: All holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be\n    theorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n) := by sorry",
+    "3:39: error: don't know how to synthesize implicit argument 'β'\n  @Sum.elim (Fin n.succ.succ) (?m.1063 n) ℕ fun k => if k = 0 then 0 else n / ↑k\ncontext:\nn : ℕ\n⊢ Type ?u.323\n\nNote: All holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be\n    theorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n) := by sorry"
+  ],
+  "input_tokens": 295,
+  "output_tokens": 65,
+  "model_seconds": 1.69,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2014_2 : ∀ (n : ℕ), Even (Sum.elim (fun k : Fin n.succ.succ => if k = 0 then 0 else n / k.val) + Nat.sqrt n)",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2001_4 (n : ℕ) [NeZero n] (hn : Odd n)\n    (A : Fin n → Fin n → Fin n)\n    (h_rows : ∀ i, Function.Bijective (A i))\n    (h_symm : ∀ i j, A i j = A j i) :\n    Function.Bijective (fun i => A i i) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23338,
+  "output_tokens": 6765,
+  "model_seconds": 120.69,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2001_4 (n : ℕ) [NeZero n] (hn : Odd n)\n    (A : Fin n → Fin n → Fin n)\n    (h_rows : ∀ i, Function.Bijective (A i))\n    (h_symm : ∀ i j, A i j = A j i) :\n    Function.Bijective (fun i => A i i)",
+  "flags": []
+}

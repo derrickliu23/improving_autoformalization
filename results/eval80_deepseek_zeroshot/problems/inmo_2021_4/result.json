@@ -1,0 +1,22 @@
+{
+  "problem_id": "inmo_2021_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ndef CardValue : Type := { x : ℕ // 1 ≤ x ∧ x ≤ 52 }\n\ndef consecutive (a b : CardValue) : Prop := a.val + 1 = b.val ∨ b.val + 1 = a.val\n\ndef consecutive_bool (a b : CardValue) : Bool :=\n  a.val + 1 = b.val || b.val + 1 = a.val\n\ndef Permutation : Type := Equiv (Fin 52) CardValue\n\ndef Question : Type := { p : Fin 52 × Fin 52 // p.1 ≠ p.2 }\n\ndef answer (f : Permutation) (q : Question) : Bool :=\n  let i := q.val.1\n  let j := q.val.2\n  consecutive_bool (f i) (f j)\n\ninductive StrategyTree\n  | leaf (pair : Fin 52 × Fin 52) : StrategyTree\n  | node (q : Question) (true_branch false_branch : StrategyTree) : StrategyTree\n\ndef depth : StrategyTree → ℕ\n  | StrategyTree.leaf _ => 0\n  | StrategyTree.node _ t f => 1 + max (depth t) (depth f)\n\ndef run (f : Permutation) : StrategyTree → Fin 52 × Fin 52\n  | StrategyTree.leaf pair => pair\n  | StrategyTree.node q t_branch f_branch =>\n      if answer f q then run f t_branch else run f f_branch\n\ndef wins (T : StrategyTree) : Prop :=\n  ∀ (f : Permutation), consecutive (f (run T f).1) (f (run T f).2)\n\ntheorem inmo_2021_4 (k : ℕ) : (∃ (T : StrategyTree), depth T ≤ k ∧ wins T) ↔ 50 ≤ k := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "17:20: error: Function expected at\n  f\nbut this term has type\n  Permutation\n\nNote: Expected a function because this term is being applied to the argument\n  i\n    consecutive_bool (f i) (f j)",
+    "17:26: error: Function expected at\n  f\nbut this term has type\n  Permutation\n\nNote: Expected a function because this term is being applied to the argument\n  j\n    consecutive_bool (f i) (f j)",
+    "33:36: error: Function expected at\n  f\nbut this term has type\n  Permutation\n\nNote: Expected a function because this term is being applied to the argument\n  (run T f).1\n    ∀ (f : Permutation), consecutive (f (run T f).1) (f (run T f).2)",
+    "33:52: error: Function expected at\n  f\nbut this term has type\n  Permutation\n\nNote: Expected a function because this term is being applied to the argument\n  (run T f).2\n    ∀ (f : Permutation), consecutive (f (run T f).1) (f (run T f).2)"
+  ],
+  "input_tokens": 295,
+  "output_tokens": 8822,
+  "model_seconds": 306.29,
+  "header": "import Mathlib\n\n",
+  "statement": "def CardValue : Type := { x : ℕ // 1 ≤ x ∧ x ≤ 52 }\n\ndef consecutive (a b : CardValue) : Prop := a.val + 1 = b.val ∨ b.val + 1 = a.val\n\ndef consecutive_bool (a b : CardValue) : Bool :=\n  a.val + 1 = b.val || b.val + 1 = a.val\n\ndef Permutation : Type := Equiv (Fin 52) CardValue\n\ndef Question : Type := { p : Fin 52 × Fin 52 // p.1 ≠ p.2 }\n\ndef answer (f : Permutation) (q : Question) : Bool :=\n  let i := q.val.1\n  let j := q.val.2\n  consecutive_bool (f i) (f j)\n\ninductive StrategyTree\n  | leaf (pair : Fin 52 × Fin 52) : StrategyTree\n  | node (q : Question) (true_branch false_branch : StrategyTree) : StrategyTree\n\ndef depth : StrategyTree → ℕ\n  | StrategyTree.leaf _ => 0\n  | StrategyTree.node _ t f => 1 + max (depth t) (depth f)\n\ndef run (f : Permutation) : StrategyTree → Fin 52 × Fin 52\n  | StrategyTree.leaf pair => pair\n  | StrategyTree.node q t_branch f_branch =>\n      if answer f q then run f t_branch else run f f_branch\n\ndef wins (T : StrategyTree) : Prop :=\n  ∀ (f : Permutation), consecutive (f (run T f).1) (f (run T f).2)\n\ntheorem inmo_2021_4 (k : ℕ) : (∃ (T : StrategyTree), depth T ≤ k ∧ wins T) ↔ 50 ≤ k",
+  "flags": [
+    "aux_defs"
+  ]
+}

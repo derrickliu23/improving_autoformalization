@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\ndef contains_block_15 (n : ℕ) : Bool :=\n  let a := n / 10000\n  let b := n / 1000 % 10\n  let c := n / 100 % 10\n  let d := n / 10 % 10\n  let e := n % 10\n  (a == 1 && b == 5) || (b == 1 && c == 5) || (c == 1 && d == 5) || (d == 1 && e == 5)\n\ntheorem rmo_2005_4 : ((Icc 10000 99999 : Finset ℕ).filter fun n => 15 ∣ n ∧ contains_block_15 n).card = 479 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1082,
+  "output_tokens": 4065,
+  "model_seconds": 117.94,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def contains_block_15 (n : ℕ) : Bool :=\n  let a := n / 10000\n  let b := n / 1000 % 10\n  let c := n / 100 % 10\n  let d := n / 10 % 10\n  let e := n % 10\n  (a == 1 && b == 5) || (b == 1 && c == 5) || (c == 1 && d == 5) || (d == 1 && e == 5)\n\ntheorem rmo_2005_4 : ((Icc 10000 99999 : Finset ℕ).filter fun n => 15 ∣ n ∧ contains_block_15 n).card = 479",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2008_6 (P : ℤ[X]) :\n    ∃ Q R : ℤ[X],\n      (∃ f : ℤ[X], P * Q = f.comp (X ^ 2)) ∧\n      (∃ g : ℤ[X], P * R = g.comp (X ^ 3)) :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17773,
+  "output_tokens": 6036,
+  "model_seconds": 104.2,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2008_6 (P : ℤ[X]) :\n    ∃ Q R : ℤ[X],\n      (∃ f : ℤ[X], P * Q = f.comp (X ^ 2)) ∧\n      (∃ g : ℤ[X], P * R = g.comp (X ^ 3))",
+  "flags": []
+}

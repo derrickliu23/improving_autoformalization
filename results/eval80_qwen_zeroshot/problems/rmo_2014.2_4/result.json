@@ -1,0 +1,21 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Nat\n\ndef P (n : Nat) : Nat := (Nat.primes.leSet n).max (Nat.prime_one_lt_n_iff.1 (ne_of_gt (Nat.one_lt_of_succ_lt_succ (zero_lt_one' Nat)))).2\n\ndef N (n : Nat) : Nat := (Nat.primes.gtSet (P n)).min (Nat.exists_prime_gt (P n))\n\ntheorem rmo_2014_2_4 : ∀ {n : Nat}, n > 1 → Prime (n + 1) → (∑ k in Finset.range (n + 1) \\ Finset.range 2, 1 / (P k * N k)) = (n - 1) / (2 * n + 2) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:26: error: unknown constant 'Nat.primes.leSet'\n    def P (n : Nat) : Nat := (Nat.primes.leSet n).max (Nat.prime_one_lt_n_iff.1 (ne_of_gt (Nat.one_lt_of_succ_lt_succ (zero_lt_one' Nat)))).2",
+    "7:26: error: unknown constant 'Nat.primes.gtSet'\n    def N (n : Nat) : Nat := (Nat.primes.gtSet (P n)).min (Nat.exists_prime_gt (P n))",
+    "9:44: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime (n + 1) : Prop\n  \n  Nat.Prime (n + 1) : Prop\n    theorem rmo_2014_2_4 : ∀ {n : Nat}, n > 1 → Prime (n + 1) → (∑ k in Finset.range (n + 1) \\ Finset.range 2, 1 / (P k * N k)) = (n - 1) / (2 * n + 2) := by sorry"
+  ],
+  "input_tokens": 385,
+  "output_tokens": 175,
+  "model_seconds": 4.04,
+  "header": "import Mathlib\n\nopen Nat\n\n",
+  "statement": "def P (n : Nat) : Nat := (Nat.primes.leSet n).max (Nat.prime_one_lt_n_iff.1 (ne_of_gt (Nat.one_lt_of_succ_lt_succ (zero_lt_one' Nat)))).2\n\ndef N (n : Nat) : Nat := (Nat.primes.gtSet (P n)).min (Nat.exists_prime_gt (P n))\n\ntheorem rmo_2014_2_4 : ∀ {n : Nat}, n > 1 → Prime (n + 1) → (∑ k in Finset.range (n + 1) \\ Finset.range 2, 1 / (P k * N k)) = (n - 1) / (2 * n + 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

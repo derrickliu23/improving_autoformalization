@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2019_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Function\n\n/-- The function f is defined on pairs of nonzero reals (with xy ≠ 0 implicitly ensuring both x ≠ 0 and y ≠ 0)\n     and maps into the positive real numbers. We formalize the properties as axioms for a function f. -/\ndef Domain : Set (ℝ × ℝ) := { p : ℝ × ℝ | p.1 ≠ 0 ∧ p.2 ≠ 0 }\n\n/-- We assume f is a function from the domain {(x, y) | x ≠ 0 ∧ y ≠ 0} to ℝ>0 satisfying the three properties. -/\nvariable (f : { p : ℝ × ℝ // p ∈ Domain } → ℝ) {f_pos : ∀ p, 0 < f p}\n\naxiom f_mul_in_first_argument (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :\n  f ⟨(x * y, z), ⟨(mul_ne_zero hx hy), hz⟩⟩ = f ⟨(x, z), ⟨hx, hz⟩⟩ * f ⟨(y, z), ⟨hy, hz⟩⟩\n\naxiom f_mul_in_second_argument (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :\n  f ⟨(x, y * z), ⟨hx, mul_ne_zero hy hz⟩⟩ = f ⟨(x, y), ⟨hx, hy⟩⟩ * f ⟨(x, z), ⟨hx, hz⟩⟩\n\naxiom f_x_1_minus_x (x : ℝ) (hx : x ≠ 0) (hx1 : x ≠ 1) :\n  f ⟨(x, 1 - x), ⟨hx, sub_ne_zero_of_ne (ne.symm hx1)⟩⟩ = 1\n\ntheorem inmo_2019_6 (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :\n  (∀ (x : ℝ) (hx : x ≠ 0), f ⟨(x, x), ⟨hx, hx⟩⟩ = 1 ∧ f ⟨(x, -x), ⟨hx, neg_ne_zero.mpr hx⟩⟩ = 1) ∧\n  (f ⟨(x, y), ⟨hx, hy⟩⟩ * f ⟨(y, x), ⟨hy, hx⟩⟩ = 1) :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:113: error: unexpected token 'variable'; expected 'lemma'\n    /-- We assume f is a function from the domain {(x, y) | x ≠ 0 ∧ y ≠ 0} to ℝ>0 satisfying the three properties. -/",
+    "19:41: error: unknown identifier 'ne.symm'\n    f ⟨(x, 1 - x), ⟨hx, sub_ne_zero_of_ne (ne.symm hx1)⟩⟩ = 1"
+  ],
+  "input_tokens": 404,
+  "output_tokens": 537,
+  "model_seconds": 8.37,
+  "header": "import Mathlib\n\nopen Function\n\n",
+  "statement": "/-- The function f is defined on pairs of nonzero reals (with xy ≠ 0 implicitly ensuring both x ≠ 0 and y ≠ 0)\n     and maps into the positive real numbers. We formalize the properties as axioms for a function f. -/\ndef Domain : Set (ℝ × ℝ) := { p : ℝ × ℝ | p.1 ≠ 0 ∧ p.2 ≠ 0 }\n\n/-- We assume f is a function from the domain {(x, y) | x ≠ 0 ∧ y ≠ 0} to ℝ>0 satisfying the three properties. -/\nvariable (f : { p : ℝ × ℝ // p ∈ Domain } → ℝ) {f_pos : ∀ p, 0 < f p}\n\naxiom f_mul_in_first_argument (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :\n  f ⟨(x * y, z), ⟨(mul_ne_zero hx hy), hz⟩⟩ = f ⟨(x, z), ⟨hx, hz⟩⟩ * f ⟨(y, z), ⟨hy, hz⟩⟩\n\naxiom f_mul_in_second_argument (x y z : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :\n  f ⟨(x, y * z), ⟨hx, mul_ne_zero hy hz⟩⟩ = f ⟨(x, y), ⟨hx, hy⟩⟩ * f ⟨(x, z), ⟨hx, hz⟩⟩\n\naxiom f_x_1_minus_x (x : ℝ) (hx : x ≠ 0) (hx1 : x ≠ 1) :\n  f ⟨(x, 1 - x), ⟨hx, sub_ne_zero_of_ne (ne.symm hx1)⟩⟩ = 1\n\ntheorem inmo_2019_6 (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :\n  (∀ (x : ℝ) (hx : x ≠ 0), f ⟨(x, x), ⟨hx, hx⟩⟩ = 1 ∧ f ⟨(x, -x), ⟨hx, neg_ne_zero.mpr hx⟩⟩ = 1) ∧\n  (f ⟨(x, y), ⟨hx, hy⟩⟩ * f ⟨(y, x), ⟨hy, hx⟩⟩ = 1)",
+  "flags": [
+    "aux_defs"
+  ]
+}

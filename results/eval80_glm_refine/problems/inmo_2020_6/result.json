@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- A 5×5 board. -/\ndef Board := Fin 5 × Fin 5\n  deriving Fintype, DecidableEq\n\n/-- A stromino is a 3×1 rectangle. \n  `h r c`: horizontal at row `r`, columns `c, c+1, c+2`.\n  `v r c`: vertical at column `c`, rows `r, r+1, r+2`. -/\ninductive StrominoPos : Type where\n  | h : Fin 5 → Fin 3 → StrominoPos\n  | v : Fin 3 → Fin 5 → StrominoPos\n\n/-- Squares covered by a stromino placement. -/\ndef StrominoPos.covers (s : StrominoPos) : Finset Board :=\n  match s with\n  | .h r c =>\n      let r' : Fin 5 := r\n      let c0 : Fin 5 := ⟨c.val, by have h := c.isLt; exact Nat.lt_trans h (by decide)⟩\n      let c1 : Fin 5 := ⟨c.val + 1, by have h := c.isLt; omega⟩\n      let c2 : Fin 5 := ⟨c.val + 2, by have h := c.isLt; omega⟩\n      {(r', c0), (r', c1), (r', c2)}\n  | .v r c =>\n      let c' : Fin 5 := c\n      let r0 : Fin 5 := ⟨r.val, by have h := r.isLt; exact Nat.lt_trans h (by decide)⟩\n      let r1 : Fin 5 := ⟨r.val + 1, by have h := r.isLt; omega⟩\n      let r2 : Fin 5 := ⟨r.val + 2, by have h := r.isLt; omega⟩\n      {(r0, c'), (r1, c'), (r2, c')}\n\n/-- Number of strominos covering a given square. -/\ndef coverage (placements : Fin 16 → StrominoPos) (sq : Board) : ℕ :=\n  #(univ.filter (fun i : Fin 16 => sq ∈ (placements i).covers))\n\n/-- A 5×5 board cannot be covered by 16 strominos such that each stromino covers exactly\nthree unit squares and every unit square is covered by either one or two strominos. -/\ntheorem inmo_2020_6 :\n    ¬ ∃ (placements : Fin 16 → StrominoPos),\n      ∀ sq : Board, coverage placements sq = 1 ∨ coverage placements sq = 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 47872,
+  "output_tokens": 20090,
+  "model_seconds": 347.92,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- A 5×5 board. -/\ndef Board := Fin 5 × Fin 5\n  deriving Fintype, DecidableEq\n\n/-- A stromino is a 3×1 rectangle. \n  `h r c`: horizontal at row `r`, columns `c, c+1, c+2`.\n  `v r c`: vertical at column `c`, rows `r, r+1, r+2`. -/\ninductive StrominoPos : Type where\n  | h : Fin 5 → Fin 3 → StrominoPos\n  | v : Fin 3 → Fin 5 → StrominoPos\n\n/-- Squares covered by a stromino placement. -/\ndef StrominoPos.covers (s : StrominoPos) : Finset Board :=\n  match s with\n  | .h r c =>\n      let r' : Fin 5 := r\n      let c0 : Fin 5 := ⟨c.val, by have h := c.isLt; exact Nat.lt_trans h (by decide)⟩\n      let c1 : Fin 5 := ⟨c.val + 1, by have h := c.isLt; omega⟩\n      let c2 : Fin 5 := ⟨c.val + 2, by have h := c.isLt; omega⟩\n      {(r', c0), (r', c1), (r', c2)}\n  | .v r c =>\n      let c' : Fin 5 := c\n      let r0 : Fin 5 := ⟨r.val, by have h := r.isLt; exact Nat.lt_trans h (by decide)⟩\n      let r1 : Fin 5 := ⟨r.val + 1, by have h := r.isLt; omega⟩\n      let r2 : Fin 5 := ⟨r.val + 2, by have h := r.isLt; omega⟩\n      {(r0, c'), (r1, c'), (r2, c')}\n\n/-- Number of strominos covering a given square. -/\ndef coverage (placements : Fin 16 → StrominoPos) (sq : Board) : ℕ :=\n  #(univ.filter (fun i : Fin 16 => sq ∈ (placements i).covers))\n\n/-- A 5×5 board cannot be covered by 16 strominos such that each stromino covers exactly\nthree unit squares and every unit square is covered by either one or two strominos. -/\ntheorem inmo_2020_6 :\n    ¬ ∃ (placements : Fin 16 → StrominoPos),\n      ∀ sq : Board, coverage placements sq = 1 ∨ coverage placements sq = 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Polynomial\n\ndef IsPolyIn (p : Polynomial ℤ) (n : ℕ) : Prop :=\n  ∃ q : Polynomial ℤ, p = q.comp (X ^ n)\n\ntheorem inmo_2008_6 :\n  ∀ P : Polynomial ℤ, ∃ Q R : Polynomial ℤ,\n    IsPolyIn (P * Q) 2 ∧ IsPolyIn (P * R) 3 :=\nby sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 254,
+  "output_tokens": 7190,
+  "model_seconds": 131.69,
+  "header": "import Mathlib\nopen Polynomial\n\n",
+  "statement": "def IsPolyIn (p : Polynomial ℤ) (n : ℕ) : Prop :=\n  ∃ q : Polynomial ℤ, p = q.comp (X ^ n)\n\ntheorem inmo_2008_6 :\n  ∀ P : Polynomial ℤ, ∃ Q R : Polynomial ℤ,\n    IsPolyIn (P * Q) 2 ∧ IsPolyIn (P * R) 3",
+  "flags": [
+    "aux_defs"
+  ]
+}

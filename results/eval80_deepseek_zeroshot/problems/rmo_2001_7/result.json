@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2001_7",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2001_7 : 401 ∣ (∏ i in range 200, (2 * (i+1) : ℤ)) - (∏ i in range 200, (2 * i + 1 : ℤ)) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 218,
+  "output_tokens": 3887,
+  "model_seconds": 111.07,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2001_7 : 401 ∣ (∏ i in range 200, (2 * (i+1) : ℤ)) - (∏ i in range 200, (2 * i + 1 : ℤ))",
+  "flags": []
+}

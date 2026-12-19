@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\n\ndef a : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 : (∀ (m : ℕ) (hm : m > 0) (j : ℕ) (hj : j ≤ m), (2 * a m) ∣ (a (m + j) + (-1 : ℤ) ^ j * a (m - j))) ∧\n    (∀ (n k : ℕ), (2 : ℤ) ^ k ∣ (n : ℤ) → (2 : ℤ) ^ k ∣ a n) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 333,
+  "output_tokens": 4027,
+  "model_seconds": 113.95,
+  "header": "import Mathlib\n\nopen Nat\n\n",
+  "statement": "def a : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 : (∀ (m : ℕ) (hm : m > 0) (j : ℕ) (hj : j ≤ m), (2 * a m) ∣ (a (m + j) + (-1 : ℤ) ^ j * a (m - j))) ∧\n    (∀ (n k : ℕ), (2 : ℤ) ^ k ∣ (n : ℤ) → (2 : ℤ) ^ k ∣ a n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

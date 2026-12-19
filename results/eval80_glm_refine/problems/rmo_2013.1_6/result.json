@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.1_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ r₁ r₂ : ℤ, r₁ + r₂ = -m ∧ r₁ * r₂ = -n)\n    (h2 : ∃ s₁ s₂ : ℤ, s₁ + s₂ = m ∧ s₁ * s₂ = n) :\n    6 ∣ n := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19966,
+  "output_tokens": 3704,
+  "model_seconds": 77.84,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ r₁ r₂ : ℤ, r₁ + r₂ = -m ∧ r₁ * r₂ = -n)\n    (h2 : ∃ s₁ s₂ : ℤ, s₁ + s₂ = m ∧ s₁ * s₂ = n) :\n    6 ∣ n",
+  "flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2023_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real\nopen scoped Real\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 (n : ℕ) (S : Finset P) (hS : S.card = n) (hn : n ≥ 1) [DecidableEq P]\n    [Fact (Module.finrank ℝ V = 2)] :\n    (Finset.image (fun (p : P × P) => Int.floor (Real.logb 2 (dist p.1 p.2))) S.offDiag).card < 2 * n := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40021,
+  "output_tokens": 5545,
+  "model_seconds": 172.77,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real\nopen scoped Real\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 (n : ℕ) (S : Finset P) (hS : S.card = n) (hn : n ≥ 1) [DecidableEq P]\n    [Fact (Module.finrank ℝ V = 2)] :\n    (Finset.image (fun (p : P × P) => Int.floor (Real.logb 2 (dist p.1 p.2))) S.offDiag).card < 2 * n",
+  "flags": [
+    "aux_defs"
+  ]
+}

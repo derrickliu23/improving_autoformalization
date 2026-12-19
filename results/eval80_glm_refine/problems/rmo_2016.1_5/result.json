@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2016.1_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2016_1_5 (A B C G X Y : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hG : G = (Finset.univ : Finset (Fin 3)).centroid ℝ ![A, B, C])\n    (hAGB : AffineIndependent ℝ ![A, G, B])\n    (hAGC : AffineIndependent ℝ ![A, G, C])\n    (hX_mem : X ∈ line[ℝ, B, C])\n    (hX_circ : X ∈ (⟨![A, G, B], hAGB⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hX_ne_B : X ≠ B) (hX_ne_C : X ≠ C)\n    (hY_mem : Y ∈ line[ℝ, B, C])\n    (hY_circ : Y ∈ (⟨![A, G, C], hAGC⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hY_ne_B : Y ≠ B) (hY_ne_C : Y ≠ C) :\n    G = (Finset.univ : Finset (Fin 3)).centroid ℝ ![A, X, Y] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19272,
+  "output_tokens": 16513,
+  "model_seconds": 273.92,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2016_1_5 (A B C G X Y : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hG : G = (Finset.univ : Finset (Fin 3)).centroid ℝ ![A, B, C])\n    (hAGB : AffineIndependent ℝ ![A, G, B])\n    (hAGC : AffineIndependent ℝ ![A, G, C])\n    (hX_mem : X ∈ line[ℝ, B, C])\n    (hX_circ : X ∈ (⟨![A, G, B], hAGB⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hX_ne_B : X ≠ B) (hX_ne_C : X ≠ C)\n    (hY_mem : Y ∈ line[ℝ, B, C])\n    (hY_circ : Y ∈ (⟨![A, G, C], hAGC⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hY_ne_B : Y ≠ B) (hY_ne_C : Y ≠ C) :\n    G = (Finset.univ : Finset (Fin 3)).centroid ℝ ![A, X, Y]",
+  "flags": [
+    "aux_defs"
+  ]
+}

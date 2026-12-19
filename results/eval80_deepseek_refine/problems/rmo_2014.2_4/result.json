@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\nopen Classical\n\nnoncomputable def P (k : ℕ) : ℕ :=\n  if hk : 2 ≤ k then\n    (Nat.primesBelow (k + 1)).max' (by\n      refine ⟨2, ?_⟩\n      rw [Nat.mem_primesBelow]\n      exact ⟨by linarith, Nat.prime_two⟩)\n  else 0\n\nnoncomputable def nextPrime (n : ℕ) : ℕ :=\n  have h : ∃ p, Nat.Prime p ∧ p > n := by\n    rcases Nat.exists_infinite_primes (n + 1) with ⟨p, hp, hprime⟩\n    exact ⟨p, hprime, by omega⟩\n  Nat.find h\n\nnoncomputable def N (k : ℕ) : ℕ := nextPrime (P k)\n\ntheorem rmo_2014_2_4 (n : ℕ) (h : 1 < n) (hprime : Nat.Prime (n + 1)) :\n    (∑ k ∈ Icc 2 n, (1 : ℚ) / ((P k : ℚ) * (N k : ℚ))) = (n - 1 : ℚ) / (2 * (n + 1)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 41691,
+  "output_tokens": 9864,
+  "model_seconds": 305.44,
+  "header": "import Mathlib\n\nopen Finset\n\nopen Classical\n\n",
+  "statement": "noncomputable def P (k : ℕ) : ℕ :=\n  if hk : 2 ≤ k then\n    (Nat.primesBelow (k + 1)).max' (by\n      refine ⟨2, ?_⟩\n      rw [Nat.mem_primesBelow]\n      exact ⟨by linarith, Nat.prime_two⟩)\n  else 0\n\nnoncomputable def nextPrime (n : ℕ) : ℕ :=\n  have h : ∃ p, Nat.Prime p ∧ p > n := by\n    rcases Nat.exists_infinite_primes (n + 1) with ⟨p, hp, hprime⟩\n    exact ⟨p, hprime, by omega⟩\n  Nat.find h\n\nnoncomputable def N (k : ℕ) : ℕ := nextPrime (P k)\n\ntheorem rmo_2014_2_4 (n : ℕ) (h : 1 < n) (hprime : Nat.Prime (n + 1)) :\n    (∑ k ∈ Icc 2 n, (1 : ℚ) / ((P k : ℚ) * (N k : ℚ))) = (n - 1 : ℚ) / (2 * (n + 1))",
+  "flags": [
+    "aux_defs"
+  ]
+}

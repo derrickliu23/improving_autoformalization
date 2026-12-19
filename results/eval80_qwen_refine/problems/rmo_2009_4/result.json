@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- The sum of all 3-digit natural numbers which contain at least one odd digit and at least one even digit.\nWe define the set X of all 3-digit numbers (from 100 to 999), O as those with all digits odd, and E as those with all digits even.\nThe desired set is X \\ (O ∪ E). The sum over this set is equal to the sum over X minus the sums over O and E. -/\ntheorem rmo_2009_4 :\n    (∑ x ∈ Icc 100 999, x) -\n      (∑ y ∈ {n ∈ Icc 100 999 | ∀ d ∈ Nat.digits 10 n, Odd d}, y) -\n      (∑ z ∈ {n ∈ Icc 100 999 | ∀ d ∈ Nat.digits 10 n, Even d}, z) =\n    370775 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24242,
+  "output_tokens": 226,
+  "model_seconds": 5.86,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- The sum of all 3-digit natural numbers which contain at least one odd digit and at least one even digit.\nWe define the set X of all 3-digit numbers (from 100 to 999), O as those with all digits odd, and E as those with all digits even.\nThe desired set is X \\ (O ∪ E). The sum over this set is equal to the sum over X minus the sums over O and E. -/\ntheorem rmo_2009_4 :\n    (∑ x ∈ Icc 100 999, x) -\n      (∑ y ∈ {n ∈ Icc 100 999 | ∀ d ∈ Nat.digits 10 n, Odd d}, y) -\n      (∑ z ∈ {n ∈ Icc 100 999 | ∀ d ∈ Nat.digits 10 n, Even d}, z) =\n    370775",
+  "flags": []
+}

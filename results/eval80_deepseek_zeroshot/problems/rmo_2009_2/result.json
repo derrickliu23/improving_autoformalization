@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2009_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Int\n\ntheorem rmo_2009_2 : ¬ ∃ (a : ℤ), 289 ∣ a^2 - 3 * a - 19 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 215,
+  "output_tokens": 1126,
+  "model_seconds": 45.98,
+  "header": "import Mathlib\n\nopen Int\n\n",
+  "statement": "theorem rmo_2009_2 : ¬ ∃ (a : ℤ), 289 ∣ a^2 - 3 * a - 19",
+  "flags": []
+}

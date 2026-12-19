@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat Finset\n\ntheorem inmo_2001_2 : Set.Infinite {(x, y, z) : ℤ × ℤ × ℤ | x ^ 2 + y ^ 2 + z ^ 2 = (x - y) * (y - z) * (z - x)} := by sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40101,
+  "output_tokens": 379,
+  "model_seconds": 8.14,
+  "header": "import Mathlib\n\nopen scoped Nat Finset\n\n",
+  "statement": "theorem inmo_2001_2 : Set.Infinite {(x, y, z) : ℤ × ℤ × ℤ | x ^ 2 + y ^ 2 + z ^ 2 = (x - y) * (y - z) * (z - x)}",
+  "flags": []
+}

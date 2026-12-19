@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2000_4 (P' Q R S : P)\n    (h_convex : (line[ℝ, P', Q]).SSameSide R S ∧ (line[ℝ, Q, R]).SSameSide S P' ∧\n                (line[ℝ, R, S]).SSameSide P' Q ∧ (line[ℝ, S, P']).SSameSide Q R)\n    (h1 : dist P' Q = dist R S)\n    (h2 : (√3 + 1) * dist Q R = dist S P')\n    (h3 : ∠ R S P' - ∠ S P' Q = π / 6) :\n    ∠ P' Q R - ∠ Q R S = π / 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19241,
+  "output_tokens": 10527,
+  "model_seconds": 176.33,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2000_4 (P' Q R S : P)\n    (h_convex : (line[ℝ, P', Q]).SSameSide R S ∧ (line[ℝ, Q, R]).SSameSide S P' ∧\n                (line[ℝ, R, S]).SSameSide P' Q ∧ (line[ℝ, S, P']).SSameSide Q R)\n    (h1 : dist P' Q = dist R S)\n    (h2 : (√3 + 1) * dist Q R = dist S P')\n    (h3 : ∠ R S P' - ∠ S P' Q = π / 6) :\n    ∠ P' Q R - ∠ Q R S = π / 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

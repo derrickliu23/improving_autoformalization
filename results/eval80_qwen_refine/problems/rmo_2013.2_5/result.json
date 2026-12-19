@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.2_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_2_5 (n : ℕ) (h : 3 ≤ n) (A : Fin n → P) (a : Fin n → ℝ)\n    (hpos : ∀ i, 0 < a i)\n    (hside : ∀ i, dist (A i) (A ⟨(i.val + 1) % n, by\n      have : 0 < n := by linarith\n      exact Nat.mod_lt (i.val + 1) this\n    ⟩) = a i)\n    (p : ℝ) (hp : p = ∑ i, a i)\n    (denom : Fin n → ℝ) (hdenom : ∀ i, denom i = p - a i) :\n    ∑ i, a i / denom i < 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 3,
+  "errors": [],
+  "input_tokens": 83302,
+  "output_tokens": 5820,
+  "model_seconds": 95.84,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_2_5 (n : ℕ) (h : 3 ≤ n) (A : Fin n → P) (a : Fin n → ℝ)\n    (hpos : ∀ i, 0 < a i)\n    (hside : ∀ i, dist (A i) (A ⟨(i.val + 1) % n, by\n      have : 0 < n := by linarith\n      exact Nat.mod_lt (i.val + 1) this\n    ⟩) = a i)\n    (p : ℝ) (hp : p = ∑ i, a i)\n    (denom : Fin n → ℝ) (hdenom : ∀ i, denom i = p - a i) :\n    ∑ i, a i / denom i < 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Finset\n\ndef HasGoodPairs (n : ℕ) : Prop :=\n  ∀ f : Fin n → ℤ,\n    ∃ s t : Finset (Fin n),\n      s.card = 2 ∧ t.card = 2 ∧ Disjoint s t ∧\n      (20 : ℤ) ∣ (∑ i in s, f i - ∑ j in t, f j)\n\ntheorem inmo_2001_4 : HasGoodPairs 9 ∧ ¬ HasGoodPairs 8 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 252,
+  "output_tokens": 15017,
+  "model_seconds": 316.89,
+  "header": "import Mathlib\nopen Finset\n\n",
+  "statement": "def HasGoodPairs (n : ℕ) : Prop :=\n  ∀ f : Fin n → ℤ,\n    ∃ s t : Finset (Fin n),\n      s.card = 2 ∧ t.card = 2 ∧ Disjoint s t ∧\n      (20 : ℤ) ∣ (∑ i in s, f i - ∑ j in t, f j)\n\ntheorem inmo_2001_4 : HasGoodPairs 9 ∧ ¬ HasGoodPairs 8",
+  "flags": [
+    "aux_defs"
+  ]
+}

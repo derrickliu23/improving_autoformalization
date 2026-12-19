@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\ninductive Color | red | blue | green\nopen Color\n\ntheorem inmo_2008_4 (Col : ℤ × ℤ → Color)\n    (hSurj : Function.Surjective Col)\n    (hRed : Col (0, 0) = red)\n    (hBlue : Col (0, 1) = blue) :\n    ∃ A B C : ℤ × ℤ,\n      let P := !₂[(A.1 : ℝ), (A.2 : ℝ)]\n      let Q := !₂[(B.1 : ℝ), (B.2 : ℝ)]\n      let R := !₂[(C.1 : ℝ), (C.2 : ℝ)]\n      AffineIndependent ℝ ![P, Q, R] ∧\n      (∠ P Q R = π / 2 ∨ ∠ Q R P = π / 2 ∨ ∠ R P Q = π / 2) ∧\n      Col A ≠ Col B ∧ Col B ≠ Col C ∧ Col C ≠ Col A :=\n  by sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 39212,
+  "output_tokens": 14530,
+  "model_seconds": 288.86,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\n",
+  "statement": "inductive Color | red | blue | green\nopen Color\n\ntheorem inmo_2008_4 (Col : ℤ × ℤ → Color)\n    (hSurj : Function.Surjective Col)\n    (hRed : Col (0, 0) = red)\n    (hBlue : Col (0, 1) = blue) :\n    ∃ A B C : ℤ × ℤ,\n      let P := !₂[(A.1 : ℝ), (A.2 : ℝ)]\n      let Q := !₂[(B.1 : ℝ), (B.2 : ℝ)]\n      let R := !₂[(C.1 : ℝ), (C.2 : ℝ)]\n      AffineIndependent ℝ ![P, Q, R] ∧\n      (∠ P Q R = π / 2 ∨ ∠ Q R P = π / 2 ∨ ∠ R P Q = π / 2) ∧\n      Col A ≠ Col B ∧ Col B ≠ Col C ∧ Col C ≠ Col A",
+  "flags": [
+    "aux_defs"
+  ]
+}

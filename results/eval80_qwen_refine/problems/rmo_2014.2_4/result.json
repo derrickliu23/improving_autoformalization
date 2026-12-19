@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat Finset\n\nnoncomputable def P (n : ℕ) : ℕ := (Finset.filter Nat.Prime (Finset.Icc 1 n)).max' (by sorry)\nnoncomputable def N (n : ℕ) : ℕ := (Finset.filter Nat.Prime (Finset.Icc (n + 1) (2 * n + 2))).min' (by sorry)\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (h_prime : Nat.Prime (n + 1)) :\n    ∑ k ∈ Finset.Icc 2 n, 1 / (P k * N k : ℚ) = (n - 1) / (2 * n + 2) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40436,
+  "output_tokens": 3967,
+  "model_seconds": 63.32,
+  "header": "import Mathlib\n\nopen scoped Nat Finset\n\n",
+  "statement": "noncomputable def P (n : ℕ) : ℕ := (Finset.filter Nat.Prime (Finset.Icc 1 n)).max' (by sorry)\nnoncomputable def N (n : ℕ) : ℕ := (Finset.filter Nat.Prime (Finset.Icc (n + 1) (2 * n + 2))).min' (by sorry)\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (h_prime : Nat.Prime (n + 1)) :\n    ∑ k ∈ Finset.Icc 2 n, 1 / (P k * N k : ℚ) = (n - 1) / (2 * n + 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

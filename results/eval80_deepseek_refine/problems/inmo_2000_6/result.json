@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Set\n\nnoncomputable def f (n : ℕ) : ℕ :=\n  Set.ncard { (a, b, c) : ℕ × ℕ × ℕ | 1 ≤ a ∧ a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c }\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24196,
+  "output_tokens": 5280,
+  "model_seconds": 187.35,
+  "header": "import Mathlib\n\nopen Set\n\n",
+  "statement": "noncomputable def f (n : ℕ) : ℕ :=\n  Set.ncard { (a, b, c) : ℕ × ℕ × ℕ | 1 ≤ a ∧ a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c }\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997",
+  "flags": [
+    "aux_defs"
+  ]
+}

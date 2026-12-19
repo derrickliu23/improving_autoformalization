@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2020_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem inmo_2020_4 (n : ℕ) (a : ℕ → ℝ) (hn : n ≥ 3)\n    (h_pos : ∀ i ∈ Finset.Icc 1 n, 1 < a i)\n    (h_mono : ∀ i ∈ Finset.Ico 1 n, a i ≤ a (i + 1))\n    (h_sum : ∑ i ∈ Finset.Icc 1 n, a i = 2 * (n : ℝ)) :\n    ∑ k ∈ Finset.Icc 1 (n - 1), (∏ i ∈ Finset.Icc 1 k, a i) ≤ ∏ i ∈ Finset.Icc 1 n, a i := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 18262,
+  "output_tokens": 5948,
+  "model_seconds": 217.34,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem inmo_2020_4 (n : ℕ) (a : ℕ → ℝ) (hn : n ≥ 3)\n    (h_pos : ∀ i ∈ Finset.Icc 1 n, 1 < a i)\n    (h_mono : ∀ i ∈ Finset.Ico 1 n, a i ≤ a (i + 1))\n    (h_sum : ∑ i ∈ Finset.Icc 1 n, a i = 2 * (n : ℝ)) :\n    ∑ k ∈ Finset.Icc 1 (n - 1), (∏ i ∈ Finset.Icc 1 k, a i) ≤ ∏ i ∈ Finset.Icc 1 n, a i",
+  "flags": []
+}

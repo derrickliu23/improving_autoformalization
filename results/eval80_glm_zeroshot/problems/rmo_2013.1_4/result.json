@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.1_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Finset BigOperators\n\ndef problemSet : Set (Fin 10 → ℤ) :=\n  { a | |a 0| ≤ 1 ∧ ((∑ i : Fin 10, (a i)^2) - ∑ i : Fin 10, a i * a (i + 1)) = 2 }\n\ntheorem rmo_2013_1_4 : Set.ncard problemSet = 3780 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 587,
+  "output_tokens": 14884,
+  "model_seconds": 257.84,
+  "header": "import Mathlib\nopen Finset BigOperators\n\n",
+  "statement": "def problemSet : Set (Fin 10 → ℤ) :=\n  { a | |a 0| ≤ 1 ∧ ((∑ i : Fin 10, (a i)^2) - ∑ i : Fin 10, a i * a (i + 1)) = 2 }\n\ntheorem rmo_2013_1_4 : Set.ncard problemSet = 3780",
+  "flags": [
+    "aux_defs"
+  ]
+}

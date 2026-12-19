@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen BigOperators\n\ntheorem inmo_2020_4 (n : ℕ) (a : Fin n → ℝ)\n    (hn : 3 ≤ n)\n    (ha1 : 1 < a 0)\n    (hmono : Monotone a)\n    (hsum : ∑ i : Fin n, a i = 2 * n) :\n    (∑ k : Fin n in Finset.univ.filter (fun k => k.val < n - 1),\n       ∏ i : Fin n in Finset.univ.filter (fun i => i ≤ k), a i) ≤\n    (∏ i : Fin n, a i) :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:17: error: failed to synthesize\n  OfNat (Fin n) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Fin n\ndue to the absence of the instance above\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (ha1 : 1 < a 0)"
+  ],
+  "input_tokens": 293,
+  "output_tokens": 8998,
+  "model_seconds": 165.89,
+  "header": "import Mathlib\nopen BigOperators\n\n",
+  "statement": "theorem inmo_2020_4 (n : ℕ) (a : Fin n → ℝ)\n    (hn : 3 ≤ n)\n    (ha1 : 1 < a 0)\n    (hmono : Monotone a)\n    (hsum : ∑ i : Fin n, a i = 2 * n) :\n    (∑ k : Fin n in Finset.univ.filter (fun k => k.val < n - 1),\n       ∏ i : Fin n in Finset.univ.filter (fun i => i ≤ k), a i) ≤\n    (∏ i : Fin n, a i)",
+  "flags": []
+}

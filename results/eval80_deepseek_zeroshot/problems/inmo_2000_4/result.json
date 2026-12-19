@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Geometry.Euclidean.Polygon\nopen Real\nopen Polygon\nopen EuclideanGeometry\n\ntheorem inmo_2000_4 (poly : Polygon 4 (EuclideanSpace ℝ (Fin 2))) (h_conv : poly.Convex) :\n    let P := poly.points 0\n    let Q := poly.points 1\n    let R := poly.points 2\n    let S := poly.points 3\n    in (dist P Q = dist R S) ∧\n       ((Real.sqrt 3 + 1) * dist Q R = dist S P) ∧\n       (∠ R S P - ∠ S P Q = π / 6) →\n       (∠ P Q R - ∠ Q R S = π / 2) := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Euclidean/Polygon.olean' of module Mathlib.Geometry.Euclidean.Polygon does not exist\n    import Mathlib.Geometry.Euclidean.Polygon",
+    "2:5: error: unknown namespace 'Real'\n    open Real",
+    "3:5: error: unknown namespace 'Polygon'\n    open Polygon",
+    "4:5: error: unknown namespace 'EuclideanGeometry'\n    open EuclideanGeometry",
+    "10:26: error: unexpected token 'in'; expected term\n    let S := poly.points 3"
+  ],
+  "input_tokens": 233,
+  "output_tokens": 5441,
+  "model_seconds": 193.61,
+  "header": "import Mathlib.Geometry.Euclidean.Polygon\nopen Real\nopen Polygon\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2000_4 (poly : Polygon 4 (EuclideanSpace ℝ (Fin 2))) (h_conv : poly.Convex) :\n    let P := poly.points 0\n    let Q := poly.points 1\n    let R := poly.points 2\n    let S := poly.points 3\n    in (dist P Q = dist R S) ∧\n       ((Real.sqrt 3 + 1) * dist Q R = dist S P) ∧\n       (∠ R S P - ∠ S P Q = π / 6) →\n       (∠ P Q R - ∠ Q R S = π / 2)",
+  "flags": []
+}

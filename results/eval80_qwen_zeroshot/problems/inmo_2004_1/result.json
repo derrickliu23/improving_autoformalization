@@ -1,0 +1,29 @@
+{
+  "problem_id": "inmo_2004_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ntheorem inmo_2004_1 : ∀ {A B C D : Point} (quad : Quadrilateral A B C D) (convexQuad : ConvexQuadrilateral quad),\n    let K := midpoint A B\n    let L := midpoint B C\n    let M := midpoint C D\n    let N := midpoint D A\n    let diagonalBD := Line.mk B D\n    let segmentKM := Segment.mk K M\n    (∃ Q ∈ diagonalBD ∩ segmentKM, Q = midpoint K M) →\n    (∃ Q, QA = QB ∧ QB = QC ∧ QC = QD) →\n    (distance K L / distance L M = distance C D / distance C B) →\n    IsSquare quad :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:22: error: Application type mismatch: In the application\n  @midpoint A\nthe argument\n  A\nhas type\n  Point : Sort ?u.93070\nbut is expected to have type\n  Type ?u.93089 : Type (?u.93089 + 1)\n    let K := midpoint A B",
+    "7:22: error: Application type mismatch: In the application\n  @midpoint B\nthe argument\n  B\nhas type\n  Point : Type ?u.93087\nbut is expected to have type\n  Type ?u.97365 : Type (?u.97365 + 1)\n    let L := midpoint B C",
+    "8:22: error: Application type mismatch: In the application\n  @midpoint C\nthe argument\n  C\nhas type\n  Point : Type ?u.93087\nbut is expected to have type\n  Type ?u.101462 : Type (?u.101462 + 1)\n    let M := midpoint C D",
+    "9:22: error: Application type mismatch: In the application\n  @midpoint D\nthe argument\n  D\nhas type\n  Point : Type ?u.93087\nbut is expected to have type\n  Type ?u.105559 : Type (?u.105559 + 1)\n    let N := midpoint D A",
+    "10:22: error: unknown identifier 'Line.mk'\n    let diagonalBD := Line.mk B D",
+    "11:21: error: unknown identifier 'Segment.mk'\n    let segmentKM := Segment.mk K M",
+    "12:48: error: Application type mismatch: In the application\n  @midpoint K\nthe argument\n  K\nhas type\n  Point → Point : Type ?u.93087\nbut is expected to have type\n  Type ?u.109903 : Type (?u.109903 + 1)\n    (∃ Q ∈ diagonalBD ∩ segmentKM, Q = midpoint K M) →",
+    "5:50: error: Function expected at\n  Quadrilateral\nbut this term has type\n  ?m.17\n\nNote: Expected a function because this term is being applied to the argument\n  A\n    theorem inmo_2004_1 : ∀ {A B C D : Point} (quad : Quadrilateral A B C D) (convexQuad : ConvexQuadrilateral quad),",
+    "5:87: error: Function expected at\n  ConvexQuadrilateral\nbut this term has type\n  ?m.33\n\nNote: Expected a function because this term is being applied to the argument\n  quad\n    theorem inmo_2004_1 : ∀ {A B C D : Point} (quad : Quadrilateral A B C D) (convexQuad : ConvexQuadrilateral quad),",
+    "14:5: error: Function expected at\n  distance\nbut this term has type\n  ?m.93067\n\nNote: Expected a function because this term is being applied to the argument\n  K\n    (distance K L / distance L M = distance C D / distance C B) →",
+    "14:20: error: Function expected at\n  distance\nbut this term has type\n  ?m.93067\n\nNote: Expected a function because this term is being applied to the argument\n  L\n    (distance K L / distance L M = distance C D / distance C B) →",
+    "14:35: error: Function expected at\n  distance\nbut this term has type\n  ?m.93067\n\nNote: Expected a function because this term is being applied to the argument\n  C\n    (distance K L / distance L M = distance C D / distance C B) →",
+    "14:50: error: Function expected at\n  distance\nbut this term has type\n  ?m.93067\n\nNote: Expected a function because this term is being applied to the argument\n  C\n    (distance K L / distance L M = distance C D / distance C B) →"
+  ],
+  "input_tokens": 271,
+  "output_tokens": 177,
+  "model_seconds": 3.01,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2004_1 : ∀ {A B C D : Point} (quad : Quadrilateral A B C D) (convexQuad : ConvexQuadrilateral quad),\n    let K := midpoint A B\n    let L := midpoint B C\n    let M := midpoint C D\n    let N := midpoint D A\n    let diagonalBD := Line.mk B D\n    let segmentKM := Segment.mk K M\n    (∃ Q ∈ diagonalBD ∩ segmentKM, Q = midpoint K M) →\n    (∃ Q, QA = QB ∧ QB = QC ∧ QC = QD) →\n    (distance K L / distance L M = distance C D / distance C B) →\n    IsSquare quad",
+  "flags": []
+}

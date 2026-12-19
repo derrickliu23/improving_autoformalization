@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2024_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ndef IsCardinalSet (S : Finset ℕ) : Prop :=\n  (∀ x ∈ S, 0 < x) ∧ S.card ∈ S\n\ndef ValidFunction (f : ℕ → ℕ) : Prop :=\n  ∀ S : Finset ℕ, IsCardinalSet S → IsCardinalSet (S.image f)\n\ntheorem inmo_2024_4 :\n    {f 2024 | f : ℕ → ℕ, ValidFunction f} = ({1, 2, 2024} : Set ℕ) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "12:23: error: unexpected token ','; expected '}'\n    {f 2024 | f : ℕ → ℕ, ValidFunction f} = ({1, 2, 2024} : Set ℕ) := by sorry"
+  ],
+  "input_tokens": 1138,
+  "output_tokens": 9544,
+  "model_seconds": 235.9,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def IsCardinalSet (S : Finset ℕ) : Prop :=\n  (∀ x ∈ S, 0 < x) ∧ S.card ∈ S\n\ndef ValidFunction (f : ℕ → ℕ) : Prop :=\n  ∀ S : Finset ℕ, IsCardinalSet S → IsCardinalSet (S.image f)\n\ntheorem inmo_2024_4 :\n    {f 2024 | f : ℕ → ℕ, ValidFunction f} = ({1, 2, 2024} : Set ℕ)",
+  "flags": [
+    "aux_defs"
+  ]
+}

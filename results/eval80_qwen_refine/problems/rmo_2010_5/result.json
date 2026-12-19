@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2010_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2010_5 (A B C E F M : P)\n    (hA : ∠ B A C = π / 3)\n    (hE : Sbtw ℝ A E C ∧ ∠ A B E = ∠ E B C)\n    (hF : Sbtw ℝ A F B ∧ ∠ A C F = ∠ F C B)\n    (hM : midpoint ℝ A M ∈ line[ℝ, E, F] ∧ inner ℝ (M -ᵥ A) (F -ᵥ E) = 0) :\n    M ∈ line[ℝ, B, C] := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 38695,
+  "output_tokens": 625,
+  "model_seconds": 11.35,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2010_5 (A B C E F M : P)\n    (hA : ∠ B A C = π / 3)\n    (hE : Sbtw ℝ A E C ∧ ∠ A B E = ∠ E B C)\n    (hF : Sbtw ℝ A F B ∧ ∠ A C F = ∠ F C B)\n    (hM : midpoint ℝ A M ∈ line[ℝ, E, F] ∧ inner ℝ (M -ᵥ A) (F -ᵥ E) = 0) :\n    M ∈ line[ℝ, B, C]",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2003_5 (A B C A₁ B₁ C₁ : P) :\n    let a := dist B C\n    let b := dist C A\n    let c := dist A B\n    let a₁ := dist B₁ C₁\n    let b₁ := dist C₁ A₁\n    let c₁ := dist A₁ B₁\n    a₁ = a + b / 2 ∧ b₁ = b + c / 2 ∧ c₁ = c + a / 2 →\n    1 / 2 * a₁ * b₁ * Real.sin (∠ C₁ A₁ B₁) ≥ 9 / 4 * (1 / 2 * a * b * Real.sin (∠ C A B)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19152,
+  "output_tokens": 232,
+  "model_seconds": 4.75,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2003_5 (A B C A₁ B₁ C₁ : P) :\n    let a := dist B C\n    let b := dist C A\n    let c := dist A B\n    let a₁ := dist B₁ C₁\n    let b₁ := dist C₁ A₁\n    let c₁ := dist A₁ B₁\n    a₁ = a + b / 2 ∧ b₁ = b + c / 2 ∧ c₁ = c + a / 2 →\n    1 / 2 * a₁ * b₁ * Real.sin (∠ C₁ A₁ B₁) ≥ 9 / 4 * (1 / 2 * a * b * Real.sin (∠ C A B))",
+  "flags": [
+    "aux_defs"
+  ]
+}

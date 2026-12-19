@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C : P) (hABC : AffineIndependent ℝ ![A, B, C])\n    (P₀ : P)\n    (h_interior : (line[ℝ, B, C]).SSameSide P₀ A ∧\n                 (line[ℝ, C, A]).SSameSide P₀ B ∧\n                 (line[ℝ, A, B]).SSameSide P₀ C)\n    (h1 : ∠ B P₀ C = π / 2)\n    (h2 : ∠ B A P₀ = ∠ B C P₀)\n    (M N : P)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (h3 : dist B P₀ = 2 * dist P₀ M) :\n    Collinear ℝ ({A, P₀, N} : Set P) := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 59365,
+  "output_tokens": 3529,
+  "model_seconds": 65.76,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C : P) (hABC : AffineIndependent ℝ ![A, B, C])\n    (P₀ : P)\n    (h_interior : (line[ℝ, B, C]).SSameSide P₀ A ∧\n                 (line[ℝ, C, A]).SSameSide P₀ B ∧\n                 (line[ℝ, A, B]).SSameSide P₀ C)\n    (h1 : ∠ B P₀ C = π / 2)\n    (h2 : ∠ B A P₀ = ∠ B C P₀)\n    (M N : P)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (h3 : dist B P₀ = 2 * dist P₀ M) :\n    Collinear ℝ ({A, P₀, N} : Set P)",
+  "flags": [
+    "aux_defs"
+  ]
+}

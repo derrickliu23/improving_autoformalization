@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.5_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2014_5_6 (A B C : P) (hTriangle : AffineIndependent ℝ ![A, B, C])\n    (hAcuteA : ∠ B A C < π / 2) (hAcuteB : ∠ A B C < π / 2) (hAcuteC : ∠ B C A < π / 2)\n    (D E F : P) (T : Affine.Triangle ℝ P := ⟨![A, B, C], hTriangle⟩)\n    (hD : D = T.touchpoint ∅ 0) (hE : E = T.touchpoint ∅ 1) (hF : F = T.touchpoint ∅ 2)\n    (hAFE : AffineIndependent ℝ ![A, F, E]) (hBDF : AffineIndependent ℝ ![B, D, F]) (hCED : AffineIndependent ℝ ![C, E, D])\n    (I₁ I₂ I₃ : P)\n    (hI₁ : I₁ = (⟨![A, F, E], hAFE⟩ : Affine.Triangle ℝ P).incenter)\n    (hI₂ : I₂ = (⟨![B, D, F], hBDF⟩ : Affine.Triangle ℝ P).incenter)\n    (hI₃ : I₃ = (⟨![C, E, D], hCED⟩ : Affine.Triangle ℝ P).incenter) :\n    ∃ X : P, X ∈ line[ℝ, I₁, D] ∧ X ∈ line[ℝ, I₂, E] ∧ X ∈ line[ℝ, I₃, F] := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 38863,
+  "output_tokens": 1126,
+  "model_seconds": 21.2,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2014_5_6 (A B C : P) (hTriangle : AffineIndependent ℝ ![A, B, C])\n    (hAcuteA : ∠ B A C < π / 2) (hAcuteB : ∠ A B C < π / 2) (hAcuteC : ∠ B C A < π / 2)\n    (D E F : P) (T : Affine.Triangle ℝ P := ⟨![A, B, C], hTriangle⟩)\n    (hD : D = T.touchpoint ∅ 0) (hE : E = T.touchpoint ∅ 1) (hF : F = T.touchpoint ∅ 2)\n    (hAFE : AffineIndependent ℝ ![A, F, E]) (hBDF : AffineIndependent ℝ ![B, D, F]) (hCED : AffineIndependent ℝ ![C, E, D])\n    (I₁ I₂ I₃ : P)\n    (hI₁ : I₁ = (⟨![A, F, E], hAFE⟩ : Affine.Triangle ℝ P).incenter)\n    (hI₂ : I₂ = (⟨![B, D, F], hBDF⟩ : Affine.Triangle ℝ P).incenter)\n    (hI₃ : I₃ = (⟨![C, E, D], hCED⟩ : Affine.Triangle ℝ P).incenter) :\n    ∃ X : P, X ∈ line[ℝ, I₁, D] ∧ X ∈ line[ℝ, I₂, E] ∧ X ∈ line[ℝ, I₃, F]",
+  "flags": [
+    "aux_defs"
+  ]
+}

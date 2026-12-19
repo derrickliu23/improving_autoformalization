@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Set\n\ntheorem inmo_2001_2 : Set.Infinite { (x, y, z) : ℤ × ℤ × ℤ | x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) } := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 228,
+  "output_tokens": 3585,
+  "model_seconds": 112.61,
+  "header": "import Mathlib\n\nopen Set\n\n",
+  "statement": "theorem inmo_2001_2 : Set.Infinite { (x, y, z) : ℤ × ℤ × ℤ | x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) }",
+  "flags": []
+}

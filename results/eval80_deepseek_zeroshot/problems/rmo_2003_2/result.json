@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2003_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\n\ntheorem rmo_2003_2 (n : ℕ) (h : n > 7) : 7 ∣ (choose n 7 : ℤ) - (n : ℤ) / 7 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 225,
+  "output_tokens": 2704,
+  "model_seconds": 97.85,
+  "header": "import Mathlib\n\nopen Nat\n\n",
+  "statement": "theorem rmo_2003_2 (n : ℕ) (h : n > 7) : 7 ∣ (choose n 7 : ℤ) - (n : ℤ) / 7",
+  "flags": []
+}

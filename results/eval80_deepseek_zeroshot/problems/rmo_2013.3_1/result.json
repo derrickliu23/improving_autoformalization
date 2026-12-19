@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2013.3_1",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\n\ndef valid_digit_functions : Finset (Fin 8 → ℕ) :=\n  (Finset.pi (Finset.univ : Finset (Fin 8)) (λ _ => Finset.range 5)).filter\n    (fun f => f 0 ≥ 1 ∧ (∑ i : Fin 8, f i) = 4)\n\ntheorem rmo_2013_3_1 : valid_digit_functions.card = 120 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:2: error: Application type mismatch: In the application\n  {f ∈ univ.pi fun x => range 5 | f 0 ≥ 1 ∧ ∑ i, f i = 4}\nthe argument\n  univ.pi fun x => range 5\nhas type\n  Finset ((a : Fin 8) → a ∈ univ → ℕ) : Type\nbut is expected to have type\n  Finset (Fin 8 → ℕ) : Type\n    (Finset.pi (Finset.univ : Finset (Fin 8)) (λ _ => Finset.range 5)).filter"
+  ],
+  "input_tokens": 578,
+  "output_tokens": 4068,
+  "model_seconds": 134.81,
+  "header": "import Mathlib\nopen Finset\n\n",
+  "statement": "def valid_digit_functions : Finset (Fin 8 → ℕ) :=\n  (Finset.pi (Finset.univ : Finset (Fin 8)) (λ _ => Finset.range 5)).filter\n    (fun f => f 0 ≥ 1 ∧ (∑ i : Fin 8, f i) = 4)\n\ntheorem rmo_2013_3_1 : valid_digit_functions.card = 120",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2024_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat\n\ntheorem inmo_2024_3 (p : ℕ) (hp : p.Prime) (htwo : 2 ≠ p) (a b c : ℤ)\n    (h1 : (p : ℤ) ∣ a ^ 2023 + b ^ 2023)\n    (h2 : (p : ℤ) ∣ b ^ 2024 + c ^ 2024)\n    (h3 : (p : ℤ) ∣ c ^ 2025 + a ^ 2025) :\n    (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b ∧ (p : ℤ) ∣ c :=\n  by sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40619,
+  "output_tokens": 1799,
+  "model_seconds": 29.19,
+  "header": "import Mathlib\n\nopen scoped Nat\n\n",
+  "statement": "theorem inmo_2024_3 (p : ℕ) (hp : p.Prime) (htwo : 2 ≠ p) (a b c : ℤ)\n    (h1 : (p : ℤ) ∣ a ^ 2023 + b ^ 2023)\n    (h2 : (p : ℤ) ∣ b ^ 2024 + c ^ 2024)\n    (h3 : (p : ℤ) ∣ c ^ 2025 + a ^ 2025) :\n    (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b ∧ (p : ℤ) ∣ c",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2014_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat Finset\n\ntheorem inmo_2014_2 (n : ℕ) : Even (∑ k ∈ Finset.Icc 1 n, n / k + Nat.sqrt n) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19959,
+  "output_tokens": 56,
+  "model_seconds": 2.01,
+  "header": "import Mathlib\n\nopen scoped Nat Finset\n\n",
+  "statement": "theorem inmo_2014_2 (n : ℕ) : Even (∑ k ∈ Finset.Icc 1 n, n / k + Nat.sqrt n)",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.1_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ α β : ℤ, α + β = -m ∧ α * β = -n)\n    (h2 : ∃ γ δ : ℤ, γ + δ = m ∧ γ * δ = n) :\n    (6 : ℤ) ∣ n := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 236,
+  "output_tokens": 6058,
+  "model_seconds": 107.79,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ α β : ℤ, α + β = -m ∧ α * β = -n)\n    (h2 : ∃ γ δ : ℤ, γ + δ = m ∧ γ * δ = n) :\n    (6 : ℤ) ∣ n",
+  "flags": []
+}

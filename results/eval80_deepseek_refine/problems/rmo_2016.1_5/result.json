@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2016.1_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P] [DecidableEq P]\n\ntheorem rmo_2016_1_5 (A B C G X Y : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hG : G = Finset.centroid ℝ ({A, B, C} : Finset P) id)\n    (hAGB : AffineIndependent ℝ ![A, G, B])\n    (hAGC : AffineIndependent ℝ ![A, G, C])\n    (hX : X ∈ line[ℝ, B, C])\n    (hX_circ : X ∈ (⟨![A, G, B], hAGB⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hX_ne_B : X ≠ B)\n    (hX_ne_C : X ≠ C)\n    (hY : Y ∈ line[ℝ, B, C])\n    (hY_circ : Y ∈ (⟨![A, G, C], hAGC⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hY_ne_B : Y ≠ B)\n    (hY_ne_C : Y ≠ C)\n    (hXY : X ≠ Y)\n    (hAXY : AffineIndependent ℝ ![A, X, Y]) :\n    G = Finset.centroid ℝ ({A, X, Y} : Finset P) id := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40362,
+  "output_tokens": 9860,
+  "model_seconds": 247.2,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P] [DecidableEq P]\n\ntheorem rmo_2016_1_5 (A B C G X Y : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hG : G = Finset.centroid ℝ ({A, B, C} : Finset P) id)\n    (hAGB : AffineIndependent ℝ ![A, G, B])\n    (hAGC : AffineIndependent ℝ ![A, G, C])\n    (hX : X ∈ line[ℝ, B, C])\n    (hX_circ : X ∈ (⟨![A, G, B], hAGB⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hX_ne_B : X ≠ B)\n    (hX_ne_C : X ≠ C)\n    (hY : Y ∈ line[ℝ, B, C])\n    (hY_circ : Y ∈ (⟨![A, G, C], hAGC⟩ : Affine.Triangle ℝ P).circumsphere)\n    (hY_ne_B : Y ≠ B)\n    (hY_ne_C : Y ≠ C)\n    (hXY : X ≠ Y)\n    (hAXY : AffineIndependent ℝ ![A, X, Y]) :\n    G = Finset.centroid ℝ ({A, X, Y} : Finset P) id",
+  "flags": [
+    "aux_defs"
+  ]
+}

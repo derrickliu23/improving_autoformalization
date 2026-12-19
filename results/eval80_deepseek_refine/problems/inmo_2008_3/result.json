@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem inmo_2008_3 (A : Set ℝ) (hA : ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A,\n    a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)\n    (h : ∀ (a : ℝ) (ha : a ∈ A) (b : ℝ) (hb : b ∈ A) (c : ℝ) (hc : c ∈ A),\n      a ≠ b → a ≠ c → b ≠ c → ∃ (q : ℚ), (q : ℝ) = a ^ 2 + b * c) :\n    ∃ (M : ℕ) (hM : M > 0), ∀ a ∈ A, ∃ (q : ℚ), (q : ℝ) = a * √(M : ℝ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20488,
+  "output_tokens": 5703,
+  "model_seconds": 192.24,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2008_3 (A : Set ℝ) (hA : ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A,\n    a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)\n    (h : ∀ (a : ℝ) (ha : a ∈ A) (b : ℝ) (hb : b ∈ A) (c : ℝ) (hc : c ∈ A),\n      a ≠ b → a ≠ c → b ≠ c → ∃ (q : ℚ), (q : ℝ) = a ^ 2 + b * c) :\n    ∃ (M : ℕ) (hM : M > 0), ∀ a ∈ A, ∃ (q : ℚ), (q : ℝ) = a * √(M : ℝ)",
+  "flags": []
+}

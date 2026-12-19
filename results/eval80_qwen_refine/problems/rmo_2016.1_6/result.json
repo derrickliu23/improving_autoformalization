@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\n/-- A strictly increasing sequence in arithmetic progression has an infinite geometric subsequence. -/\ntheorem rmo_2016_1_6 :\n    ∀ (a : ℕ → ℕ), (∀ n, a n < a (n + 1)) → (∃ d, ∀ n, a (n + 1) - a n = d) →\n      ∃ (f : ℕ → ℕ), StrictMono f ∧ ∃ (b r : ℕ), 1 ≤ b ∧ 1 < r ∧ ∀ n, a (f n) = b * r ^ n := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23384,
+  "output_tokens": 136,
+  "model_seconds": 3.02,
+  "header": "import Mathlib\n\n",
+  "statement": "/-- A strictly increasing sequence in arithmetic progression has an infinite geometric subsequence. -/\ntheorem rmo_2016_1_6 :\n    ∀ (a : ℕ → ℕ), (∀ n, a n < a (n + 1)) → (∃ d, ∀ n, a (n + 1) - a n = d) →\n      ∃ (f : ℕ → ℕ), StrictMono f ∧ ∃ (b r : ℕ), 1 ≤ b ∧ 1 < r ∧ ∀ n, a (f n) = b * r ^ n",
+  "flags": []
+}

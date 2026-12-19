@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.2_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\nopen BigOperators\n\ntheorem rmo_2013_2_5 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (hpos : ∀ i, 0 < a i) (hpoly : ∀ i, 2 * a i < ∑ j, a j) :\n    ∑ i, a i / ((∑ j, a j) - a i) < 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19879,
+  "output_tokens": 5504,
+  "model_seconds": 163.04,
+  "header": "import Mathlib\n\nopen Finset\nopen BigOperators\n\n",
+  "statement": "theorem rmo_2013_2_5 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (hpos : ∀ i, 0 < a i) (hpoly : ∀ i, 2 * a i < ∑ j, a j) :\n    ∑ i, a i / ((∑ j, a j) - a i) < 2",
+  "flags": []
+}

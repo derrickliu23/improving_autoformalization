@@ -1,76 +1,76 @@
 {
  "name": "indimathbench_eval80",
  "benchmark": "indimathbench",
- "description": "20 problems per category (80 total), seed 0, listed interleaved by category. Drawn from problems whose reference compiles in lean-4.22 and that were not used to write the Mathlib documentation. Categories are balanced, not proportional to the benchmark (Algebra 92, Geometry 98, Number Theory 77, Set Theory & Combinatorics 45), so weight by category for a benchmark-wide rate.",
+ "description": "Up to 20 problems per category (80 total: {'Algebra': 20, 'Geometry': 20, 'Number Theory': 20, 'Set Theory & Combinatorics': 20}), seed 0, listed interleaved by category. Drawn from problems whose reference compiles in lean-4.22 and that were not used to write the Mathlib documentation. Problems whose statement asks for an answer (find/determine/is it possible, by keyword) are left out, because the reference formalization has to contain an answer the model cannot know. 9 answer-seeking problems fill the categories that run short; they are marked \"with_solution\" and get their first informal solution in the prompt. Categories are balanced, not proportional to the benchmark (Algebra 92, Geometry 98, Number Theory 77, Set Theory & Combinatorics 45), so weight by category for a benchmark-wide rate.",
  "problems": [
   {
-   "id": "inmo_2009_6",
+   "id": "inmo_2000_3",
    "category": "Algebra",
-   "reference_chars": 136,
+   "reference_chars": 222,
    "flags": []
   },
   {
-   "id": "rmo_2012.2_5",
+   "id": "inmo_2003_5",
    "category": "Geometry",
-   "reference_chars": 1062,
-   "flags": []
+   "reference_chars": 765,
+   "flags": [
+    "aux_defs"
+   ]
   },
   {
-   "id": "rmo_2012.3_6",
+   "id": "rmo_2016.3_3",
    "category": "Number Theory",
-   "reference_chars": 106,
+   "reference_chars": 166,
    "flags": []
   },
   {
-   "id": "rmo_2013.3_1",
+   "id": "rmo_2011_2",
    "category": "Set Theory & Combinatorics",
    "reference_chars": 143,
    "flags": []
   },
   {
-   "id": "inmo_2013_3",
+   "id": "inmo_2001_3",
    "category": "Algebra",
-   "reference_chars": 175,
+   "reference_chars": 217,
    "flags": []
   },
   {
-   "id": "rmo_2015.2_5",
+   "id": "inmo_2013_1",
    "category": "Geometry",
-   "reference_chars": 497,
+   "reference_chars": 796,
    "flags": [
     "aux_defs"
    ]
   },
   {
-   "id": "rmo_2001_7",
+   "id": "rmo_2015.5_8",
    "category": "Number Theory",
-   "reference_chars": 90,
+   "reference_chars": 228,
    "flags": []
   },
   {
-   "id": "rmo_2014.5_4",
+   "id": "inmo_2018_2",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 1527,
-   "flags": [
-    "aux_defs"
-   ]
+   "reference_chars": 153,
+   "flags": []
   },
   {
-   "id": "rmo_2003_6",
+   "id": "rmo_2005_3",
    "category": "Algebra",
-   "reference_chars": 144,
+   "reference_chars": 139,
    "flags": []
   },
   {
-   "id": "inmo_2019_5",
+   "id": "inmo_2018_3",
    "category": "Geometry",
-   "reference_chars": 1361,
+   "reference_chars": 652,
    "flags": []
   },
   {
-   "id": "inmo_2015_2",
+   "id": "inmo_2001_2",
    "category": "Number Theory",
-   "reference_chars": 268,
+   "reference_chars": 118,
    "flags": []
   },
   {
@@ -82,9 +82,35 @@
    ]
   },
   {
-   "id": "rmo_2015.4_3",
+   "id": "rmo_2014.2_2",
    "category": "Algebra",
-   "reference_chars": 288,
+   "reference_chars": 134,
+   "flags": []
+  },
+  {
+   "id": "inmo_2008_4",
+   "category": "Geometry",
+   "reference_chars": 655,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2012.3_2",
+   "category": "Number Theory",
+   "reference_chars": 152,
+   "flags": []
+  },
+  {
+   "id": "rmo_2002_4",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 296,
+   "flags": []
+  },
+  {
+   "id": "inmo_2011_3",
+   "category": "Algebra",
+   "reference_chars": 378,
    "flags": []
   },
   {
@@ -94,57 +120,79 @@
    "flags": []
   },
   {
+   "id": "rmo_2002_3",
+   "category": "Number Theory",
+   "reference_chars": 118,
+   "flags": []
+  },
+  {
+   "id": "rmo_2001_4",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 232,
+   "flags": []
+  },
+  {
+   "id": "inmo_2009_6",
+   "category": "Algebra",
+   "reference_chars": 136,
+   "flags": []
+  },
+  {
+   "id": "rmo_2014.4_5",
+   "category": "Geometry",
+   "reference_chars": 1270,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
    "id": "inmo_2001_4",
    "category": "Number Theory",
    "reference_chars": 191,
    "flags": []
   },
   {
-   "id": "rmo_2003_7",
+   "id": "inmo_2021_4",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 440,
+   "reference_chars": 769,
    "flags": []
   },
   {
-   "id": "inmo_2020_2",
+   "id": "inmo_2000_5",
    "category": "Algebra",
-   "reference_chars": 194,
+   "reference_chars": 180,
    "flags": []
   },
   {
-   "id": "rmo_2016.2_5",
+   "id": "rmo_2013.1_5",
    "category": "Geometry",
-   "reference_chars": 1170,
+   "reference_chars": 412,
    "flags": [
     "aux_defs"
    ]
   },
   {
-   "id": "rmo_2000_6",
+   "id": "rmo_2001_7",
    "category": "Number Theory",
-   "reference_chars": 184,
+   "reference_chars": 90,
    "flags": []
   },
   {
-   "id": "inmo_2023_1",
+   "id": "rmo_2016.1_6",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 347,
-   "flags": [
-    "aux_defs"
-   ]
+   "reference_chars": 283,
+   "flags": []
   },
   {
-   "id": "rmo_2015.4_2",
+   "id": "rmo_2015.3_2",
    "category": "Algebra",
-   "reference_chars": 257,
-   "flags": [
-    "aux_defs"
-   ]
+   "reference_chars": 233,
+   "flags": []
   },
   {
-   "id": "inmo_2024_5",
+   "id": "inmo_2014_1",
    "category": "Geometry",
-   "reference_chars": 653,
+   "reference_chars": 391,
    "flags": [
     "aux_defs"
    ]
@@ -156,21 +204,215 @@
    "flags": []
   },
   {
-   "id": "rmo_2015.4_4",
+   "id": "rmo_2013.2_6",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 210,
+   "reference_chars": 238,
    "flags": []
   },
   {
-   "id": "rmo_2015.3_2",
+   "id": "inmo_2008_6",
    "category": "Algebra",
-   "reference_chars": 233,
-   "flags": []
+   "reference_chars": 559,
+   "flags": [
+    "aux_defs"
+   ]
   },
   {
    "id": "rmo_2010_5",
    "category": "Geometry",
    "reference_chars": 751,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2014.2_4",
+   "category": "Number Theory",
+   "reference_chars": 529,
+   "flags": []
+  },
+  {
+   "id": "inmo_2004_6",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 984,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2016.1_2",
+   "category": "Algebra",
+   "reference_chars": 129,
+   "flags": []
+  },
+  {
+   "id": "inmo_2011_5",
+   "category": "Geometry",
+   "reference_chars": 998,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "inmo_2008_3",
+   "category": "Number Theory",
+   "reference_chars": 238,
+   "flags": []
+  },
+  {
+   "id": "inmo_2020_6",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 897,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2015.2_2",
+   "category": "Algebra",
+   "reference_chars": 149,
+   "flags": []
+  },
+  {
+   "id": "rmo_2014.5_6",
+   "category": "Geometry",
+   "reference_chars": 1044,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "inmo_2024_3",
+   "category": "Number Theory",
+   "reference_chars": 224,
+   "flags": []
+  },
+  {
+   "id": "inmo_2000_6",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 282,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "inmo_2005_3",
+   "category": "Algebra",
+   "reference_chars": 762,
+   "flags": []
+  },
+  {
+   "id": "inmo_2000_4",
+   "category": "Geometry",
+   "reference_chars": 606,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2014.3_3",
+   "category": "Number Theory",
+   "reference_chars": 80,
+   "flags": []
+  },
+  {
+   "id": "rmo_2005_4",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 147,
+   "flags": [],
+   "with_solution": true
+  },
+  {
+   "id": "rmo_2012.1_3",
+   "category": "Algebra",
+   "reference_chars": 104,
+   "flags": []
+  },
+  {
+   "id": "inmo_2004_1",
+   "category": "Geometry",
+   "reference_chars": 1004,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "inmo_2019_4",
+   "category": "Number Theory",
+   "reference_chars": 221,
+   "flags": []
+  },
+  {
+   "id": "inmo_2005_4",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 390,
+   "flags": [],
+   "with_solution": true
+  },
+  {
+   "id": "inmo_2019_6",
+   "category": "Algebra",
+   "reference_chars": 374,
+   "flags": []
+  },
+  {
+   "id": "inmo_2021_5",
+   "category": "Geometry",
+   "reference_chars": 487,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2009_2",
+   "category": "Number Theory",
+   "reference_chars": 61,
+   "flags": []
+  },
+  {
+   "id": "rmo_2013.3_1",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 143,
+   "flags": [],
+   "with_solution": true
+  },
+  {
+   "id": "rmo_2007_6",
+   "category": "Algebra",
+   "reference_chars": 194,
+   "flags": []
+  },
+  {
+   "id": "rmo_2015.2_5",
+   "category": "Geometry",
+   "reference_chars": 497,
+   "flags": [
+    "aux_defs"
+   ]
+  },
+  {
+   "id": "rmo_2004_3",
+   "category": "Number Theory",
+   "reference_chars": 174,
+   "flags": []
+  },
+  {
+   "id": "inmo_2024_4",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 215,
+   "flags": [],
+   "with_solution": true
+  },
+  {
+   "id": "rmo_2012.2_6",
+   "category": "Algebra",
+   "reference_chars": 138,
+   "flags": []
+  },
+  {
+   "id": "rmo_2016.1_5",
+   "category": "Geometry",
+   "reference_chars": 590,
    "flags": [
     "aux_defs"
    ]
@@ -184,285 +426,16 @@
    ]
   },
   {
-   "id": "inmo_2025_2",
+   "id": "rmo_2009_4",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 636,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2014.2_2",
-   "category": "Algebra",
-   "reference_chars": 134,
-   "flags": []
-  },
-  {
-   "id": "inmo_2001_5",
-   "category": "Geometry",
-   "reference_chars": 442,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2014.3_3",
-   "category": "Number Theory",
-   "reference_chars": 80,
-   "flags": []
-  },
-  {
-   "id": "rmo_2002_4",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 296,
-   "flags": []
-  },
-  {
-   "id": "inmo_2017_6",
-   "category": "Algebra",
-   "reference_chars": 483,
-   "flags": []
-  },
-  {
-   "id": "inmo_2015_5",
-   "category": "Geometry",
-   "reference_chars": 965,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "inmo_2010_2",
-   "category": "Number Theory",
-   "reference_chars": 407,
-   "flags": []
-  },
-  {
-   "id": "inmo_2020_6",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 897,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "inmo_2010_3",
-   "category": "Algebra",
-   "reference_chars": 296,
-   "flags": []
-  },
-  {
-   "id": "inmo_2019_2",
-   "category": "Geometry",
-   "reference_chars": 1280,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "inmo_2006_6",
-   "category": "Number Theory",
-   "reference_chars": 565,
-   "flags": [
-    "multi_theorem"
-   ]
-  },
-  {
-   "id": "rmo_2012.1_4",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 306,
-   "flags": []
-  },
-  {
-   "id": "inmo_2023_2",
-   "category": "Algebra",
-   "reference_chars": 357,
-   "flags": []
-  },
-  {
-   "id": "rmo_2013.4_5",
-   "category": "Geometry",
-   "reference_chars": 887,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "inmo_2005_2",
-   "category": "Number Theory",
-   "reference_chars": 221,
-   "flags": []
-  },
-  {
-   "id": "rmo_2015.2_4",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 272,
-   "flags": []
-  },
-  {
-   "id": "rmo_2012.4_6",
-   "category": "Algebra",
-   "reference_chars": 223,
-   "flags": []
-  },
-  {
-   "id": "rmo_2014.3_5",
-   "category": "Geometry",
-   "reference_chars": 591,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "inmo_2019_4",
-   "category": "Number Theory",
-   "reference_chars": 221,
-   "flags": []
-  },
-  {
-   "id": "inmo_2024_4",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 215,
-   "flags": []
-  },
-  {
-   "id": "rmo_2015.2_6",
-   "category": "Algebra",
-   "reference_chars": 222,
-   "flags": []
-  },
-  {
-   "id": "rmo_2013.3_5",
-   "category": "Geometry",
-   "reference_chars": 1144,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "inmo_2004_5",
-   "category": "Number Theory",
-   "reference_chars": 486,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2003_4",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 122,
-   "flags": []
-  },
-  {
-   "id": "rmo_2013.4_3",
-   "category": "Algebra",
-   "reference_chars": 188,
-   "flags": []
-  },
-  {
-   "id": "inmo_2021_5",
-   "category": "Geometry",
-   "reference_chars": 487,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2016.1_3",
-   "category": "Number Theory",
-   "reference_chars": 177,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2011_2",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 143,
-   "flags": []
-  },
-  {
-   "id": "inmo_2000_3",
-   "category": "Algebra",
-   "reference_chars": 222,
-   "flags": []
-  },
-  {
-   "id": "inmo_2000_4",
-   "category": "Geometry",
-   "reference_chars": 606,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2013.5_5",
-   "category": "Number Theory",
-   "reference_chars": 215,
-   "flags": []
-  },
-  {
-   "id": "inmo_2018_2",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 153,
-   "flags": []
-  },
-  {
-   "id": "rmo_2012.1_3",
-   "category": "Algebra",
-   "reference_chars": 104,
-   "flags": []
-  },
-  {
-   "id": "rmo_2012.4_5",
-   "category": "Geometry",
-   "reference_chars": 489,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2012.3_2",
-   "category": "Number Theory",
-   "reference_chars": 152,
-   "flags": []
-  },
-  {
-   "id": "rmo_2016.1_6",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 283,
-   "flags": []
+   "reference_chars": 284,
+   "flags": [],
+   "with_solution": true
   },
   {
    "id": "inmo_2020_4",
    "category": "Algebra",
    "reference_chars": 302,
-   "flags": []
-  },
-  {
-   "id": "rmo_2015.5_5",
-   "category": "Geometry",
-   "reference_chars": 1100,
-   "flags": [
-    "aux_defs"
-   ]
-  },
-  {
-   "id": "rmo_2013.4_2",
-   "category": "Number Theory",
-   "reference_chars": 380,
-   "flags": []
-  },
-  {
-   "id": "rmo_2016.2_4",
-   "category": "Set Theory & Combinatorics",
-   "reference_chars": 426,
-   "flags": []
-  },
-  {
-   "id": "rmo_2006_7",
-   "category": "Algebra",
-   "reference_chars": 169,
    "flags": []
   },
   {
@@ -474,70 +447,96 @@
    ]
   },
   {
-   "id": "rmo_2002_3",
+   "id": "inmo_2012_2",
    "category": "Number Theory",
-   "reference_chars": 118,
+   "reference_chars": 514,
    "flags": []
   },
   {
-   "id": "inmo_2004_6",
+   "id": "rmo_2013.1_4",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 984,
-   "flags": [
-    "aux_defs"
-   ]
+   "reference_chars": 160,
+   "flags": [],
+   "with_solution": true
   },
   {
-   "id": "rmo_2012.4_3",
+   "id": "rmo_2005_7",
    "category": "Algebra",
-   "reference_chars": 100,
+   "reference_chars": 186,
    "flags": []
   },
   {
-   "id": "rmo_2014.4_4",
+   "id": "inmo_2009_1",
    "category": "Geometry",
-   "reference_chars": 385,
-   "flags": [
-    "aux_defs"
-   ]
+   "reference_chars": 354,
+   "flags": []
   },
   {
-   "id": "rmo_2010_4",
+   "id": "rmo_2013.5_5",
    "category": "Number Theory",
-   "reference_chars": 520,
+   "reference_chars": 215,
    "flags": []
   },
   {
-   "id": "rmo_2013.2_6",
+   "id": "rmo_2015.5_2",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 238,
-   "flags": []
+   "reference_chars": 231,
+   "flags": [],
+   "with_solution": true
   },
   {
-   "id": "inmo_2024_6",
+   "id": "inmo_2013_3",
    "category": "Algebra",
-   "reference_chars": 133,
+   "reference_chars": 175,
    "flags": []
   },
   {
-   "id": "rmo_2015.3_5",
+   "id": "rmo_2013.4_5",
    "category": "Geometry",
-   "reference_chars": 1331,
+   "reference_chars": 887,
    "flags": [
     "aux_defs"
    ]
   },
   {
-   "id": "inmo_2003_2",
+   "id": "inmo_2014_2",
    "category": "Number Theory",
-   "reference_chars": 161,
+   "reference_chars": 117,
    "flags": []
   },
   {
-   "id": "rmo_2009_4",
+   "id": "rmo_2003_4",
    "category": "Set Theory & Combinatorics",
-   "reference_chars": 284,
+   "reference_chars": 122,
+   "flags": [],
+   "with_solution": true
+  },
+  {
+   "id": "rmo_2012.2_3",
+   "category": "Algebra",
+   "reference_chars": 108,
    "flags": []
+  },
+  {
+   "id": "inmo_2023_5",
+   "category": "Geometry",
+   "reference_chars": 378,
+   "flags": []
+  },
+  {
+   "id": "rmo_2013.1_6",
+   "category": "Number Theory",
+   "reference_chars": 110,
+   "flags": []
+  },
+  {
+   "id": "inmo_2003_6",
+   "category": "Set Theory & Combinatorics",
+   "reference_chars": 730,
+   "flags": [
+    "aux_defs"
+   ],
+   "with_solution": true
   }
  ]
 }

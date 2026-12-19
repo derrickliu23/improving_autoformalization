@@ -1,0 +1,21 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Nat Finset\nopen scoped BigOperators\n\ndef P (k : ℕ) : ℕ :=\n  if k < 2 then 0 else findGreatest Prime k\n\ndef N (k : ℕ) : ℕ := nextPrime (P k)\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : n > 1) (hpn : Prime (n + 1)) :\n    ∑ k in Icc 2 n, (1 : ℚ) / (P k) / (N k) = (n - 1 : ℚ) / (2 * n + 2) := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:36: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime : ℕ → Prop\n  \n  Nat.Prime : ℕ → Prop\n    if k < 2 then 0 else findGreatest Prime k",
+    "8:21: error: unknown identifier 'nextPrime'\n    def N (k : ℕ) : ℕ := nextPrime (P k)",
+    "10:49: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime (n + 1) : Prop\n  \n  Nat.Prime (n + 1) : Prop\n    theorem rmo_2014_2_4 (n : ℕ) (hn : n > 1) (hpn : Prime (n + 1)) :"
+  ],
+  "input_tokens": 373,
+  "output_tokens": 13793,
+  "model_seconds": 272.01,
+  "header": "import Mathlib\nopen Nat Finset\nopen scoped BigOperators\n\n",
+  "statement": "def P (k : ℕ) : ℕ :=\n  if k < 2 then 0 else findGreatest Prime k\n\ndef N (k : ℕ) : ℕ := nextPrime (P k)\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : n > 1) (hpn : Prime (n + 1)) :\n    ∑ k in Icc 2 n, (1 : ℚ) / (P k) / (N k) = (n - 1 : ℚ) / (2 * n + 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

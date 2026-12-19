@@ -1,0 +1,18 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2008_3 (A : Set ℝ) (hA : 4 ≤ A.ncard)\n    (h_prop : ∀ ⦃a b c : ℝ⦄, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c → (a^2 + b * c) ∈ ℚ) :\n    ∃ (M : ℕ), 0 < M ∧ ∀ a ∈ A, (a * Real.sqrt M) ∈ ℚ := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:77: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h_prop : ∀ ⦃a b c : ℝ⦄, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c → (a^2 + b * c) ∈ ℚ) :",
+    "5:32: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    ∃ (M : ℕ), 0 < M ∧ ∀ a ∈ A, (a * Real.sqrt M) ∈ ℚ := by sorry"
+  ],
+  "input_tokens": 254,
+  "output_tokens": 13970,
+  "model_seconds": 269.62,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2008_3 (A : Set ℝ) (hA : 4 ≤ A.ncard)\n    (h_prop : ∀ ⦃a b c : ℝ⦄, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c → (a^2 + b * c) ∈ ℚ) :\n    ∃ (M : ℕ), 0 < M ∧ ∀ a ∈ A, (a * Real.sqrt M) ∈ ℚ",
+  "flags": []
+}

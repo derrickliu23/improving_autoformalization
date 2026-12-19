@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2003_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Real\n\n-- Helper to compute area of triangle using Heron's formula\ndef triangleArea (x y z : ℝ) : ℝ :=\n  let s := (x + y + z) / 2\n  sqrt (s * (s - x) * (s - y) * (s - z))\n\ntheorem inmo_2003_5 :\n  ∀ a b c : ℝ,\n    a > 0 → b > 0 → c > 0 →\n    -- Triangle inequalities for original triangle ABC\n    a + b > c → a + c > b → b + c > a →\n    -- Triangle inequalities for A1B1C1\n    (a + b/2) + (b + c/2) > c + a/2 →\n    (b + c/2) + (c + a/2) > a + b/2 →\n    (c + a/2) + (a + b/2) > b + c/2 →\n    -- Area inequality\n    triangleArea (a + b/2) (b + c/2) (c + a/2) ≥ (9/4) * triangleArea a b c :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\n    def triangleArea (x y z : ℝ) : ℝ :="
+  ],
+  "input_tokens": 291,
+  "output_tokens": 269,
+  "model_seconds": 4.27,
+  "header": "import Mathlib\n\nopen Real\n\n-- Helper to compute area of triangle using Heron's formula\n",
+  "statement": "def triangleArea (x y z : ℝ) : ℝ :=\n  let s := (x + y + z) / 2\n  sqrt (s * (s - x) * (s - y) * (s - z))\n\ntheorem inmo_2003_5 :\n  ∀ a b c : ℝ,\n    a > 0 → b > 0 → c > 0 →\n    -- Triangle inequalities for original triangle ABC\n    a + b > c → a + c > b → b + c > a →\n    -- Triangle inequalities for A1B1C1\n    (a + b/2) + (b + c/2) > c + a/2 →\n    (b + c/2) + (c + a/2) > a + b/2 →\n    (c + a/2) + (a + b/2) > b + c/2 →\n    -- Area inequality\n    triangleArea (a + b/2) (b + c/2) (c + a/2) ≥ (9/4) * triangleArea a b c",
+  "flags": [
+    "aux_defs"
+  ]
+}

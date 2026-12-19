@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen List Finset Nat\n\n/-- Determines if the digits of a 6-digit number are in non-increasing order.\n    We check that the LSB-first digits are non-decreasing. -/\ndef isNonIncreasingDigits (n : ℕ) : Prop :=\n  Sorted (· ≤ ·) (Nat.digits 10 n)\n\ntheorem inmo_2005_4 :\n    let validNumbers := (Finset.Ico 100000 1000000).filter isNonIncreasingDigits\n    let sortedList := validNumbers.toList.mergeSort (fun a b => decide (a ≤ b))\n    sortedList.getD 2004 0 = 864110 :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "10:24: error: failed to synthesize\n  DecidablePred isNonIncreasingDigits\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    let validNumbers := (Finset.Ico 100000 1000000).filter isNonIncreasingDigits"
+  ],
+  "input_tokens": 1082,
+  "output_tokens": 8878,
+  "model_seconds": 161.37,
+  "header": "import Mathlib\nopen List Finset Nat\n\n",
+  "statement": "/-- Determines if the digits of a 6-digit number are in non-increasing order.\n    We check that the LSB-first digits are non-decreasing. -/\ndef isNonIncreasingDigits (n : ℕ) : Prop :=\n  Sorted (· ≤ ·) (Nat.digits 10 n)\n\ntheorem inmo_2005_4 :\n    let validNumbers := (Finset.Ico 100000 1000000).filter isNonIncreasingDigits\n    let sortedList := validNumbers.toList.mergeSort (fun a b => decide (a ≤ b))\n    sortedList.getD 2004 0 = 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

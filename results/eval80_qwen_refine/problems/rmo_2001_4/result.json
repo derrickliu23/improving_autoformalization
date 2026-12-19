@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2001_4 :\n    ∀ (n : ℕ) (hn : Odd n) (a : Fin n → Fin n → ℕ),\n      (∀ i, ∀ j₁ j₂ : Fin n, a i j₁ = a i j₂ → j₁ = j₂) ∧\n      (∀ i j, a i j ∈ Icc 1 n) ∧\n      (∀ i j, a i j = a j i) →\n      ∀ k ∈ Icc 1 n, ∃ i, a i i = k := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 47248,
+  "output_tokens": 1506,
+  "model_seconds": 28.73,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2001_4 :\n    ∀ (n : ℕ) (hn : Odd n) (a : Fin n → Fin n → ℕ),\n      (∀ i, ∀ j₁ j₂ : Fin n, a i j₁ = a i j₂ → j₁ = j₂) ∧\n      (∀ i j, a i j ∈ Icc 1 n) ∧\n      (∀ i j, a i j = a j i) →\n      ∀ k ∈ Icc 1 n, ∃ i, a i i = k",
+  "flags": []
+}

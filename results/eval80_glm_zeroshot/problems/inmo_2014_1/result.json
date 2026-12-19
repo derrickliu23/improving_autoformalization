@@ -1,0 +1,18 @@
+{
+  "problem_id": "inmo_2014_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ntheorem inmo_2014_1\n    (A B C D : EuclideanSpace ℝ (Fin 2))\n    (hD : D ∈ segment ℝ B C)\n    (h_eq : dist A B + dist B D = dist A C + dist C D)\n    (h_cycl : Concyclic ℝ ({B, C, Finset.centroid ℝ {A, B, D}, Finset.centroid ℝ {A, C, D}} : Set _))\n    (h_tri : ¬ Collinear ℝ ({A, B, C} : Set _)) :\n    dist A B = dist A C := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:14: error: Function expected at\n  Concyclic ?m.1487\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  ({B, C, Finset.centroid ℝ { A, B, D }, Finset.centroid ℝ { A, C, D }} : Set _)\n    (h_cycl : Concyclic ℝ ({B, C, Finset.centroid ℝ {A, B, D}, Finset.centroid ℝ {A, C, D}} : Set _))",
+    "9:24: error: Application type mismatch: In the application\n  Concyclic ℝ\nthe argument\n  ℝ\nhas type\n  Type : Type 1\nbut is expected to have type\n  Set ?m.1306 : Type ?u.1303\n    (h_cycl : Concyclic ℝ ({B, C, Finset.centroid ℝ {A, B, D}, Finset.centroid ℝ {A, C, D}} : Set _))"
+  ],
+  "input_tokens": 240,
+  "output_tokens": 6065,
+  "model_seconds": 91.35,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2014_1\n    (A B C D : EuclideanSpace ℝ (Fin 2))\n    (hD : D ∈ segment ℝ B C)\n    (h_eq : dist A B + dist B D = dist A C + dist C D)\n    (h_cycl : Concyclic ℝ ({B, C, Finset.centroid ℝ {A, B, D}, Finset.centroid ℝ {A, C, D}} : Set _))\n    (h_tri : ¬ Collinear ℝ ({A, B, C} : Set _)) :\n    dist A B = dist A C",
+  "flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2011_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- A convex quadrilateral: for each side, the other two vertices lie strictly on the same side. -/\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2011_5 (A B C D E F G H : P) (Γ : Sphere P)\n    (hA : A ∈ Γ) (hB : B ∈ Γ) (hC : C ∈ Γ) (hD : D ∈ Γ)\n    (h_conv : ConvexQuad A B C D)\n    (hE : E ∈ Γ) (hE_arc : dist A E = dist E B) (hE_side : (line[ℝ, A, B]).SSameSide E C)\n    (hF : F ∈ Γ) (hF_arc : dist B F = dist F C) (hF_side : (line[ℝ, B, C]).SSameSide F A)\n    (hG : G ∈ Γ) (hG_arc : dist C G = dist G D) (hG_side : (line[ℝ, C, D]).SSameSide G B)\n    (hH : H ∈ Γ) (hH_arc : dist D H = dist H A) (hH_side : (line[ℝ, D, A]).SSameSide H C)\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    ∃ X : P, X ∈ line[ℝ, A, C] ∧ X ∈ line[ℝ, B, D] ∧ X ∈ line[ℝ, E, G] ∧ X ∈ line[ℝ, F, H] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19826,
+  "output_tokens": 5453,
+  "model_seconds": 159.38,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- A convex quadrilateral: for each side, the other two vertices lie strictly on the same side. -/\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2011_5 (A B C D E F G H : P) (Γ : Sphere P)\n    (hA : A ∈ Γ) (hB : B ∈ Γ) (hC : C ∈ Γ) (hD : D ∈ Γ)\n    (h_conv : ConvexQuad A B C D)\n    (hE : E ∈ Γ) (hE_arc : dist A E = dist E B) (hE_side : (line[ℝ, A, B]).SSameSide E C)\n    (hF : F ∈ Γ) (hF_arc : dist B F = dist F C) (hF_side : (line[ℝ, B, C]).SSameSide F A)\n    (hG : G ∈ Γ) (hG_arc : dist C G = dist G D) (hG_side : (line[ℝ, C, D]).SSameSide G B)\n    (hH : H ∈ Γ) (hH_arc : dist D H = dist H A) (hH_side : (line[ℝ, D, A]).SSameSide H C)\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    ∃ X : P, X ∈ line[ℝ, A, C] ∧ X ∈ line[ℝ, B, D] ∧ X ∈ line[ℝ, E, G] ∧ X ∈ line[ℝ, F, H]",
+  "flags": [
+    "aux_defs"
+  ]
+}

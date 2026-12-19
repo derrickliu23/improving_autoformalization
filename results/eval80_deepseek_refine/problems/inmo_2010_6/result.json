@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\n\n-- Define the sequence by the recurrence: a₀ = 0, a₁ = 1, aₙ = 2aₙ₋₁ + aₙ₋₂ for n ≥ 2.\ndef a : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 :\n    (∀ (m : ℕ) (hm : 0 < m) (j : ℕ) (hj : j ≤ m), 2 * a m ∣ a (m + j) + (-1)^j * a (m - j)) ∧\n    (∀ (n k : ℕ), (2 : ℤ)^k ∣ (n : ℤ) → (2 : ℤ)^k ∣ a n) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20569,
+  "output_tokens": 3180,
+  "model_seconds": 108.17,
+  "header": "import Mathlib\n\nopen Nat\n\n-- Define the sequence by the recurrence: a₀ = 0, a₁ = 1, aₙ = 2aₙ₋₁ + aₙ₋₂ for n ≥ 2.\n",
+  "statement": "def a : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 :\n    (∀ (m : ℕ) (hm : 0 < m) (j : ℕ) (hj : j ≤ m), 2 * a m ∣ a (m + j) + (-1)^j * a (m - j)) ∧\n    (∀ (n k : ℕ), (2 : ℤ)^k ∣ (n : ℤ) → (2 : ℤ)^k ∣ a n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

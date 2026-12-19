@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2013_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2013_1\n    [Fact (Module.finrank ℝ V = 2)]\n    (Γ₁ Γ₂ : Sphere P) (R : P) (hext : Γ₁.IsExtTangentAt Γ₂ R)\n    (hr₁ : 0 < Γ₁.radius) (hr₂ : 0 < Γ₂.radius)\n    (l₁ l₂ : AffineSubspace ℝ P) (A B : P)\n    (htan₁ : Γ₂.IsTangentAt A l₁) (hO₁ : Γ₁.center ∈ l₁)\n    (htan₂ : Γ₁.IsTangentAt B l₂) (hO₂ : Γ₂.center ∈ l₂)\n    (K : P) (hK₁ : K ∈ l₁) (hK₂ : K ∈ l₂) (hnpar : ¬ l₁ ∥ l₂)\n    (heq : dist K A = dist K B) :\n    dist A B = dist B R ∧ dist B R = dist R A := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19286,
+  "output_tokens": 13916,
+  "model_seconds": 221.42,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2013_1\n    [Fact (Module.finrank ℝ V = 2)]\n    (Γ₁ Γ₂ : Sphere P) (R : P) (hext : Γ₁.IsExtTangentAt Γ₂ R)\n    (hr₁ : 0 < Γ₁.radius) (hr₂ : 0 < Γ₂.radius)\n    (l₁ l₂ : AffineSubspace ℝ P) (A B : P)\n    (htan₁ : Γ₂.IsTangentAt A l₁) (hO₁ : Γ₁.center ∈ l₁)\n    (htan₂ : Γ₁.IsTangentAt B l₂) (hO₂ : Γ₂.center ∈ l₂)\n    (K : P) (hK₁ : K ∈ l₁) (hK₂ : K ∈ l₂) (hnpar : ¬ l₁ ∥ l₂)\n    (heq : dist K A = dist K B) :\n    dist A B = dist B R ∧ dist B R = dist R A",
+  "flags": [
+    "aux_defs"
+  ]
+}

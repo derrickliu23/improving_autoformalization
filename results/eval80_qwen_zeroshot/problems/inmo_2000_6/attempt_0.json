@@ -1,0 +1,16 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2000_6:\nFor any natural number n, (n ≥ 3), let f(n) denote the number of non-congruent integer-sided triangles with perimeter n (e.g., f(3) = 1, f(4) = 0, f(7) = 2). Show that\n(a) f(1999) > f(1996);\n(b) f(2000) = f(1997).\n",
+  "reply": "```lean\nimport Mathlib\n\ndef numTriangles (n : ℕ) : ℕ :=\n  (Finset.filter (fun ⟨a, b, c⟩ => a ≤ b ∧ b ≤ c ∧ a + b > c ∧ a + b + c = n)\n    (Finset.univ.prod Finset.univ.prod Finset.univ)).card\n\ntheorem inmo_2000_6 : numTriangles 1999 > numTriangles 1996 ∧ numTriangles 2000 = numTriangles 1997 :=\n  by sorry\n```",
+  "code": "import Mathlib\n\ndef numTriangles (n : ℕ) : ℕ :=\n  (Finset.filter (fun ⟨a, b, c⟩ => a ≤ b ∧ b ≤ c ∧ a + b > c ∧ a + b + c = n)\n    (Finset.univ.prod Finset.univ.prod Finset.univ)).card\n\ntheorem inmo_2000_6 : numTriangles 1999 > numTriangles 1996 ∧ numTriangles 2000 = numTriangles 1997 :=\n  by sorry",
+  "errors": [
+    "5:5: error: Function expected at\n  Finset.univ.prod Finset.univ.prod\nbut this term has type\n  ?m.650\n\nNote: Expected a function because this term is being applied to the argument\n  Finset.univ\n    (Finset.univ.prod Finset.univ.prod Finset.univ)).card",
+    "4:22: error: invalid constructor ⟨...⟩, expected type must be an inductive type \n  ?m.2449\n    (Finset.filter (fun ⟨a, b, c⟩ => a ≤ b ∧ b ≤ c ∧ a + b > c ∧ a + b + c = n)"
+  ],
+  "input_tokens": 287,
+  "output_tokens": 123,
+  "stop_reason": "end_turn",
+  "model_seconds": 2.245960082975216,
+  "validate_seconds": 0.016698792052920908,
+  "problem_id": "inmo_2000_6"
+}

@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2020_4:\nLet n ≥ 3 be an integer and let 1 < a₁ ≤ a₂ ≤ a₃ ≤ ⋯ ≤ aₙ be n real numbers such that a₁ + a₂ + a₃ + ⋯ + aₙ = 2n. Prove that a₁a₂⋯aₙ₋₁ + a₁a₂⋯aₙ₋₂ + ⋯ + a₁a₂ + a₁ ≤ a₁a₂⋯aₙ.\n",
+  "reply": "```lean\nimport Mathlib\nopen BigOperators\n\ntheorem inmo_2020_4 (n : ℕ) (a : Fin n → ℝ)\n    (hn : 3 ≤ n)\n    (ha1 : 1 < a 0)\n    (hmono : Monotone a)\n    (hsum : ∑ i : Fin n, a i = 2 * n) :\n    (∑ k : Fin n in Finset.univ.filter (fun k => k.val < n - 1),\n       ∏ i : Fin n in Finset.univ.filter (fun i => i ≤ k), a i) ≤\n    (∏ i : Fin n, a i) :=\n  by sorry\n```",
+  "code": "import Mathlib\nopen BigOperators\n\ntheorem inmo_2020_4 (n : ℕ) (a : Fin n → ℝ)\n    (hn : 3 ≤ n)\n    (ha1 : 1 < a 0)\n    (hmono : Monotone a)\n    (hsum : ∑ i : Fin n, a i = 2 * n) :\n    (∑ k : Fin n in Finset.univ.filter (fun k => k.val < n - 1),\n       ∏ i : Fin n in Finset.univ.filter (fun i => i ≤ k), a i) ≤\n    (∏ i : Fin n, a i) :=\n  by sorry",
+  "errors": [
+    "6:17: error: failed to synthesize\n  OfNat (Fin n) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Fin n\ndue to the absence of the instance above\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (ha1 : 1 < a 0)"
+  ],
+  "input_tokens": 293,
+  "output_tokens": 8998,
+  "stop_reason": "end_turn",
+  "model_seconds": 165.88770841696532,
+  "validate_seconds": 0.067345125018619,
+  "problem_id": "inmo_2020_4"
+}

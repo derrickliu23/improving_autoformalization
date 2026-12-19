@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem inmo_2001_4 : (∀ (f : Fin 9 → ℤ), ∃ (i j k l : Fin 9), i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧ (f i + f j - f k - f l) % 20 = 0) ∧\n    (∃ (f : Fin 8 → ℤ), ∀ (i j k l : Fin 8), i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l → (f i + f j - f k - f l) % 20 ≠ 0) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 249,
+  "output_tokens": 11147,
+  "model_seconds": 306.99,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_4 : (∀ (f : Fin 9 → ℤ), ∃ (i j k l : Fin 9), i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧ (f i + f j - f k - f l) % 20 = 0) ∧\n    (∃ (f : Fin 8 → ℤ), ∀ (i j k l : Fin 8), i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l → (f i + f j - f k - f l) % 20 ≠ 0)",
+  "flags": []
+}

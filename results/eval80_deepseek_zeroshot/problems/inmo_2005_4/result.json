@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen List\n\ndef nonIncreasing : List ℕ → Bool\n  | [] => true\n  | [x] => true\n  | x::y::xs => x ≥ y && nonIncreasing (y::xs)\n\ndef is_valid (n : ℕ) : Bool :=\n  100000 ≤ n ∧ n ≤ 999999 ∧\n  nonIncreasing ((Nat.digits 10 n).reverse)\n\ntheorem inmo_2005_4 :\n  let valid_set : Finset ℕ := (Finset.Icc 100000 999999).filter is_valid in\n  let sorted_list := valid_set.sort (· ≤ ·) in\n  have h : 2004 < sorted_list.length := by native_decide\n  sorted_list.get ⟨2004, h⟩ = 864110 := by\n  native_decide",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "15:73: error: expected ';' or line break\n    let valid_set : Finset ℕ := (Finset.Icc 100000 999999).filter is_valid in"
+  ],
+  "input_tokens": 983,
+  "output_tokens": 10703,
+  "model_seconds": 357.71,
+  "header": "import Mathlib\n\nopen List\n\n",
+  "statement": "def nonIncreasing : List ℕ → Bool\n  | [] => true\n  | [x] => true\n  | x::y::xs => x ≥ y && nonIncreasing (y::xs)\n\ndef is_valid (n : ℕ) : Bool :=\n  100000 ≤ n ∧ n ≤ 999999 ∧\n  nonIncreasing ((Nat.digits 10 n).reverse)\n\ntheorem inmo_2005_4 :\n  let valid_set : Finset ℕ := (Finset.Icc 100000 999999).filter is_valid in\n  let sorted_list := valid_set.sort (· ≤ ·) in\n  have h : 2004 < sorted_list.length := by native_decide\n  sorted_list.get ⟨2004, h⟩ = 864110 := by\n  native_decide",
+  "flags": [
+    "aux_defs",
+    "unparsed_proof"
+  ]
+}

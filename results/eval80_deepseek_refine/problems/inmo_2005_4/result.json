@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\nopen List\n\ndef non_increasing_digits (n : ℕ) : Bool :=\n  List.Chain' (· ≥ ·) (Nat.digits 10 n).reverse\n\ndef S : Finset ℕ :=\n  (Icc 100000 999999).filter (fun n => non_increasing_digits n)\n\ntheorem inmo_2005_4 : (S.sort (· ≤ ·)).get? 2004 = some 864110 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24906,
+  "output_tokens": 5763,
+  "model_seconds": 186.56,
+  "header": "import Mathlib\nopen Finset\nopen List\n\n",
+  "statement": "def non_increasing_digits (n : ℕ) : Bool :=\n  List.Chain' (· ≥ ·) (Nat.digits 10 n).reverse\n\ndef S : Finset ℕ :=\n  (Icc 100000 999999).filter (fun n => non_increasing_digits n)\n\ntheorem inmo_2005_4 : (S.sort (· ≤ ·)).get? 2004 = some 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

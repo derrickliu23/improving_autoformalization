@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2013_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2013_3 (a b c d : ℕ) (h : a ≥ b ≥ c ≥ d) (hd : 0 < d) :\n    ∀ x : ℤ, x ^ 4 - a * x ^ 3 - b * x ^ 2 - c * x - d ≠ 0 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:44: error: unexpected token '≥'; expected ')'\n    theorem inmo_2013_3 (a b c d : ℕ) (h : a ≥ b ≥ c ≥ d) (hd : 0 < d) :"
+  ],
+  "input_tokens": 234,
+  "output_tokens": 6942,
+  "model_seconds": 163.28,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2013_3 (a b c d : ℕ) (h : a ≥ b ≥ c ≥ d) (hd : 0 < d) :\n    ∀ x : ℤ, x ^ 4 - a * x ^ 3 - b * x ^ 2 - c * x - d ≠ 0",
+  "flags": []
+}

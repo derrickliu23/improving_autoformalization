@@ -1,7 +1,7 @@
 import pytest
 
 pytest.importorskip("numpy")
-from autoformal.eval.analyze import Run, correlations, describe, overlap, ranks  # noqa: E402
+from autoformal.eval.analyze import Run, correlations, describe, ranks, summary_table, venn_regions  # noqa: E402
 
 
 def test_ranks_average_ties():
@@ -32,9 +32,16 @@ def _run(label, tmp_path, beq):
     return Run(label, d)
 
 
-def test_overlap_counts_both_and_only(tmp_path):
-    a = _run("A", tmp_path, {"p1": True, "p2": True, "p3": False, "p4": False})
+def test_venn_regions(tmp_path):
+    a = _run("A", tmp_path, {"p1": True, "p2": True, "p3": False, "p4": True})
     b = _run("B", tmp_path, {"p1": True, "p2": False, "p3": True, "p4": False})
-    o = overlap(a, b, ["p1", "p2", "p3", "p4"])
-    assert (o["both"], o["only A"], o["only B"]) == (1, 1, 1)
-    assert o["jaccard"] == pytest.approx(1 / 3) and o["both_ids"] == "p1" and o["only_A_ids"] == "p2"
+    c = _run("C", tmp_path, {"p1": True, "p2": False, "p3": False, "p4": False})
+    rows = {r["mask"]: r for r in venn_regions([a, b, c], ["p1", "p2", "p3", "p4"])}
+    assert rows["111"]["ids"] == "p1" and rows["100"]["ids"] == "p2 p4" and rows["010"]["ids"] == "p3"
+    assert sum(r["n"] for r in rows.values()) == 4 and rows["110"]["n"] == 0 and rows["100"]["region"] == "only A"
+
+
+def test_summary_table(tmp_path):
+    a = _run("A", tmp_path, {"p1": True, "p2": False, "p3": False})
+    row = summary_table([a], ["p1", "p2", "p3", "p4"])[0]  # p4 was never run: not compiled, no GTED
+    assert row["BEq+ (4)"] == 1 and row["Compile (4)"] == 3 and row["GTED mean (over compiled)"] == 0.5 and row["GTED > 0.9"] == 0

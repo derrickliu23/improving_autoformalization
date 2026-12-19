@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ndef hasOddDigit (n : ℕ) : Prop := ∃ d ∈ Nat.digits 10 n, d % 2 = 1\ndef hasEvenDigit (n : ℕ) : Prop := ∃ d ∈ Nat.digits 10 n, d % 2 = 0\n\nopen Classical in\ntheorem rmo_2009_4 :\n    ∑ n ∈ (Icc 100 999 : Finset ℕ).filter (fun n => hasOddDigit n ∧ hasEvenDigit n), n = 370775 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24085,
+  "output_tokens": 7111,
+  "model_seconds": 135.71,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def hasOddDigit (n : ℕ) : Prop := ∃ d ∈ Nat.digits 10 n, d % 2 = 1\ndef hasEvenDigit (n : ℕ) : Prop := ∃ d ∈ Nat.digits 10 n, d % 2 = 0\n\nopen Classical in\ntheorem rmo_2009_4 :\n    ∑ n ∈ (Icc 100 999 : Finset ℕ).filter (fun n => hasOddDigit n ∧ hasEvenDigit n), n = 370775",
+  "flags": [
+    "aux_defs"
+  ]
+}

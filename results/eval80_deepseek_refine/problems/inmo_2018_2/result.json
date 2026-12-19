@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2018_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\n-- The number of ways to tile a 1×n board with red and green 1×1 tiles and blue 1×2 dominoes.\ndef t : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n+2 => 2 * t (n+1) + t n\n\ntheorem inmo_2018_2 (n : ℕ) : t n ∣ t (2*n+1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24198,
+  "output_tokens": 2873,
+  "model_seconds": 77.94,
+  "header": "import Mathlib\n\n-- The number of ways to tile a 1×n board with red and green 1×1 tiles and blue 1×2 dominoes.\n",
+  "statement": "def t : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n+2 => 2 * t (n+1) + t n\n\ntheorem inmo_2018_2 (n : ℕ) : t n ∣ t (2*n+1)",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2004_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2004_1 (A B C D K L M N Q : P)\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (hQ_on_KM : Q ∈ line[ℝ, K, M])\n    (hQ_mid_KM : Q = midpoint ℝ K M)\n    (hQA_QB_QC_QD : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (hRatio : dist L K / dist L M = dist C D / dist C B) :\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n    ∠ A B C = π / 2 ∧ ∠ B C D = π / 2 ∧ ∠ C D A = π / 2 ∧ ∠ D A B = π / 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19132,
+  "output_tokens": 306,
+  "model_seconds": 6.1,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2004_1 (A B C D K L M N Q : P)\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (hQ_on_KM : Q ∈ line[ℝ, K, M])\n    (hQ_mid_KM : Q = midpoint ℝ K M)\n    (hQA_QB_QC_QD : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (hRatio : dist L K / dist L M = dist C D / dist C B) :\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n    ∠ A B C = π / 2 ∧ ∠ B C D = π / 2 ∧ ∠ C D A = π / 2 ∧ ∠ D A B = π / 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

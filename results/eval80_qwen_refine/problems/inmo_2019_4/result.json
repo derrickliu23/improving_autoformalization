@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2019_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat Finset\n\ntheorem inmo_2019_4 (n M : ℕ) (hn : 0 < n) (hM : M > n ^ (n - 1)) :\n    ∃ p : Fin n → ℕ,\n      (∀ i : Fin n, (p i).Prime) ∧\n      Pairwise (fun i j => p i ≠ p j) ∧\n      ∀ k : Fin n, p k ∣ M + (k + 1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40226,
+  "output_tokens": 731,
+  "model_seconds": 22.55,
+  "header": "import Mathlib\n\nopen scoped Nat Finset\n\n",
+  "statement": "theorem inmo_2019_4 (n M : ℕ) (hn : 0 < n) (hM : M > n ^ (n - 1)) :\n    ∃ p : Fin n → ℕ,\n      (∀ i : Fin n, (p i).Prime) ∧\n      Pairwise (fun i j => p i ≠ p j) ∧\n      ∀ k : Fin n, p k ∣ M + (k + 1)",
+  "flags": []
+}

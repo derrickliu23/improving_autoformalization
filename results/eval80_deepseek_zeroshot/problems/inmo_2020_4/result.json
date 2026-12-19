@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\nopen BigOperators\n\ntheorem inmo_2020_4 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (h_monotone : Monotone a) (h_gt_one : 1 < a 0)\n    (h_sum : ∑ i : Fin n, a i = (2 * n : ℝ)) :\n    ∑ k in Finset.Ico 1 n, ∏ i in (univ : Finset (Fin n)).filter (fun i => i.val < k), a i ≤ ∏ i : Fin n, a i := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:101: error: failed to synthesize\n  OfNat (Fin n) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Fin n\ndue to the absence of the instance above\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    theorem inmo_2020_4 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (h_monotone : Monotone a) (h_gt_one : 1 < a 0)"
+  ],
+  "input_tokens": 288,
+  "output_tokens": 9237,
+  "model_seconds": 215.42,
+  "header": "import Mathlib\n\nopen Finset\nopen BigOperators\n\n",
+  "statement": "theorem inmo_2020_4 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (h_monotone : Monotone a) (h_gt_one : 1 < a 0)\n    (h_sum : ∑ i : Fin n, a i = (2 * n : ℝ)) :\n    ∑ k in Finset.Ico 1 n, ∏ i in (univ : Finset (Fin n)).filter (fun i => i.val < k), a i ≤ ∏ i : Fin n, a i",
+  "flags": []
+}

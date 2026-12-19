@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.2_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_2_5 (n : ℕ) [NeZero n] (hn : 3 ≤ n) (v : ZMod n → P) :\n    let a := fun i => dist (v i) (v (i + 1))\n    let p := ∑ i : ZMod n, a i\n    ∑ i : ZMod n, a i / (p - a i) < 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 39133,
+  "output_tokens": 13328,
+  "model_seconds": 240.41,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_2_5 (n : ℕ) [NeZero n] (hn : 3 ≤ n) (v : ZMod n → P) :\n    let a := fun i => dist (v i) (v (i + 1))\n    let p := ∑ i : ZMod n, a i\n    ∑ i : ZMod n, a i / (p - a i) < 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

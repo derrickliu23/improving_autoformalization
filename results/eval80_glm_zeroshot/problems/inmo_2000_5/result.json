@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2000_5 (a b c : ℝ) (λ : ℂ)\n    (h1 : 1 ≥ a) (h2 : a ≥ b) (h3 : b ≥ c) (h4 : c ≥ 0)\n    (hroot : λ^3 + (a : ℂ) * λ^2 + (b : ℂ) * λ + (c : ℂ) = 0) :\n    Complex.abs λ ≤ 1 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:33: error: unexpected token 'λ'; expected '_' or identifier\n    theorem inmo_2000_5 (a b c : ℝ) (λ : ℂ)"
+  ],
+  "input_tokens": 248,
+  "output_tokens": 2514,
+  "model_seconds": 42.93,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2000_5 (a b c : ℝ) (λ : ℂ)\n    (h1 : 1 ≥ a) (h2 : a ≥ b) (h3 : b ≥ c) (h4 : c ≥ 0)\n    (hroot : λ^3 + (a : ℂ) * λ^2 + (b : ℂ) * λ + (c : ℂ) = 0) :\n    Complex.abs λ ≤ 1",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2008_3 (A : Set ℝ)\n    (hA : ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A,\n      a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)\n    (hP : ∀ a b c : ℝ, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c →\n      ∃ q : ℚ, a ^ 2 + b * c = q) :\n    ∃ (M : ℕ), 0 < M ∧ ∀ a ∈ A, ∃ q : ℚ, a * √M = q := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19984,
+  "output_tokens": 6345,
+  "model_seconds": 95.72,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2008_3 (A : Set ℝ)\n    (hA : ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A,\n      a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)\n    (hP : ∀ a b c : ℝ, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c →\n      ∃ q : ℚ, a ^ 2 + b * c = q) :\n    ∃ (M : ℕ), 0 < M ∧ ∀ a ∈ A, ∃ q : ℚ, a * √M = q",
+  "flags": []
+}

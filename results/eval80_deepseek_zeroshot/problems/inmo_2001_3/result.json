@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem inmo_2001_3 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (h : a * b * c = 1) :\n    (a^(b + c) * b^(c + a) * c^(a + b)) / (a^b * c^a * b^c) ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 243,
+  "output_tokens": 3528,
+  "model_seconds": 93.56,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_3 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (h : a * b * c = 1) :\n    (a^(b + c) * b^(c + a) * c^(a + b)) / (a^b * c^a * b^c) ≤ 1",
+  "flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ninductive Color where\n  | red | blue | green\n\ndef ticket1 : Fin 9 → Fin 3 :=\n  fun i => if i = 0 then 0 else 1\n\ndef ticket2 : Fin 9 → Fin 3 :=\n  fun _ => 1\n\ndef ticket3 : Fin 9 → Fin 3 :=\n  fun i =>\n    match i with\n    | 0 => 0\n    | 1 => 1\n    | 2 => 2\n    | 3 => 0\n    | 4 => 1\n    | 5 => 2\n    | 6 => 0\n    | 7 => 1\n    | 8 => 2\n\ntheorem inmo_2003_6 (color : (Fin 9 → Fin 3) → Color)\n    (h_cond : ∀ (x y : Fin 9 → Fin 3), (∀ i, x i ≠ y i) → color x ≠ color y)\n    (h1 : color ticket1 = Color.red)\n    (h2 : color ticket2 = Color.green) : color ticket3 = Color.red := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 718,
+  "output_tokens": 4172,
+  "model_seconds": 152.45,
+  "header": "import Mathlib\n\n",
+  "statement": "inductive Color where\n  | red | blue | green\n\ndef ticket1 : Fin 9 → Fin 3 :=\n  fun i => if i = 0 then 0 else 1\n\ndef ticket2 : Fin 9 → Fin 3 :=\n  fun _ => 1\n\ndef ticket3 : Fin 9 → Fin 3 :=\n  fun i =>\n    match i with\n    | 0 => 0\n    | 1 => 1\n    | 2 => 2\n    | 3 => 0\n    | 4 => 1\n    | 5 => 2\n    | 6 => 0\n    | 7 => 1\n    | 8 => 2\n\ntheorem inmo_2003_6 (color : (Fin 9 → Fin 3) → Color)\n    (h_cond : ∀ (x y : Fin 9 → Fin 3), (∀ i, x i ≠ y i) → color x ≠ color y)\n    (h1 : color ticket1 = Color.red)\n    (h2 : color ticket2 = Color.green) : color ticket3 = Color.red",
+  "flags": [
+    "aux_defs"
+  ]
+}

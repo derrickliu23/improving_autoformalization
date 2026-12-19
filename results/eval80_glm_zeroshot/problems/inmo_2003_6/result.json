@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ninductive Color where\n  | red | green | blue\n\nabbrev Ticket := Fin 9 → Fin 3\n\ndef differ_all (t1 t2 : Ticket) : Prop := ∀ i, t1 i ≠ t2 i\n\ndef t122 : Ticket := ![0, 1, 1, 1, 1, 1, 1, 1, 1]\ndef t222 : Ticket := ![1, 1, 1, 1, 1, 1, 1, 1, 1]\ndef t123 : Ticket := ![0, 1, 2, 0, 1, 2, 0, 1, 2]\n\ntheorem inmo_2003_6\n    (coloring : Ticket → Color)\n    (h_valid : ∀ t1 t2, differ_all t1 t2 → coloring t1 ≠ coloring t2)\n    (h1 : coloring t122 = Color.red)\n    (h2 : coloring t222 = Color.green) :\n    coloring t123 = Color.red := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 733,
+  "output_tokens": 8506,
+  "model_seconds": 151.73,
+  "header": "import Mathlib\n\n",
+  "statement": "inductive Color where\n  | red | green | blue\n\nabbrev Ticket := Fin 9 → Fin 3\n\ndef differ_all (t1 t2 : Ticket) : Prop := ∀ i, t1 i ≠ t2 i\n\ndef t122 : Ticket := ![0, 1, 1, 1, 1, 1, 1, 1, 1]\ndef t222 : Ticket := ![1, 1, 1, 1, 1, 1, 1, 1, 1]\ndef t123 : Ticket := ![0, 1, 2, 0, 1, 2, 0, 1, 2]\n\ntheorem inmo_2003_6\n    (coloring : Ticket → Color)\n    (h_valid : ∀ t1 t2, differ_all t1 t2 → coloring t1 ≠ coloring t2)\n    (h1 : coloring t122 = Color.red)\n    (h2 : coloring t222 = Color.green) :\n    coloring t123 = Color.red",
+  "flags": [
+    "aux_defs"
+  ]
+}

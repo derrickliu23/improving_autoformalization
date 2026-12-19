@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2012.3_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Nat\n\ntheorem rmo_2012_3_2 (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h1 : a ∣ b ^ 5) (h2 : b ∣ c ^ 5) (h3 : c ∣ a ^ 5) : a * b * c ∣ (a + b + c) ^ 31 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19902,
+  "output_tokens": 117,
+  "model_seconds": 3.03,
+  "header": "import Mathlib\n\nopen scoped Nat\n\n",
+  "statement": "theorem rmo_2012_3_2 (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h1 : a ∣ b ^ 5) (h2 : b ∣ c ^ 5) (h3 : c ∣ a ^ 5) : a * b * c ∣ (a + b + c) ^ 31",
+  "flags": []
+}

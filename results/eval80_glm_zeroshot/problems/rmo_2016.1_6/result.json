@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2016_1_6 (A D : ℕ) (hA : 0 < A) (hD : 0 < D) :\n    let a := fun n => A + n * D\n    ∃ (l : ℕ → ℕ) (q : ℕ), StrictMono l ∧ 1 < q ∧ ∀ n, a (l (n + 1)) = a (l n) * q :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 244,
+  "output_tokens": 6817,
+  "model_seconds": 137.7,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2016_1_6 (A D : ℕ) (hA : 0 < A) (hD : 0 < D) :\n    let a := fun n => A + n * D\n    ∃ (l : ℕ → ℕ) (q : ℕ), StrictMono l ∧ 1 < q ∧ ∀ n, a (l (n + 1)) = a (l n) * q",
+  "flags": []
+}

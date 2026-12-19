@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2015.2_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- Two circles Gamma and Sigma intersect at A and B, center of Sigma lies on Gamma.\n  C on Gamma, D on Sigma, with C, B, D collinear. E on Sigma with DE parallel to AC. Show AE = AB. -/\ntheorem rmo_2015_2_5 (Gamma Sigma : Sphere P) (A B C D E : P)\n    (hAB : A ≠ B)\n    (hABG : A ∈ Gamma) (hABS : A ∈ Sigma)\n    (hBBG : B ∈ Gamma) (hBBS : B ∈ Sigma)\n    (hOonG : Sigma.center ∈ Gamma)\n    (hC : C ∈ Gamma) (hD : D ∈ Sigma) (hE : E ∈ Sigma)\n    (hCBD : Collinear ℝ {C, B, D})\n    (hDEAC : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B := by\n  sorry",
+  "compiled": true,
+  "rounds": 4,
+  "errors": [],
+  "input_tokens": 101861,
+  "output_tokens": 2710,
+  "model_seconds": 48.2,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- Two circles Gamma and Sigma intersect at A and B, center of Sigma lies on Gamma.\n  C on Gamma, D on Sigma, with C, B, D collinear. E on Sigma with DE parallel to AC. Show AE = AB. -/\ntheorem rmo_2015_2_5 (Gamma Sigma : Sphere P) (A B C D E : P)\n    (hAB : A ≠ B)\n    (hABG : A ∈ Gamma) (hABS : A ∈ Sigma)\n    (hBBG : B ∈ Gamma) (hBBS : B ∈ Sigma)\n    (hOonG : Sigma.center ∈ Gamma)\n    (hC : C ∈ Gamma) (hD : D ∈ Sigma) (hE : E ∈ Sigma)\n    (hCBD : Collinear ℝ {C, B, D})\n    (hDEAC : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B",
+  "flags": [
+    "aux_defs"
+  ]
+}

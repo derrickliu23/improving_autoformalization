@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2018_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef t : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 2 * t (n + 1) + t n\n\ntheorem inmo_2018_2 (n : ℕ) : t n ∣ t (2 * n + 1) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 278,
+  "output_tokens": 5460,
+  "model_seconds": 89.37,
+  "header": "import Mathlib\n\n",
+  "statement": "def t : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 2 * t (n + 1) + t n\n\ntheorem inmo_2018_2 (n : ℕ) : t n ∣ t (2 * n + 1)",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2014.2_4:\nFor any positive integer \\(n > 1\\), let \\(P(n)\\) denote the largest prime not exceeding \\(n\\). Let \\(N(n)\\) denote the next prime larger than \\(P(n)\\). (For example \\(P(10) = 7\\) and \\(N(10) = 11\\), while \\(P(11) = 11\\) and \\(N(11) = 13\\).) If \\(n + 1\\) is a prime number, prove that the value of the sum\n\\[\n\\frac{1}{P(2)N(2)} + \\frac{1}{P(3)N(3)} + \\frac{1}{P(4)N(4)} + \\cdots + \\frac{1}{P(n)N(n)} = \\frac{n - 1}{2n + 2}.\n\\]\n",
+  "reply": "```lean\nimport Mathlib\n\nopen Nat\n\ndef P (n : Nat) : Nat := (Nat.primes.leSet n).max (Nat.prime_one_lt_n_iff.1 (ne_of_gt (Nat.one_lt_of_succ_lt_succ (zero_lt_one' Nat)))).2\n\ndef N (n : Nat) : Nat := (Nat.primes.gtSet (P n)).min (Nat.exists_prime_gt (P n))\n\ntheorem rmo_2014_2_4 : ∀ {n : Nat}, n > 1 → Prime (n + 1) → (∑ k in Finset.range (n + 1) \\ Finset.range 2, 1 / (P k * N k)) = (n - 1) / (2 * n + 2) := by sorry\n```",
+  "code": "import Mathlib\n\nopen Nat\n\ndef P (n : Nat) : Nat := (Nat.primes.leSet n).max (Nat.prime_one_lt_n_iff.1 (ne_of_gt (Nat.one_lt_of_succ_lt_succ (zero_lt_one' Nat)))).2\n\ndef N (n : Nat) : Nat := (Nat.primes.gtSet (P n)).min (Nat.exists_prime_gt (P n))\n\ntheorem rmo_2014_2_4 : ∀ {n : Nat}, n > 1 → Prime (n + 1) → (∑ k in Finset.range (n + 1) \\ Finset.range 2, 1 / (P k * N k)) = (n - 1) / (2 * n + 2) := by sorry",
+  "errors": [
+    "5:26: error: unknown constant 'Nat.primes.leSet'\n    def P (n : Nat) : Nat := (Nat.primes.leSet n).max (Nat.prime_one_lt_n_iff.1 (ne_of_gt (Nat.one_lt_of_succ_lt_succ (zero_lt_one' Nat)))).2",
+    "7:26: error: unknown constant 'Nat.primes.gtSet'\n    def N (n : Nat) : Nat := (Nat.primes.gtSet (P n)).min (Nat.exists_prime_gt (P n))",
+    "9:44: error: Ambiguous term\n  Prime\nPossible interpretations:\n  _root_.Prime (n + 1) : Prop\n  \n  Nat.Prime (n + 1) : Prop\n    theorem rmo_2014_2_4 : ∀ {n : Nat}, n > 1 → Prime (n + 1) → (∑ k in Finset.range (n + 1) \\ Finset.range 2, 1 / (P k * N k)) = (n - 1) / (2 * n + 2) := by sorry"
+  ],
+  "input_tokens": 385,
+  "output_tokens": 175,
+  "stop_reason": "end_turn",
+  "model_seconds": 4.036890666000545,
+  "validate_seconds": 0.03786387498257682,
+  "problem_id": "rmo_2014.2_4"
+}

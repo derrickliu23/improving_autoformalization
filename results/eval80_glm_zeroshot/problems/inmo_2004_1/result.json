@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2004_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen EuclideanGeometry\n\ndef ConvexQuadrilateral (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  ∃ (poly : Polygon (EuclideanSpace ℝ (Fin 2)) 4),\n    poly.vertices 0 = A ∧ poly.vertices 1 = B ∧ poly.vertices 2 = C ∧ poly.vertices 3 = D ∧\n    poly.IsConvex\n\ndef IsSquare (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n  angle A B C = Real.pi / 2 ∧ angle B C D = Real.pi / 2\n\ntheorem inmo_2004_1 (A B C D : EuclideanSpace ℝ (Fin 2))\n    (hconv : ConvexQuadrilateral A B C D)\n    (let K := (A + B) / 2)\n    (let L := (B + C) / 2)\n    (let M := (C + D) / 2)\n    (let N := (D + A) / 2)\n    (let Q := (K + M) / 2)\n    (hQon : Q ∈ segment B D)\n    (hdist : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (hratio : dist L K / dist L M = dist C D / dist C B) :\n    IsSquare A B C D := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:12: error: unknown identifier 'Polygon'\n    ∃ (poly : Polygon (EuclideanSpace ℝ (Fin 2)) 4),",
+    "9:4: error: 'IsSquare' has already been declared\n    def IsSquare (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=",
+    "15:5: error: unexpected token 'let'; expected '_' or identifier\n    (let K := (A + B) / 2)"
+  ],
+  "input_tokens": 266,
+  "output_tokens": 27230,
+  "model_seconds": 557.36,
+  "header": "import Mathlib\nopen EuclideanGeometry\n\n",
+  "statement": "def ConvexQuadrilateral (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  ∃ (poly : Polygon (EuclideanSpace ℝ (Fin 2)) 4),\n    poly.vertices 0 = A ∧ poly.vertices 1 = B ∧ poly.vertices 2 = C ∧ poly.vertices 3 = D ∧\n    poly.IsConvex\n\ndef IsSquare (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n  angle A B C = Real.pi / 2 ∧ angle B C D = Real.pi / 2\n\ntheorem inmo_2004_1 (A B C D : EuclideanSpace ℝ (Fin 2))\n    (hconv : ConvexQuadrilateral A B C D)\n    (let K := (A + B) / 2)\n    (let L := (B + C) / 2)\n    (let M := (C + D) / 2)\n    (let N := (D + A) / 2)\n    (let Q := (K + M) / 2)\n    (hQon : Q ∈ segment B D)\n    (hdist : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (hratio : dist L K / dist L M = dist C D / dist C B) :\n    IsSquare A B C D",
+  "flags": [
+    "aux_defs"
+  ]
+}

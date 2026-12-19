@@ -1,0 +1,18 @@
+{
+  "problem_id": "rmo_2004_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Classical NumberTheory\n\ntheorem rmo_2004_3 : ∀ (m : ℤ), Odd m → ∀ (n : ℕ), let αβ := rootsOfUnityOrQuadratic 2 (1 : ℂ) m (-1 : ℂ) in\n  let λ : ℕ → ℂ := fun n => (αβ.1 ^ n) + (αβ.2 ^ n) in\n  (∀ n, λ n ∈ ℤ) ∧ ∀ n, Nat.gcd (Int.toNat (λ n).intCast) (Int.toNat (λ (n + 1)).intCast) = 1 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:15: error: unknown namespace 'NumberTheory'\n    open Classical NumberTheory",
+    "5:106: error: expected ';' or line break\n    theorem rmo_2004_3 : ∀ (m : ℤ), Odd m → ∀ (n : ℕ), let αβ := rootsOfUnityOrQuadratic 2 (1 : ℂ) m (-1 : ℂ) in"
+  ],
+  "input_tokens": 276,
+  "output_tokens": 150,
+  "model_seconds": 2.1,
+  "header": "import Mathlib\n\nopen Classical NumberTheory\n\n",
+  "statement": "theorem rmo_2004_3 : ∀ (m : ℤ), Odd m → ∀ (n : ℕ), let αβ := rootsOfUnityOrQuadratic 2 (1 : ℂ) m (-1 : ℂ) in\n  let λ : ℕ → ℂ := fun n => (αβ.1 ^ n) + (αβ.2 ^ n) in\n  (∀ n, λ n ∈ ℤ) ∧ ∀ n, Nat.gcd (Int.toNat (λ n).intCast) (Int.toNat (λ (n + 1)).intCast) = 1",
+  "flags": []
+}

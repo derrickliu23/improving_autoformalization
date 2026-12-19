@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem inmo_2000_3 (a b c x : ℝ) (habc : a * b * c ≠ 0)\n    (h1 : (x * b + (1 - x) * c) / a = (x * c + (1 - x) * a) / b)\n    (h2 : (x * c + (1 - x) * a) / b = (x * a + (1 - x) * b) / c) :\n    a + b + c = 0 ∨ (a = b ∧ b = c) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 258,
+  "output_tokens": 4950,
+  "model_seconds": 80.1,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem inmo_2000_3 (a b c x : ℝ) (habc : a * b * c ≠ 0)\n    (h1 : (x * b + (1 - x) * c) / a = (x * c + (1 - x) * a) / b)\n    (h2 : (x * c + (1 - x) * a) / b = (x * a + (1 - x) * b) / c) :\n    a + b + c = 0 ∨ (a = b ∧ b = c)",
+  "flags": []
+}

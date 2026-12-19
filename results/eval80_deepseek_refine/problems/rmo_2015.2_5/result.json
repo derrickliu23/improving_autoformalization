@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2015.2_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2015_2_5 (Γ S : Sphere P) (A B C D E : P) [Fact (Module.finrank ℝ V = 2)]\n    (hA : A ∈ Γ ∧ A ∈ S) (hB : B ∈ Γ ∧ B ∈ S) (hAB : A ≠ B)\n    (hOS : S.center ∈ Γ) (hC : C ∈ Γ) (hD : D ∈ S) (hE : E ∈ S)\n    (hCBD : Collinear ℝ ({C, B, D} : Set P))\n    (h_parallel : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40162,
+  "output_tokens": 6639,
+  "model_seconds": 208.72,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2015_2_5 (Γ S : Sphere P) (A B C D E : P) [Fact (Module.finrank ℝ V = 2)]\n    (hA : A ∈ Γ ∧ A ∈ S) (hB : B ∈ Γ ∧ B ∈ S) (hAB : A ≠ B)\n    (hOS : S.center ∈ Γ) (hC : C ∈ Γ) (hD : D ∈ S) (hE : E ∈ S)\n    (hCBD : Collinear ℝ ({C, B, D} : Set P))\n    (h_parallel : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B",
+  "flags": [
+    "aux_defs"
+  ]
+}

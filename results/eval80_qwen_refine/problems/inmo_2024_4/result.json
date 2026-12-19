@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2024_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\ndef CardinalSet (S : Finset ℕ) : Prop :=\n  (∀ x ∈ S, x ≥ 1) ∧ S.card ∈ S\n\ntheorem inmo_2024_4 :\n    ∀ (f : ℕ → ℕ),\n      (∀ (S : Finset ℕ), CardinalSet S → CardinalSet (S.image f)) →\n        f 2024 = 1 ∨ f 2024 = 2 ∨ f 2024 = 2024 :=\nby sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 77130,
+  "output_tokens": 3475,
+  "model_seconds": 60.48,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def CardinalSet (S : Finset ℕ) : Prop :=\n  (∀ x ∈ S, x ≥ 1) ∧ S.card ∈ S\n\ntheorem inmo_2024_4 :\n    ∀ (f : ℕ → ℕ),\n      (∀ (S : Finset ℕ), CardinalSet S → CardinalSet (S.image f)) →\n        f 2024 = 1 ∨ f 2024 = 2 ∨ f 2024 = 2024",
+  "flags": [
+    "aux_defs"
+  ]
+}

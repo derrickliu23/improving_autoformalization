@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.4_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen EuclideanGeometry\n\ntheorem rmo_2014_4_5\n    {P : Type*} [MetricSpace P] [EuclideanPlane P]\n    (A B C : P)\n    (hABC_nondeg : (Triangle.mk A B C).Nondegenerate)\n    (h_acute : angle B A C < Real.pi / 2 ∧ angle A B C < Real.pi / 2 ∧ angle A C B < Real.pi / 2)\n    (I : P := (Triangle.mk A B C).incenter)\n    (D : P := (Triangle.mk A B C).incircle_tangentPoint 0)\n    (tABD : Triangle P := Triangle.mk A B D)\n    (hABD_nondeg : tABD.Nondegenerate)\n    (tACD : Triangle P := Triangle.mk A C D)\n    (hACD_nondeg : tACD.Nondegenerate)\n    (E : P := tABD.incircle_tangentPoint 2)\n    (F : P := tACD.incircle_tangentPoint 0)\n    : Concyclic P {B, E, I, F} := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:33: error: invalid binder annotation, type is not a class instance\n  ?m.18\n\nNote: Use the command `set_option checkBinderAnnotations false` to disable the check\n    {P : Type*} [MetricSpace P] [EuclideanPlane P]"
+  ],
+  "input_tokens": 290,
+  "output_tokens": 21986,
+  "model_seconds": 411.95,
+  "header": "import Mathlib\nopen EuclideanGeometry\n\n",
+  "statement": "theorem rmo_2014_4_5\n    {P : Type*} [MetricSpace P] [EuclideanPlane P]\n    (A B C : P)\n    (hABC_nondeg : (Triangle.mk A B C).Nondegenerate)\n    (h_acute : angle B A C < Real.pi / 2 ∧ angle A B C < Real.pi / 2 ∧ angle A C B < Real.pi / 2)\n    (I : P := (Triangle.mk A B C).incenter)\n    (D : P := (Triangle.mk A B C).incircle_tangentPoint 0)\n    (tABD : Triangle P := Triangle.mk A B D)\n    (hABD_nondeg : tABD.Nondegenerate)\n    (tACD : Triangle P := Triangle.mk A C D)\n    (hACD_nondeg : tACD.Nondegenerate)\n    (E : P := tABD.incircle_tangentPoint 2)\n    (F : P := tACD.incircle_tangentPoint 0)\n    : Concyclic P {B, E, I, F}",
+  "flags": []
+}

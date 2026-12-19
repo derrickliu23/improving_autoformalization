@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset List Nat\n\ntheorem rmo_2005_4 : card (filter (fun n => 15 ∣ n ∧ [5,1] <:+: digits 10 n) (Icc 10000 99999)) = 479 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 50356,
+  "output_tokens": 8957,
+  "model_seconds": 319.94,
+  "header": "import Mathlib\nopen Finset List Nat\n\n",
+  "statement": "theorem rmo_2005_4 : card (filter (fun n => 15 ∣ n ∧ [5,1] <:+: digits 10 n) (Icc 10000 99999)) = 479",
+  "flags": []
+}

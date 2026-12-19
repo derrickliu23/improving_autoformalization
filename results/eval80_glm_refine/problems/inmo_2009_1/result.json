@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C P₁ M N : P)\n    (hABC : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hP : (line[ℝ, B, C]).SSameSide A P₁ ∧\n          (line[ℝ, C, A]).SSameSide B P₁ ∧\n          (line[ℝ, A, B]).SSameSide C P₁)\n    (hBPC : ∠ B P₁ C = π / 2)\n    (hangle : ∠ B A P₁ = ∠ B C P₁)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (hBP : dist B P₁ = 2 * dist P₁ M) :\n    Collinear ℝ ({A, P₁, N} : Set P) := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 59154,
+  "output_tokens": 16001,
+  "model_seconds": 295.99,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C P₁ M N : P)\n    (hABC : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hP : (line[ℝ, B, C]).SSameSide A P₁ ∧\n          (line[ℝ, C, A]).SSameSide B P₁ ∧\n          (line[ℝ, A, B]).SSameSide C P₁)\n    (hBPC : ∠ B P₁ C = π / 2)\n    (hangle : ∠ B A P₁ = ∠ B C P₁)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (hBP : dist B P₁ = 2 * dist P₁ M) :\n    Collinear ℝ ({A, P₁, N} : Set P)",
+  "flags": [
+    "aux_defs"
+  ]
+}

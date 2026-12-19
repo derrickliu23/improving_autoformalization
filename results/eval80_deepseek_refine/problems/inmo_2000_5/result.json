@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Polynomial\n\ntheorem inmo_2000_5 (a b c : ℝ) (ha1 : a ≤ 1) (hba : b ≤ a) (hcb : c ≤ b) (hc : 0 ≤ c) (z : ℂ)\n    (hroot : aeval z (X ^ 3 + C a * X ^ 2 + C b * X + C c) = 0) : ‖z‖ ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 36759,
+  "output_tokens": 3048,
+  "model_seconds": 91.77,
+  "header": "import Mathlib\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2000_5 (a b c : ℝ) (ha1 : a ≤ 1) (hba : b ≤ a) (hcb : c ≤ b) (hc : 0 ≤ c) (z : ℂ)\n    (hroot : aeval z (X ^ 3 + C a * X ^ 2 + C b * X + C c) = 0) : ‖z‖ ≤ 1",
+  "flags": []
+}

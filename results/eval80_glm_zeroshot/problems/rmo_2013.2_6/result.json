@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2013.2_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef T (n : ℕ) : ℕ := \n  let objects : Finset ℕ := Finset.Icc 1 n\n  (Finset.filter (fun (L, R) : Finset ℕ × Finset ℕ => \n    L ∩ R = ∅ ∧ L.sum (fun x => x) = R.sum (fun x => x)) \n    (objects.powerset ×ˢ objects.powerset)).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:31: error: unexpected type ascription\n    (Finset.filter (fun (L, R) : Finset ℕ × Finset ℕ =>"
+  ],
+  "input_tokens": 264,
+  "output_tokens": 11264,
+  "model_seconds": 212.34,
+  "header": "import Mathlib\n\n",
+  "statement": "def T (n : ℕ) : ℕ := \n  let objects : Finset ℕ := Finset.Icc 1 n\n  (Finset.filter (fun (L, R) : Finset ℕ × Finset ℕ => \n    L ∩ R = ∅ ∧ L.sum (fun x => x) = R.sum (fun x => x)) \n    (objects.powerset ×ˢ objects.powerset)).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99",
+  "flags": [
+    "aux_defs"
+  ]
+}

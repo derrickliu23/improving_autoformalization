@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2016.3_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2016_3_3 : ∀ {a b c d e f : ℕ} (h_pos : 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧ 0 < f)\n    (h_frac : a / b < c / d ∧ c / d < e / f) (h_eq : a * f - b * e = -1), d ≥ b + f := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:69: error: failed to synthesize\n  Neg ℕ\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h_frac : a / b < c / d ∧ c / d < e / f) (h_eq : a * f - b * e = -1), d ≥ b + f := by sorry"
+  ],
+  "input_tokens": 261,
+  "output_tokens": 112,
+  "model_seconds": 2.46,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2016_3_3 : ∀ {a b c d e f : ℕ} (h_pos : 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧ 0 < f)\n    (h_frac : a / b < c / d ∧ c / d < e / f) (h_eq : a * f - b * e = -1), d ≥ b + f",
+  "flags": []
+}

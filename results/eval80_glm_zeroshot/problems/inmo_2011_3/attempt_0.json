@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2011_3:\nConsider two polynomials P(x) = a_nx^n + a_{n-1}x^{n-1} + ... + a_1x + a_0 and Q(x) = b_nx^n + b_{n-1}x^{n-1} + ... + b_1x + b_0 with integer coefficients such that a_n - b_n is a prime, a_{n-1} = b_{n-1} and a_n b_0 - a_0 b_n ≠ 0. Suppose there exists a rational number r such that P(r) = Q(r) = 0. Prove that r is an integer.\n",
+  "reply": "```lean\nimport Mathlib\nopen Polynomial\n\ntheorem inmo_2011_3 (n : ℕ) (hn : 1 ≤ n) (P Q : Polynomial ℤ)\n    (hPdeg : P.natDegree = n) (hQdeg : Q.natDegree = n)\n    (hprime : Prime (P.coeff n - Q.coeff n))\n    (hcoeff : P.coeff (n - 1) = Q.coeff (n - 1))\n    (hne : P.coeff n * Q.coeff 0 - P.coeff 0 * Q.coeff n ≠ 0)\n    (r : ℚ) (hrP : aeval r P = 0) (hrQ : aeval r Q = 0) :\n    ∃ z : ℤ, r = z := by sorry\n```",
+  "code": "import Mathlib\nopen Polynomial\n\ntheorem inmo_2011_3 (n : ℕ) (hn : 1 ≤ n) (P Q : Polynomial ℤ)\n    (hPdeg : P.natDegree = n) (hQdeg : Q.natDegree = n)\n    (hprime : Prime (P.coeff n - Q.coeff n))\n    (hcoeff : P.coeff (n - 1) = Q.coeff (n - 1))\n    (hne : P.coeff n * Q.coeff 0 - P.coeff 0 * Q.coeff n ≠ 0)\n    (r : ℚ) (hrP : aeval r P = 0) (hrQ : aeval r Q = 0) :\n    ∃ z : ℤ, r = z := by sorry",
+  "errors": [],
+  "input_tokens": 327,
+  "output_tokens": 12065,
+  "stop_reason": "end_turn",
+  "model_seconds": 221.4118508749525,
+  "validate_seconds": 0.05500495800515637,
+  "problem_id": "inmo_2011_3"
+}

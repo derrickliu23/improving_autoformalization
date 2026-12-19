@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2004_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2004_1 [Fact (Module.finrank ℝ V = 2)]\n    (A B C D K L M N Q : P)\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (h_quad : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n              (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (h_a : Q = midpoint ℝ K M ∧ Q ∈ line[ℝ, B, D])\n    (h_b : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (h_c : dist L K / dist L M = dist C D / dist C B) :\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧ ∠ A B C = π / 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19267,
+  "output_tokens": 11744,
+  "model_seconds": 221.98,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2004_1 [Fact (Module.finrank ℝ V = 2)]\n    (A B C D K L M N Q : P)\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (h_quad : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n              (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (h_a : Q = midpoint ℝ K M ∧ Q ∈ line[ℝ, B, D])\n    (h_b : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (h_c : dist L K / dist L M = dist C D / dist C B) :\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧ ∠ A B C = π / 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

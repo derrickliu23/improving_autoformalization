@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2019_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2019_4 (n M : ℕ) (hn : 0 < n) (hM : n ^ (n - 1) < M) :\n    ∃ (p : Fin n → ℕ),\n      (∀ i, Nat.Prime (p i)) ∧\n      Function.Injective p ∧\n      (∀ i, p i ∣ M + (i : ℕ) + 1) :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 273,
+  "output_tokens": 3172,
+  "model_seconds": 62.31,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2019_4 (n M : ℕ) (hn : 0 < n) (hM : n ^ (n - 1) < M) :\n    ∃ (p : Fin n → ℕ),\n      (∀ i, Nat.Prime (p i)) ∧\n      Function.Injective p ∧\n      (∀ i, p i ∣ M + (i : ℕ) + 1)",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2000_5 (a b c : ℝ) (ha : a ≤ 1) (hab : b ≤ a) (hbc : c ≤ b) (hc : 0 ≤ c)\n    (L : ℂ) (hL : aeval L (X ^ 3 + C a * X ^ 2 + C b * X + C c) = 0) :\n    ‖L‖ ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 35949,
+  "output_tokens": 6746,
+  "model_seconds": 111.98,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2000_5 (a b c : ℝ) (ha : a ≤ 1) (hab : b ≤ a) (hbc : c ≤ b) (hc : 0 ≤ c)\n    (L : ℂ) (hL : aeval L (X ^ 3 + C a * X ^ 2 + C b * X + C c) = 0) :\n    ‖L‖ ≤ 1",
+  "flags": []
+}

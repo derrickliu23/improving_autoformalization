@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Finset\n\ntheorem inmo_2001_4 :\n  (∀ s : Finset ℤ, s.card = 9 → ∃ a b c d, a ∈ s ∧ b ∈ s ∧ c ∈ s ∧ d ∈ s ∧ 20 ∣ a + b - c - d) ∧\n  (∃ s : Finset ℤ, s.card = 8 ∧ ∀ a b c d, a ∈ s → b ∈ s → c ∈ s → d ∈ s → ¬20 ∣ a + b - c - d) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40145,
+  "output_tokens": 530,
+  "model_seconds": 11.13,
+  "header": "import Mathlib\n\nopen scoped Finset\n\n",
+  "statement": "theorem inmo_2001_4 :\n  (∀ s : Finset ℤ, s.card = 9 → ∃ a b c d, a ∈ s ∧ b ∈ s ∧ c ∈ s ∧ d ∈ s ∧ 20 ∣ a + b - c - d) ∧\n  (∃ s : Finset ℤ, s.card = 8 ∧ ∀ a b c d, a ∈ s → b ∈ s → c ∈ s → d ∈ s → ¬20 ∣ a + b - c - d)",
+  "flags": []
+}

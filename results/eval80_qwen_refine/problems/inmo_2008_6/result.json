@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2008_6 (P : ℤ[X]) :\n    ∃ Q R : ℤ[X], (∃ S : ℤ[X], P * Q = S.comp (X ^ 2)) ∧ ∃ T : ℤ[X], P * R = T.comp (X ^ 3) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17616,
+  "output_tokens": 87,
+  "model_seconds": 2.58,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2008_6 (P : ℤ[X]) :\n    ∃ Q R : ℤ[X], (∃ S : ℤ[X], P * Q = S.comp (X ^ 2)) ∧ ∃ T : ℤ[X], P * R = T.comp (X ^ 3)",
+  "flags": []
+}

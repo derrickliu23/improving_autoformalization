@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2003_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2003_2 (n : ℤ) (h : n > 7) :\n  7 ∣ (Nat.choose n 7 - (n / 7)) :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:18: error: Application type mismatch: In the application\n  Nat.choose n\nthe argument\n  n\nhas type\n  ℤ : Type\nbut is expected to have type\n  ℕ : Type\n    7 ∣ (Nat.choose n 7 - (n / 7)) :="
+  ],
+  "input_tokens": 233,
+  "output_tokens": 56,
+  "model_seconds": 0.65,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2003_2 (n : ℤ) (h : n > 7) :\n  7 ∣ (Nat.choose n 7 - (n / 7))",
+  "flags": []
+}

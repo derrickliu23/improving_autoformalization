@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2015.2_5:\nTwo circles \\(\\Gamma\\) and \\(\\Sigma\\) in the plane intersect at two distinct points \\( A \\) and \\( B \\), and the centre of \\(\\Sigma\\) lies on \\(\\Gamma\\). Let points \\( C \\) and \\( D \\) be on \\(\\Gamma\\) and \\(\\Sigma\\), respectively, such that \\( C, B, \\) and \\( D \\) are collinear. Let point \\( E \\) on \\(\\Sigma\\) be such that \\( DE \\) is parallel to \\( AC \\). Show that \\( AE = AB \\).\n",
+  "reply": "```lean\nimport Mathlib.Geometry.Euclidean.Basic\nopen AffineSubspace\n\ntheorem rmo_2015_2_5 (P : Type*) [MetricSpace P] [NormedAddTorsor (EuclideanSpace ℝ (Fin 2)) P]\n  (O_Γ O_Σ : P) (r_Γ r_Σ : ℝ) (hrΓ : r_Γ > 0) (hrΣ : r_Σ > 0)\n  (A B C D E : P)\n  (hAΓ : dist A O_Γ = r_Γ) (hBΓ : dist B O_Γ = r_Γ)\n  (hAΣ : dist A O_Σ = r_Σ) (hBΣ : dist B O_Σ = r_Σ) (hAB : A ≠ B)\n  (hOΣΓ : dist O_Σ O_Γ = r_Γ)\n  (hCΓ : dist C O_Γ = r_Γ) (hDΣ : dist D O_Σ = r_Σ) (hEΣ : dist E O_Σ = r_Σ)\n  (h_col : Collinear ℝ ({C, B, D} : Set P))\n  (h_parallel : ∃ (t : ℝ), (E - D) = t • (C - A)) : dist A E = dist A B := by\n  sorry\n```",
+  "code": "import Mathlib.Geometry.Euclidean.Basic\nopen AffineSubspace\n\ntheorem rmo_2015_2_5 (P : Type*) [MetricSpace P] [NormedAddTorsor (EuclideanSpace ℝ (Fin 2)) P]\n  (O_Γ O_Σ : P) (r_Γ r_Σ : ℝ) (hrΓ : r_Γ > 0) (hrΣ : r_Σ > 0)\n  (A B C D E : P)\n  (hAΓ : dist A O_Γ = r_Γ) (hBΓ : dist B O_Γ = r_Γ)\n  (hAΣ : dist A O_Σ = r_Σ) (hBΣ : dist B O_Σ = r_Σ) (hAB : A ≠ B)\n  (hOΣΓ : dist O_Σ O_Γ = r_Γ)\n  (hCΓ : dist C O_Γ = r_Γ) (hDΣ : dist D O_Σ = r_Σ) (hEΣ : dist E O_Σ = r_Σ)\n  (h_col : Collinear ℝ ({C, B, D} : Set P))\n  (h_parallel : ∃ (t : ℝ), (E - D) = t • (C - A)) : dist A E = dist A B := by\n  sorry",
+  "errors": [
+    "5:9: error: unexpected token 'Σ'; expected ')'\n    (O_Γ O_Σ : P) (r_Γ r_Σ : ℝ) (hrΓ : r_Γ > 0) (hrΣ : r_Σ > 0)"
+  ],
+  "input_tokens": 291,
+  "output_tokens": 8503,
+  "stop_reason": "end_turn",
+  "model_seconds": 281.91298279201146,
+  "validate_seconds": 0.15496150002582,
+  "problem_id": "rmo_2015.2_5"
+}

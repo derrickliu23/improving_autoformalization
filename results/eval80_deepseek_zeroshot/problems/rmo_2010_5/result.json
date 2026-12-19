@@ -1,0 +1,25 @@
+{
+  "problem_id": "rmo_2010_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Geometry.Euclidean.Basic\nimport Mathlib.Geometry.Euclidean.Angle\nimport Mathlib.Geometry.Euclidean.Reflection\nimport Mathlib.Geometry.Euclidean.Collinear\nimport Mathlib.Geometry.Euclidean.Between\nopen EuclideanGeometry\nopen Real\nopen Set\n\nabbrev Plane : Type _ := EuclideanSpace ℝ (Fin 2)\n\ntheorem rmo_2010_5 (A B C E F M : Plane)\n    (h_triangle : ¬Collinear ℝ ({A, B, C} : Set Plane))\n    (hA : ∠ B A C = π/3)\n    (hE_bisector : ∠ A B E = ∠ E B C)\n    (hF_bisector : ∠ A C F = ∠ F C B)\n    (hE_on_side : Sbtw ℝ A E C)\n    (hF_on_side : Sbtw ℝ A F B)\n    (hEF : E ≠ F)\n    (hM_reflection : M = reflection (affineSpan ℝ {E, F}) A) :\n    Collinear ℝ ({B, C, M} : Set Plane) := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Euclidean/Angle.olean' of module Mathlib.Geometry.Euclidean.Angle does not exist\n    import Mathlib.Geometry.Euclidean.Basic",
+    "6:5: error: unknown namespace 'EuclideanGeometry'\n    open EuclideanGeometry",
+    "7:5: error: unknown namespace 'Real'\n    open Real",
+    "8:5: error: unknown namespace 'Set'\n    open Set",
+    "10:25: error: unknown constant 'Unit'\n    abbrev Plane : Type _ := EuclideanSpace ℝ (Fin 2)",
+    "10:7: error: unknown constant 'Lean.Name'\n    abbrev Plane : Type _ := EuclideanSpace ℝ (Fin 2)",
+    "13:18: error: expected token\n    (h_triangle : ¬Collinear ℝ ({A, B, C} : Set Plane))"
+  ],
+  "input_tokens": 243,
+  "output_tokens": 6605,
+  "model_seconds": 184.63,
+  "header": "import Mathlib.Geometry.Euclidean.Basic\nimport Mathlib.Geometry.Euclidean.Angle\nimport Mathlib.Geometry.Euclidean.Reflection\nimport Mathlib.Geometry.Euclidean.Collinear\nimport Mathlib.Geometry.Euclidean.Between\nopen EuclideanGeometry\nopen Real\nopen Set\n\n",
+  "statement": "abbrev Plane : Type _ := EuclideanSpace ℝ (Fin 2)\n\ntheorem rmo_2010_5 (A B C E F M : Plane)\n    (h_triangle : ¬Collinear ℝ ({A, B, C} : Set Plane))\n    (hA : ∠ B A C = π/3)\n    (hE_bisector : ∠ A B E = ∠ E B C)\n    (hF_bisector : ∠ A C F = ∠ F C B)\n    (hE_on_side : Sbtw ℝ A E C)\n    (hF_on_side : Sbtw ℝ A F B)\n    (hEF : E ≠ F)\n    (hM_reflection : M = reflection (affineSpan ℝ {E, F}) A) :\n    Collinear ℝ ({B, C, M} : Set Plane)",
+  "flags": [
+    "aux_defs"
+  ]
+}

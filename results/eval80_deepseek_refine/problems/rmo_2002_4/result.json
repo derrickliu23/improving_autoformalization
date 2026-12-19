@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2002_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2002_4 (a_seq b_seq : Fin 5 → ℕ)\n    (h_a_inc : StrictMono a_seq)\n    (h_b_dec : StrictAnti b_seq)\n    (h_range : Finset.image a_seq Finset.univ ∪ Finset.image b_seq Finset.univ = Finset.Icc 1 10)\n    (h_disj : Finset.image a_seq Finset.univ ∩ Finset.image b_seq Finset.univ = ∅) :\n    (∀ j : Fin 5, max (a_seq j) (b_seq j) ≥ 6) ∧ (∑ j : Fin 5, Int.natAbs ((a_seq j : ℤ) - (b_seq j : ℤ)) = 25) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 48945,
+  "output_tokens": 15546,
+  "model_seconds": 373.58,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2002_4 (a_seq b_seq : Fin 5 → ℕ)\n    (h_a_inc : StrictMono a_seq)\n    (h_b_dec : StrictAnti b_seq)\n    (h_range : Finset.image a_seq Finset.univ ∪ Finset.image b_seq Finset.univ = Finset.Icc 1 10)\n    (h_disj : Finset.image a_seq Finset.univ ∩ Finset.image b_seq Finset.univ = ∅) :\n    (∀ j : Fin 5, max (a_seq j) (b_seq j) ≥ 6) ∧ (∑ j : Fin 5, Int.natAbs ((a_seq j : ℤ) - (b_seq j : ℤ)) = 25)",
+  "flags": []
+}

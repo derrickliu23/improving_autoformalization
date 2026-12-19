@@ -1,0 +1,37 @@
+pair,group,group_size,n,pearson,spearman
+Qwen zero-shot vs DeepSeek zero-shot,Algebra,20,11,0.8436525853730741,0.5747506123396285
+Qwen zero-shot vs DeepSeek zero-shot,Geometry,20,0,,
+Qwen zero-shot vs DeepSeek zero-shot,Number Theory,20,7,0.8646311049570424,0.9369749612033815
+Qwen zero-shot vs DeepSeek zero-shot,Set Theory & Combinatorics,11,1,,
+Qwen zero-shot vs DeepSeek zero-shot,With solution,9,0,,
+Qwen zero-shot vs DeepSeek zero-shot,All,80,19,0.8745364018051573,0.7803736218469612
+Qwen zero-shot vs GLM-5 zero-shot,Algebra,20,9,0.5995043195649613,0.6633988537943718
+Qwen zero-shot vs GLM-5 zero-shot,Geometry,20,1,,
+Qwen zero-shot vs GLM-5 zero-shot,Number Theory,20,6,0.8433428608812507,0.9411239481143202
+Qwen zero-shot vs GLM-5 zero-shot,Set Theory & Combinatorics,11,1,,
+Qwen zero-shot vs GLM-5 zero-shot,With solution,9,0,,
+Qwen zero-shot vs GLM-5 zero-shot,All,80,17,0.8380434083212448,0.737776966554075
+Qwen refine vs DeepSeek refine,Algebra,20,19,0.9548881118275743,0.913574660633484
+Qwen refine vs DeepSeek refine,Geometry,20,18,0.7869179922967051,0.8348813209494325
+Qwen refine vs DeepSeek refine,Number Theory,20,20,0.7138581430693377,0.728409090909091
+Qwen refine vs DeepSeek refine,Set Theory & Combinatorics,11,11,0.8221740166000522,0.7000000000000001
+Qwen refine vs DeepSeek refine,With solution,9,9,0.43862818638033696,0.41666666666666663
+Qwen refine vs DeepSeek refine,All,80,77,0.8396250218872138,0.8467235845248194
+Qwen refine vs GLM-5 refine,Algebra,20,19,0.6295831369206661,0.6962403538374753
+Qwen refine vs GLM-5 refine,Geometry,20,20,0.6624181899226136,0.7007518796992479
+Qwen refine vs GLM-5 refine,Number Theory,20,20,0.5471889102026324,0.5306136090782421
+Qwen refine vs GLM-5 refine,Set Theory & Combinatorics,11,11,0.8100593182365898,0.7243754556493462
+Qwen refine vs GLM-5 refine,With solution,9,9,-0.08689350502369175,0.06666666666666667
+Qwen refine vs GLM-5 refine,All,80,79,0.7229586105373557,0.7094524446398691
+DeepSeek zero-shot vs GLM-5 zero-shot,Algebra,20,14,0.8865678910004157,0.6048853365452022
+DeepSeek zero-shot vs GLM-5 zero-shot,Geometry,20,1,,
+DeepSeek zero-shot vs GLM-5 zero-shot,Number Theory,20,14,0.9167545302672347,0.8343020982176852
+DeepSeek zero-shot vs GLM-5 zero-shot,Set Theory & Combinatorics,11,3,0.7908810177253589,1.0
+DeepSeek zero-shot vs GLM-5 zero-shot,With solution,9,3,-0.973572048754939,-1.0
+DeepSeek zero-shot vs GLM-5 zero-shot,All,80,35,0.9282333209710206,0.8553135218636593
+DeepSeek refine vs GLM-5 refine,Algebra,20,20,0.5853199462204042,0.7271554743362141
+DeepSeek refine vs GLM-5 refine,Geometry,20,18,0.6431002789875728,0.6573787409700722
+DeepSeek refine vs GLM-5 refine,Number Theory,20,20,0.6386694481947378,0.6258519491692085
+DeepSeek refine vs GLM-5 refine,Set Theory & Combinatorics,11,11,0.9262239077062412,0.8564942494470259
+DeepSeek refine vs GLM-5 refine,With solution,9,9,0.7532944307121442,0.7
+DeepSeek refine vs GLM-5 refine,All,80,78,0.7969836123871576,0.7935324490106759

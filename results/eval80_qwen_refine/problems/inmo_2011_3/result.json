@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2011_3 :\n    ∀ {n : ℕ} (P Q : ℤ[X]) (r : ℚ),\n      P.natDegree = n →\n      Q.natDegree = n →\n      P.coeff (n - 1) = Q.coeff (n - 1) →\n      Nat.Prime (Int.natAbs (P.leadingCoeff - Q.leadingCoeff)) →\n      aeval r P = 0 →\n      aeval r Q = 0 →\n      P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0 →\n      ∃ m : ℤ, ↑m = r :=\n  by sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 35839,
+  "output_tokens": 731,
+  "model_seconds": 13.43,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 :\n    ∀ {n : ℕ} (P Q : ℤ[X]) (r : ℚ),\n      P.natDegree = n →\n      Q.natDegree = n →\n      P.coeff (n - 1) = Q.coeff (n - 1) →\n      Nat.Prime (Int.natAbs (P.leadingCoeff - Q.leadingCoeff)) →\n      aeval r P = 0 →\n      aeval r Q = 0 →\n      P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0 →\n      ∃ m : ℤ, ↑m = r",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.3_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2015_3_2 (a b : ℝ) \n    (h : ∃ n m k : ℤ, (1 + b - a)^2 = n ∧ b^2 = m ∧ (1 + b + a)^2 = k ∧ m - n = k - m) :\n    ∃ ai bi : ℤ, a = ai ∧ b = bi := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17769,
+  "output_tokens": 12103,
+  "model_seconds": 213.59,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_3_2 (a b : ℝ) \n    (h : ∃ n m k : ℤ, (1 + b - a)^2 = n ∧ b^2 = m ∧ (1 + b + a)^2 = k ∧ m - n = k - m) :\n    ∃ ai bi : ℤ, a = ai ∧ b = bi",
+  "flags": []
+}

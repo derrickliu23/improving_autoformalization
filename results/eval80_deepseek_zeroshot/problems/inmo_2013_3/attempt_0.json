@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2013_3:\nLet a, b, c, d be positive integers such that a ≥ b ≥ c ≥ d. Prove that the equation x⁴ - ax³ - bx² - cx - d = 0 has no integer solution.\n",
+  "reply": "```lean\nimport Mathlib\n\ntheorem inmo_2013_3 : ∀ (a b c d : ℤ), 0 < a → 0 < b → 0 < c → 0 < d → a ≥ b → b ≥ c → c ≥ d → ∀ (x : ℤ), ¬ (x^4 - a * x^3 - b * x^2 - c * x - d = 0) := by\n  sorry\n```",
+  "code": "import Mathlib\n\ntheorem inmo_2013_3 : ∀ (a b c d : ℤ), 0 < a → 0 < b → 0 < c → 0 < d → a ≥ b → b ≥ c → c ≥ d → ∀ (x : ℤ), ¬ (x^4 - a * x^3 - b * x^2 - c * x - d = 0) := by\n  sorry",
+  "errors": [],
+  "input_tokens": 232,
+  "output_tokens": 3617,
+  "stop_reason": "end_turn",
+  "model_seconds": 100.22070245898794,
+  "validate_seconds": 0.034719582996331155,
+  "problem_id": "inmo_2013_3"
+}

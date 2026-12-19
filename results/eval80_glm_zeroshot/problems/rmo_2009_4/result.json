@@ -1,0 +1,25 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef satisfiesCondition (n : ℕ) : Prop :=\n  (Odd (n.digit 10 0) ∨ Odd (n.digit 10 1) ∨ Odd (n.digit 10 2)) ∧\n  (Even (n.digit 10 0) ∨ Even (n.digit 10 1) ∨ Even (n.digit 10 2))\n\ntheorem rmo_2009_4 :\n  ∑ n ∈ (Finset.Icc 100 999).filter satisfiesCondition, n = 370775 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:8: error: Invalid field `digit`: The environment does not contain `Nat.digit`\n  n\nhas type\n  ℕ\n    (Odd (n.digit 10 0) ∨ Odd (n.digit 10 1) ∨ Odd (n.digit 10 2)) ∧",
+    "4:29: error: Invalid field `digit`: The environment does not contain `Nat.digit`\n  n\nhas type\n  ℕ\n    (Odd (n.digit 10 0) ∨ Odd (n.digit 10 1) ∨ Odd (n.digit 10 2)) ∧",
+    "4:50: error: Invalid field `digit`: The environment does not contain `Nat.digit`\n  n\nhas type\n  ℕ\n    (Odd (n.digit 10 0) ∨ Odd (n.digit 10 1) ∨ Odd (n.digit 10 2)) ∧",
+    "5:9: error: Invalid field `digit`: The environment does not contain `Nat.digit`\n  n\nhas type\n  ℕ\n    (Even (n.digit 10 0) ∨ Even (n.digit 10 1) ∨ Even (n.digit 10 2))",
+    "5:31: error: Invalid field `digit`: The environment does not contain `Nat.digit`\n  n\nhas type\n  ℕ\n    (Even (n.digit 10 0) ∨ Even (n.digit 10 1) ∨ Even (n.digit 10 2))",
+    "5:53: error: Invalid field `digit`: The environment does not contain `Nat.digit`\n  n\nhas type\n  ℕ\n    (Even (n.digit 10 0) ∨ Even (n.digit 10 1) ∨ Even (n.digit 10 2))",
+    "8:8: error: failed to synthesize\n  DecidablePred satisfiesCondition\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    ∑ n ∈ (Finset.Icc 100 999).filter satisfiesCondition, n = 370775 := by sorry"
+  ],
+  "input_tokens": 1035,
+  "output_tokens": 5267,
+  "model_seconds": 135.81,
+  "header": "import Mathlib\n\n",
+  "statement": "def satisfiesCondition (n : ℕ) : Prop :=\n  (Odd (n.digit 10 0) ∨ Odd (n.digit 10 1) ∨ Odd (n.digit 10 2)) ∧\n  (Even (n.digit 10 0) ∨ Even (n.digit 10 1) ∨ Even (n.digit 10 2))\n\ntheorem rmo_2009_4 :\n  ∑ n ∈ (Finset.Icc 100 999).filter satisfiesCondition, n = 370775",
+  "flags": [
+    "aux_defs"
+  ]
+}

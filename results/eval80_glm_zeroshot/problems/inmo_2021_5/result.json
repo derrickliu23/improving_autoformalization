@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ndef IsConvexQuadrilateral {P : Type*} [EuclideanPlane P] (A B C D : P) : Prop :=\n  A ≠ B ∧ B ≠ C ∧ C ≠ D ∧ D ≠ A ∧ A ≠ C ∧ B ≠ D ∧\n  ¬ Collinear A B C ∧ ¬ Collinear B C D ∧ ¬ Collinear C D A ∧ ¬ Collinear D A B ∧\n  Disjoint (openSegment A B) (openSegment C D) ∧\n  Disjoint (openSegment B C) (openSegment D A) ∧\n  ∃ p, p ∈ openSegment A C ∧ p ∈ openSegment B D\n\ntheorem inmo_2021_5\n    {P : Type*} [EuclideanPlane P]\n    (A B C D E : P)\n    (h_conv : IsConvexQuadrilateral A B C D)\n    (h_angle1 : ∠ A B D = Real.pi / 6)\n    (h_angle2 : ∠ B C A = 5 * Real.pi / 12)\n    (h_angle3 : ∠ A C D = 5 * Real.pi / 36)\n    (h_eq : dist C D = dist C B)\n    (h_col : Collinear C B E)\n    (h_betw : B ∈ openSegment C E)\n    (h_circ : E ∈ Circumcircle D A C)\n    (h_ne : ¬ Collinear D A C)\n    : dist C E = dist B D :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:39: error: invalid binder annotation, type is not a class instance\n  ?m.12\n\nNote: Use the command `set_option checkBinderAnnotations false` to disable the check\n    def IsConvexQuadrilateral {P : Type*} [EuclideanPlane P] (A B C D : P) : Prop :=",
+    "13:17: error: invalid binder annotation, type is not a class instance\n  ?m.24\n\nNote: Use the command `set_option checkBinderAnnotations false` to disable the check\n    {P : Type*} [EuclideanPlane P]"
+  ],
+  "input_tokens": 246,
+  "output_tokens": 21092,
+  "model_seconds": 340.86,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "def IsConvexQuadrilateral {P : Type*} [EuclideanPlane P] (A B C D : P) : Prop :=\n  A ≠ B ∧ B ≠ C ∧ C ≠ D ∧ D ≠ A ∧ A ≠ C ∧ B ≠ D ∧\n  ¬ Collinear A B C ∧ ¬ Collinear B C D ∧ ¬ Collinear C D A ∧ ¬ Collinear D A B ∧\n  Disjoint (openSegment A B) (openSegment C D) ∧\n  Disjoint (openSegment B C) (openSegment D A) ∧\n  ∃ p, p ∈ openSegment A C ∧ p ∈ openSegment B D\n\ntheorem inmo_2021_5\n    {P : Type*} [EuclideanPlane P]\n    (A B C D E : P)\n    (h_conv : IsConvexQuadrilateral A B C D)\n    (h_angle1 : ∠ A B D = Real.pi / 6)\n    (h_angle2 : ∠ B C A = 5 * Real.pi / 12)\n    (h_angle3 : ∠ A C D = 5 * Real.pi / 36)\n    (h_eq : dist C D = dist C B)\n    (h_col : Collinear C B E)\n    (h_betw : B ∈ openSegment C E)\n    (h_circ : E ∈ Circumcircle D A C)\n    (h_ne : ¬ Collinear D A C)\n    : dist C E = dist B D",
+  "flags": [
+    "aux_defs"
+  ]
+}

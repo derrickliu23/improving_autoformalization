@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.1_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- Number of 10-tuples of integers (a₁, ..., a₁₀) satisfying |a₁| ≤ 1 and the quadratic equation\n  a₁² + ... + a₁₀² - a₁a₂ - ... - a₁₀a₁ = 2. The answer is 3 * 45 * 28 = 3780. -/\ntheorem rmo_2013_1_4 :\n    Set.ncard { a : Fin 10 → ℤ | abs (a 0) ≤ 1 ∧\n      (∑ i : Fin 10, (a i)^2) - (∑ i : Fin 10, a i * a (i + 1)) = 2 } = 3780 := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 72660,
+  "output_tokens": 1531,
+  "model_seconds": 28.74,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- Number of 10-tuples of integers (a₁, ..., a₁₀) satisfying |a₁| ≤ 1 and the quadratic equation\n  a₁² + ... + a₁₀² - a₁a₂ - ... - a₁₀a₁ = 2. The answer is 3 * 45 * 28 = 3780. -/\ntheorem rmo_2013_1_4 :\n    Set.ncard { a : Fin 10 → ℤ | abs (a 0) ≤ 1 ∧\n      (∑ i : Fin 10, (a i)^2) - (∑ i : Fin 10, a i * a (i + 1)) = 2 } = 3780",
+  "flags": []
+}

@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2021_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef N := 52\n\nabbrev Position := Fin N\nabbrev Value := Fin N\n\n-- The configuration of cards is a permutation of {0, ..., 51}\nstructure CardState where\n  perm : Equiv Position Value\n\n-- Two cards are consecutive if their values differ by 1 (in integer absolute value)\ndef isConsecutive (s : CardState) (i j : Position) : Prop :=\n  Int.abs ((s.perm i).val - (s.perm j).val) = 1\n\nabbrev Question := Position × Position\n\n-- A strategy is a decision tree.\n-- It can either Guess a pair of cards, or Ask a question and branch on the answer.\ninductive Strategy where\n  | Guess (p : Position × Position) : Strategy\n  | Ask (q : Question) (yes no : Strategy) : Strategy\n\n-- The depth of a strategy is the maximum number of questions asked along any path.\ndef Strategy.depth : Strategy → ℕ\n  | .Guess _ => 0\n  | .Ask _ yes no => 1 + max yes.depth no.depth\n\n-- A strategy wins against a specific card configuration if following the\n-- logic of the questions (truthfully) leads to a correct guess.\ndef winsAgainst (s : CardState) (strat : Strategy) : Prop :=\n  match strat with\n  | .Guess p => isConsecutive s p.1 p.2\n  | .Ask q yes no =>\n      if isConsecutive s q.1 q.2 then winsAgainst s yes else winsAgainst s no\n\n-- The Detective can guarantee a win with budget k if there exists a strategy\n-- of depth at most k that wins against every possible card configuration.\ndef canWin (k : ℕ) : Prop :=\n  ∃ strat : Strategy, strat.depth ≤ k ∧ ∀ s : CardState, winsAgainst s strat\n\ntheorem inmo_2021_4 : canWin k ↔ k ≥ 50 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "14:2: error: unknown constant 'Int.abs'\n    Int.abs ((s.perm i).val - (s.perm j).val) = 1",
+    "35:6: error: failed to synthesize\n  Decidable (isConsecutive s q.1 q.2)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    if isConsecutive s q.1 q.2 then winsAgainst s yes else winsAgainst s no"
+  ],
+  "input_tokens": 296,
+  "output_tokens": 16824,
+  "model_seconds": 368.92,
+  "header": "import Mathlib\n\n",
+  "statement": "def N := 52\n\nabbrev Position := Fin N\nabbrev Value := Fin N\n\n-- The configuration of cards is a permutation of {0, ..., 51}\nstructure CardState where\n  perm : Equiv Position Value\n\n-- Two cards are consecutive if their values differ by 1 (in integer absolute value)\ndef isConsecutive (s : CardState) (i j : Position) : Prop :=\n  Int.abs ((s.perm i).val - (s.perm j).val) = 1\n\nabbrev Question := Position × Position\n\n-- A strategy is a decision tree.\n-- It can either Guess a pair of cards, or Ask a question and branch on the answer.\ninductive Strategy where\n  | Guess (p : Position × Position) : Strategy\n  | Ask (q : Question) (yes no : Strategy) : Strategy\n\n-- The depth of a strategy is the maximum number of questions asked along any path.\ndef Strategy.depth : Strategy → ℕ\n  | .Guess _ => 0\n  | .Ask _ yes no => 1 + max yes.depth no.depth\n\n-- A strategy wins against a specific card configuration if following the\n-- logic of the questions (truthfully) leads to a correct guess.\ndef winsAgainst (s : CardState) (strat : Strategy) : Prop :=\n  match strat with\n  | .Guess p => isConsecutive s p.1 p.2\n  | .Ask q yes no =>\n      if isConsecutive s q.1 q.2 then winsAgainst s yes else winsAgainst s no\n\n-- The Detective can guarantee a win with budget k if there exists a strategy\n-- of depth at most k that wins against every possible card configuration.\ndef canWin (k : ℕ) : Prop :=\n  ∃ strat : Strategy, strat.depth ≤ k ∧ ∀ s : CardState, winsAgainst s strat\n\ntheorem inmo_2021_4 : canWin k ↔ k ≥ 50",
+  "flags": [
+    "aux_defs"
+  ]
+}

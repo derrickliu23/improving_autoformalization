@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.4_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\n-- Define the problem in terms of Euclidean geometry in the plane\n-- We work in 2D Euclidean space with points A, B, C forming a triangle.\n-- H is the orthocenter of triangle ABC.\n-- P is the reflection of A over line BC.\n-- Q is the second intersection of the circumcircle of triangle ABP with line BH.\n-- R is the second intersection of the circumcircle of triangle ACP with line CH.\n-- We want to assert that H is the incenter of triangle PQR.\n\ntheorem rmo_2013_4_5 : ∀ {P Q R A B C H : Point ℝ²},\n    let triangle := EuclideanGeometry.Triangle.mk A B C;\n    let H := triangle.orthocenter;\n    let P := reflection (line BC) A;\n    let Q := (BH).meetSecond (circumcircle A B P);\n    let R := (CH).meetSecond (circumcircle A C P);\n    H = incenter P Q R := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "13:49: error: unexpected token '²'; expected '}'\n    theorem rmo_2013_4_5 : ∀ {P Q R A B C H : Point ℝ²},"
+  ],
+  "input_tokens": 263,
+  "output_tokens": 231,
+  "model_seconds": 3.68,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n-- Define the problem in terms of Euclidean geometry in the plane\n-- We work in 2D Euclidean space with points A, B, C forming a triangle.\n-- H is the orthocenter of triangle ABC.\n-- P is the reflection of A over line BC.\n-- Q is the second intersection of the circumcircle of triangle ABP with line BH.\n-- R is the second intersection of the circumcircle of triangle ACP with line CH.\n-- We want to assert that H is the incenter of triangle PQR.\n\n",
+  "statement": "theorem rmo_2013_4_5 : ∀ {P Q R A B C H : Point ℝ²},\n    let triangle := EuclideanGeometry.Triangle.mk A B C;\n    let H := triangle.orthocenter;\n    let P := reflection (line BC) A;\n    let Q := (BH).meetSecond (circumcircle A B P);\n    let R := (CH).meetSecond (circumcircle A C P);\n    H = incenter P Q R",
+  "flags": []
+}

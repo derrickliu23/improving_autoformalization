@@ -1,0 +1,14 @@
+{
+  "problem_id": "inmo_2011_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": null,
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "no ```lean code block found in the reply"
+  ],
+  "input_tokens": 254,
+  "output_tokens": 32000,
+  "model_seconds": 581.1
+}

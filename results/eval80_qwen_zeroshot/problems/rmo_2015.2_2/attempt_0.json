@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2015.2_2:\nLet \\( P(x) = x^2 + ax + b \\) be a quadratic polynomial with real coefficients. Suppose there are real numbers \\( s \\neq t \\) such that \\( P(s) = t \\) and \\( P(t) = s \\). Prove that \\( b - st \\) is a root of the equation \\( x^2 + ax + b - st = 0 \\).\n",
+  "reply": "```lean\nimport Mathlib\n\ntheorem rmo_2015_2_2 : ∀ (a b s t : ℝ) (hst : s ≠ t)\n    (P : ℝ → ℝ) (hP : ∀ x, P x = x^2 + a*x + b)\n    (hPs : P s = t) (hPt : P t = s),\n    (b - s*t)^2 + a*(b - s*t) + b - s*t = 0 := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem rmo_2015_2_2 : ∀ (a b s t : ℝ) (hst : s ≠ t)\n    (P : ℝ → ℝ) (hP : ∀ x, P x = x^2 + a*x + b)\n    (hPs : P s = t) (hPt : P t = s),\n    (b - s*t)^2 + a*(b - s*t) + b - s*t = 0 := by sorry",
+  "errors": [],
+  "input_tokens": 279,
+  "output_tokens": 113,
+  "stop_reason": "end_turn",
+  "model_seconds": 2.163718791969586,
+  "validate_seconds": 0.046260250033810735,
+  "problem_id": "rmo_2015.2_2"
+}

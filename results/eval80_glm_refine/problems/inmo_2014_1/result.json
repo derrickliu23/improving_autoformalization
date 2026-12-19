@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2014_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2014_1 (A B C D : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hD : Sbtw ℝ B D C)\n    (hsum : dist A B + dist B D = dist A C + dist C D)\n    (hcyc : Cospherical ({B, C, Finset.univ.centroid ℝ ![A, B, D], Finset.univ.centroid ℝ ![A, C, D]} : Set P)) :\n    dist A B = dist A C := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19241,
+  "output_tokens": 7601,
+  "model_seconds": 148.65,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2014_1 (A B C D : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hD : Sbtw ℝ B D C)\n    (hsum : dist A B + dist B D = dist A C + dist C D)\n    (hcyc : Cospherical ({B, C, Finset.univ.centroid ℝ ![A, B, D], Finset.univ.centroid ℝ ![A, C, D]} : Set P)) :\n    dist A B = dist A C",
+  "flags": [
+    "aux_defs"
+  ]
+}

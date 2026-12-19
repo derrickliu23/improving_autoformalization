@@ -1,0 +1,23 @@
+{
+  "problem_id": "rmo_2013.2_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\n/-- Represents the number of ways to partition the set {1, 2, ..., n} into two subsets with equal sum. -/\ndef T (n : ℕ) : ℕ :=\n  Nat.card { s : Finset (Finset.range (n + 1)) // s.sum id = (Finset.range (n + 1)).sum id / 2 ∧ s ∪ (Finset.range (n + 1) \\ s) = Finset.range (n + 1) ∧ s ∩ (Finset.range (n + 1) \\ s) = ∅ }\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:50: error: failed to synthesize\n  AddCommMonoid { x // x ∈ Finset.range (n + 1) }\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    Nat.card { s : Finset (Finset.range (n + 1)) // s.sum id = (Finset.range (n + 1)).sum id / 2 ∧ s ∪ (Finset.range (n + 1) \\ s) = Finset.range (n + 1) ∧ s ∩ (Finset.range (n + 1) \\ s) = ∅ }",
+    "5:102: error: Application type mismatch: In the application\n  sdiff (Finset.range (n + 1))\nthe argument\n  Finset.range (n + 1)\nhas type\n  Finset ℕ : Type\nbut is expected to have type\n  Finset { x // x ∈ Finset.range (n + 1) } : Type\n    Nat.card { s : Finset (Finset.range (n + 1)) // s.sum id = (Finset.range (n + 1)).sum id / 2 ∧ s ∪ (Finset.range (n + 1) \\ s) = Finset.range (n + 1) ∧ s ∩ (Finset.range (n + 1) \\ s) = ∅ }",
+    "5:130: error: type mismatch\n  Finset.range (n + 1)\nhas type\n  Finset ℕ : Type\nbut is expected to have type\n  Finset { x // x ∈ Finset.range (n + 1) } : Type\n    Nat.card { s : Finset (Finset.range (n + 1)) // s.sum id = (Finset.range (n + 1)).sum id / 2 ∧ s ∪ (Finset.range (n + 1) \\ s) = Finset.range (n + 1) ∧ s ∩ (Finset.range (n + 1) \\ s) = ∅ }",
+    "5:158: error: Application type mismatch: In the application\n  sdiff (Finset.range (n + 1))\nthe argument\n  Finset.range (n + 1)\nhas type\n  Finset ℕ : Type\nbut is expected to have type\n  Finset { x // x ∈ Finset.range (n + 1) } : Type\n    Nat.card { s : Finset (Finset.range (n + 1)) // s.sum id = (Finset.range (n + 1)).sum id / 2 ∧ s ∪ (Finset.range (n + 1) \\ s) = Finset.range (n + 1) ∧ s ∩ (Finset.range (n + 1) \\ s) = ∅ }",
+    "4:4: error: failed to compile definition, compiler IR check failed at 'T._closed_0'. Error: depends on declaration 'Nat.card', which has no executable code; consider marking definition as 'noncomputable'\n    def T (n : ℕ) : ℕ :="
+  ],
+  "input_tokens": 272,
+  "output_tokens": 159,
+  "model_seconds": 2.7,
+  "header": "import Mathlib\n\n",
+  "statement": "/-- Represents the number of ways to partition the set {1, 2, ..., n} into two subsets with equal sum. -/\ndef T (n : ℕ) : ℕ :=\n  Nat.card { s : Finset (Finset.range (n + 1)) // s.sum id = (Finset.range (n + 1)).sum id / 2 ∧ s ∪ (Finset.range (n + 1) \\ s) = Finset.range (n + 1) ∧ s ∩ (Finset.range (n + 1) \\ s) = ∅ }\n\ntheorem rmo_2013_2_6 : T 100 > T 99",
+  "flags": [
+    "aux_defs"
+  ]
+}

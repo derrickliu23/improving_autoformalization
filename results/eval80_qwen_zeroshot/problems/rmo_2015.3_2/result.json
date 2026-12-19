@@ -1,0 +1,21 @@
+{
+  "problem_id": "rmo_2015.3_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2015_3_2 : ∀ (a b : ℝ) (P : ℝ → ℝ) (hP : ∀ x, P x = x^2 + a*x + b),\n    (∃ d : ℤ, (P (-1))^2 ∈ ℤ ∧ (P 0)^2 ∈ ℤ ∧ (P 1)^2 ∈ ℤ ∧\n      ((P 0)^2 - (P (-1))^2 = d ∧ (P 1)^2 - (P 0)^2 = d)) →\n    a ∈ ℤ ∧ b ∈ ℤ :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:14: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (∃ d : ℤ, (P (-1))^2 ∈ ℤ ∧ (P 0)^2 ∈ ℤ ∧ (P 1)^2 ∈ ℤ ∧",
+    "4:31: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (∃ d : ℤ, (P (-1))^2 ∈ ℤ ∧ (P 0)^2 ∈ ℤ ∧ (P 1)^2 ∈ ℤ ∧",
+    "4:45: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (∃ d : ℤ, (P (-1))^2 ∈ ℤ ∧ (P 0)^2 ∈ ℤ ∧ (P 1)^2 ∈ ℤ ∧",
+    "6:4: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    a ∈ ℤ ∧ b ∈ ℤ :=",
+    "6:12: error: failed to synthesize\n  Membership ℝ Type\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    a ∈ ℤ ∧ b ∈ ℤ :="
+  ],
+  "input_tokens": 255,
+  "output_tokens": 143,
+  "model_seconds": 2.62,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_3_2 : ∀ (a b : ℝ) (P : ℝ → ℝ) (hP : ∀ x, P x = x^2 + a*x + b),\n    (∃ d : ℤ, (P (-1))^2 ∈ ℤ ∧ (P 0)^2 ∈ ℤ ∧ (P 1)^2 ∈ ℤ ∧\n      ((P 0)^2 - (P (-1))^2 = d ∧ (P 1)^2 - (P 0)^2 = d)) →\n    a ∈ ℤ ∧ b ∈ ℤ",
+  "flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.4_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_4_5 [Fact (Module.finrank ℝ V = 2)] (A B C H Ap Q R : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P))\n    (hAp_mid : midpoint ℝ A Ap ∈ line[ℝ, B, C])\n    (hAp_perp : inner ℝ (Ap -ᵥ A) (C -ᵥ B) = 0)\n    (hABAp : AffineIndependent ℝ ![A, B, Ap])\n    (hACAp : AffineIndependent ℝ ![A, C, Ap])\n    (hQ : Q ∈ (⟨![A, B, Ap], hABAp⟩ : Affine.Triangle ℝ P).circumsphere ∧\n           Q ∈ line[ℝ, B, H] ∧ Q ≠ B)\n    (hR : R ∈ (⟨![A, C, Ap], hACAp⟩ : Affine.Triangle ℝ P).circumsphere ∧\n           R ∈ line[ℝ, C, H] ∧ R ≠ C)\n    (hPQR : AffineIndependent ℝ ![Ap, Q, R]) :\n    H = (⟨![Ap, Q, R], hPQR⟩ : Affine.Triangle ℝ P).incenter := by\n  sorry",
+  "compiled": true,
+  "rounds": 4,
+  "errors": [],
+  "input_tokens": 103886,
+  "output_tokens": 3757,
+  "model_seconds": 57.99,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_4_5 [Fact (Module.finrank ℝ V = 2)] (A B C H Ap Q R : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P))\n    (hAp_mid : midpoint ℝ A Ap ∈ line[ℝ, B, C])\n    (hAp_perp : inner ℝ (Ap -ᵥ A) (C -ᵥ B) = 0)\n    (hABAp : AffineIndependent ℝ ![A, B, Ap])\n    (hACAp : AffineIndependent ℝ ![A, C, Ap])\n    (hQ : Q ∈ (⟨![A, B, Ap], hABAp⟩ : Affine.Triangle ℝ P).circumsphere ∧\n           Q ∈ line[ℝ, B, H] ∧ Q ≠ B)\n    (hR : R ∈ (⟨![A, C, Ap], hACAp⟩ : Affine.Triangle ℝ P).circumsphere ∧\n           R ∈ line[ℝ, C, H] ∧ R ≠ C)\n    (hPQR : AffineIndependent ℝ ![Ap, Q, R]) :\n    H = (⟨![Ap, Q, R], hPQR⟩ : Affine.Triangle ℝ P).incenter",
+  "flags": [
+    "aux_defs"
+  ]
+}

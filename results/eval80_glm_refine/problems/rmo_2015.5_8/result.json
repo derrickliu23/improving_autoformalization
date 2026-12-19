@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.5_8",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen scoped Nat Finset\n\ntheorem rmo_2015_5_8 (a b c d : ℕ)\n    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)\n    (hdiv1 : a ∣ b + c + d) (hdiv2 : b ∣ a + c + d) (hdiv3 : c ∣ a + b + d) (hdiv4 : d ∣ a + b + c)\n    (hconv1 : a < b + c + d) (hconv2 : b < a + c + d) (hconv3 : c < a + b + d) (hconv4 : d < a + b + c) :\n    a = b ∨ a = c ∨ a = d ∨ b = c ∨ b = d ∨ c = d := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19970,
+  "output_tokens": 11600,
+  "model_seconds": 233.18,
+  "header": "import Mathlib\n\nopen scoped Nat Finset\n\n",
+  "statement": "theorem rmo_2015_5_8 (a b c d : ℕ)\n    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)\n    (hdiv1 : a ∣ b + c + d) (hdiv2 : b ∣ a + c + d) (hdiv3 : c ∣ a + b + d) (hdiv4 : d ∣ a + b + c)\n    (hconv1 : a < b + c + d) (hconv2 : b < a + c + d) (hconv3 : c < a + b + d) (hconv4 : d < a + b + c) :\n    a = b ∨ a = c ∨ a = d ∨ b = c ∨ b = d ∨ c = d",
+  "flags": []
+}

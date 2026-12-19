@@ -1,0 +1,16 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2006_4:\nSome 46 squares are randomly chosen from a 9 x 9 chess board and are coloured red. Show that there exists a 2 x 2 block of 4 squares of which at least three are coloured red.\n",
+  "reply": "```lean\nimport Mathlib\n\nopen Finset\nopen Fin\n\ndef block (r : Fin 8) (c : Fin 8) : Finset (Fin 9 × Fin 9) :=\n  let r9 : Fin 9 := Fin.castSucc r\n  let c9 : Fin 9 := Fin.castSucc c\n  let r_succ : Fin 9 := Fin.succ r9\n  let c_succ : Fin 9 := Fin.succ c9\n  {(r9, c9), (r9, c_succ), (r_succ, c9), (r_succ, c_succ)}\n\ntheorem inmo_2006_4 (red : Finset (Fin 9 × Fin 9)) (h : red.card = 46) : \n    ∃ (r : Fin 8) (c : Fin 8), (block r c ∩ red).card ≥ 3 := by\n  sorry\n```",
+  "code": "import Mathlib\n\nopen Finset\nopen Fin\n\ndef block (r : Fin 8) (c : Fin 8) : Finset (Fin 9 × Fin 9) :=\n  let r9 : Fin 9 := Fin.castSucc r\n  let c9 : Fin 9 := Fin.castSucc c\n  let r_succ : Fin 9 := Fin.succ r9\n  let c_succ : Fin 9 := Fin.succ c9\n  {(r9, c9), (r9, c_succ), (r_succ, c9), (r_succ, c_succ)}\n\ntheorem inmo_2006_4 (red : Finset (Fin 9 × Fin 9)) (h : red.card = 46) : \n    ∃ (r : Fin 8) (c : Fin 8), (block r c ∩ red).card ≥ 3 := by\n  sorry",
+  "errors": [
+    "9:33: error: Application type mismatch: In the application\n  r9.succ\nthe argument\n  r9\nhas type\n  Fin 9 : Type\nbut is expected to have type\n  Fin 8 : Type\n    let r_succ : Fin 9 := Fin.succ r9",
+    "10:33: error: Application type mismatch: In the application\n  c9.succ\nthe argument\n  c9\nhas type\n  Fin 9 : Type\nbut is expected to have type\n  Fin 8 : Type\n    let c_succ : Fin 9 := Fin.succ c9"
+  ],
+  "input_tokens": 231,
+  "output_tokens": 5815,
+  "stop_reason": "end_turn",
+  "model_seconds": 143.3180089169764,
+  "validate_seconds": 0.07934529101476073,
+  "problem_id": "inmo_2006_4"
+}

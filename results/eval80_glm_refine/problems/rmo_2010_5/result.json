@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2010_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2010_5 (A B C E F M : P) (h : AffineIndependent ℝ ![A, B, C])\n    (hA : ∠ B A C = π / 3)\n    (hE : Wbtw ℝ A E C) (hF : Wbtw ℝ A F B)\n    (hbisB : ∠ A B E = ∠ E B C)\n    (hbisC : ∠ A C F = ∠ F C B)\n    (hM : midpoint ℝ A M ∈ line[ℝ, E, F] ∧ inner ℝ (M -ᵥ A) (F -ᵥ E) = 0) :\n    M ∈ line[ℝ, B, C] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19250,
+  "output_tokens": 7235,
+  "model_seconds": 137.52,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2010_5 (A B C E F M : P) (h : AffineIndependent ℝ ![A, B, C])\n    (hA : ∠ B A C = π / 3)\n    (hE : Wbtw ℝ A E C) (hF : Wbtw ℝ A F B)\n    (hbisB : ∠ A B E = ∠ E B C)\n    (hbisC : ∠ A C F = ∠ F C B)\n    (hM : midpoint ℝ A M ∈ line[ℝ, E, F] ∧ inner ℝ (M -ᵥ A) (F -ᵥ E) = 0) :\n    M ∈ line[ℝ, B, C]",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2006_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\nopen Fin\n\ndef board : Finset (Fin 9 × Fin 9) := Finset.univ\n\n-- A 2x2 block with top-left corner at (i,j) where i,j ∈ Fin 8\ndef block (i : Fin 8) (j : Fin 8) : Finset (Fin 9 × Fin 9) :=\n  {(i.castSucc, j.castSucc), (i.castSucc, j.succ), (i.succ, j.castSucc), (i.succ, j.succ)}\n\ntheorem inmo_2006_4 : ∀ (R : Finset (Fin 9 × Fin 9)), #R = 46 → ∃ (i : Fin 8) (j : Fin 8), #(block i j ∩ R) ≥ 3 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24154,
+  "output_tokens": 3574,
+  "model_seconds": 104.39,
+  "header": "import Mathlib\n\nopen Finset\nopen Fin\n\n",
+  "statement": "def board : Finset (Fin 9 × Fin 9) := Finset.univ\n\n-- A 2x2 block with top-left corner at (i,j) where i,j ∈ Fin 8\ndef block (i : Fin 8) (j : Fin 8) : Finset (Fin 9 × Fin 9) :=\n  {(i.castSucc, j.castSucc), (i.castSucc, j.succ), (i.succ, j.castSucc), (i.succ, j.succ)}\n\ntheorem inmo_2006_4 : ∀ (R : Finset (Fin 9 × Fin 9)), #R = 46 → ∃ (i : Fin 8) (j : Fin 8), #(block i j ∩ R) ≥ 3",
+  "flags": [
+    "aux_defs"
+  ]
+}

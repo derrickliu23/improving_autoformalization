@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2012.3_2:\nLet a, b, c be positive integers such that a divides b⁵, b divides c⁵ and c divides a⁵. Prove that abc divides (a + b + c)³¹.\n",
+  "reply": "```lean\nimport Mathlib\n\ntheorem rmo_2012_3_2 (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h1 : a ∣ b^5) (h2 : b ∣ c^5) (h3 : c ∣ a^5) :\n    a * b * c ∣ (a + b + c)^31 := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem rmo_2012_3_2 (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h1 : a ∣ b^5) (h2 : b ∣ c^5) (h3 : c ∣ a^5) :\n    a * b * c ∣ (a + b + c)^31 := by sorry",
+  "errors": [],
+  "input_tokens": 233,
+  "output_tokens": 3607,
+  "stop_reason": "end_turn",
+  "model_seconds": 77.84960275003687,
+  "validate_seconds": 0.03275054198456928,
+  "problem_id": "rmo_2012.3_2"
+}

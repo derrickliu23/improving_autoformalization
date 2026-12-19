@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen scoped Finset\n\ntheorem inmo_2001_4 :\n    (∀ f : Fin 9 → ℤ,\n      ∃ s t : Finset (Fin 9),\n        Disjoint s t ∧ s.card = 2 ∧ t.card = 2 ∧\n        (∑ i ∈ s, (f i : ZMod 20)) = ∑ i ∈ t, (f i : ZMod 20)) ∧\n    (∃ f : Fin 8 → ℤ,\n      ∀ s t : Finset (Fin 8),\n        Disjoint s t → s.card = 2 → t.card = 2 →\n        (∑ i ∈ s, (f i : ZMod 20)) ≠ ∑ i ∈ t, (f i : ZMod 20)) :=\n  by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19982,
+  "output_tokens": 16964,
+  "model_seconds": 309.08,
+  "header": "import Mathlib\n\nopen scoped Finset\n\n",
+  "statement": "theorem inmo_2001_4 :\n    (∀ f : Fin 9 → ℤ,\n      ∃ s t : Finset (Fin 9),\n        Disjoint s t ∧ s.card = 2 ∧ t.card = 2 ∧\n        (∑ i ∈ s, (f i : ZMod 20)) = ∑ i ∈ t, (f i : ZMod 20)) ∧\n    (∃ f : Fin 8 → ℤ,\n      ∀ s t : Finset (Fin 8),\n        Disjoint s t → s.card = 2 → t.card = 2 →\n        (∑ i ∈ s, (f i : ZMod 20)) ≠ ∑ i ∈ t, (f i : ZMod 20))",
+  "flags": []
+}

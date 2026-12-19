@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.2_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\nopen BigOperators\n\ntheorem rmo_2013_2_5 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (hpos : ∀ i, a i > 0) :\n    let p := ∑ i : Fin n, a i in (∀ i, a i < p - a i) → ∑ i : Fin n, a i / (p - a i) < 2 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "7:30: error: expected ';' or line break\n    let p := ∑ i : Fin n, a i in (∀ i, a i < p - a i) → ∑ i : Fin n, a i / (p - a i) < 2 := by"
+  ],
+  "input_tokens": 298,
+  "output_tokens": 3768,
+  "model_seconds": 104.61,
+  "header": "import Mathlib\n\nopen Finset\nopen BigOperators\n\n",
+  "statement": "theorem rmo_2013_2_5 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ) (hpos : ∀ i, a i > 0) :\n    let p := ∑ i : Fin n, a i in (∀ i, a i < p - a i) → ∑ i : Fin n, a i / (p - a i) < 2",
+  "flags": []
+}

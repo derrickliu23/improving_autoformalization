@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2000_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ndef f (n : ℕ) : ℕ :=\n  (filter (fun p : ℕ × ℕ × ℕ =>\n    let (a, b, c) := p\n    0 < a ∧ a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c)\n    (product (range (n + 1)) (product (range (n + 1)) (range (n + 1))))).card\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:5: error: unknown identifier 'product'\n    (product (range (n + 1)) (product (range (n + 1)) (range (n + 1))))).card"
+  ],
+  "input_tokens": 274,
+  "output_tokens": 7874,
+  "model_seconds": 144.05,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def f (n : ℕ) : ℕ :=\n  (filter (fun p : ℕ × ℕ × ℕ =>\n    let (a, b, c) := p\n    0 < a ∧ a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c)\n    (product (range (n + 1)) (product (range (n + 1)) (range (n + 1))))).card\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997",
+  "flags": [
+    "aux_defs"
+  ]
+}

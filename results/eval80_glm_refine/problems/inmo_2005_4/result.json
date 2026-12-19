@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- Digits of a natural number from most significant to least significant. -/\ndef digitsMSF (n : ℕ) : List ℕ := (Nat.digits 10 n).reverse\n\n/-- A number has non-increasing digits iff each digit from left to right\n    is at least as large as the next digit. -/\ndef nonincreasingDigits (n : ℕ) : Prop :=\n  (digitsMSF n).Sorted (· ≥ ·)\n\nopen Classical in\n/-- The 2005-th number (1-indexed) in the sequence of all 6-digit numbers\n    with non-increasing digits, sorted in increasing order, is 864110. -/\ntheorem inmo_2005_4 :\n    let S : Finset ℕ := (Icc 100000 999999).filter nonincreasingDigits\n    (Finset.sort (· ≤ ·) S).get ⟨2004, by sorry⟩ = 864110 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 48817,
+  "output_tokens": 11910,
+  "model_seconds": 251.34,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- Digits of a natural number from most significant to least significant. -/\ndef digitsMSF (n : ℕ) : List ℕ := (Nat.digits 10 n).reverse\n\n/-- A number has non-increasing digits iff each digit from left to right\n    is at least as large as the next digit. -/\ndef nonincreasingDigits (n : ℕ) : Prop :=\n  (digitsMSF n).Sorted (· ≥ ·)\n\nopen Classical in\n/-- The 2005-th number (1-indexed) in the sequence of all 6-digit numbers\n    with non-increasing digits, sorted in increasing order, is 864110. -/\ntheorem inmo_2005_4 :\n    let S : Finset ℕ := (Icc 100000 999999).filter nonincreasingDigits\n    (Finset.sort (· ≤ ·) S).get ⟨2004, by sorry⟩ = 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

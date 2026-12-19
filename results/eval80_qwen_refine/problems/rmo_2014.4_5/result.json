@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.4_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2014_4_5 (A B C : P)\n    (hTriangle : AffineIndependent ℝ ![A, B, C])\n    (hAcute : ∠ B A C < π / 2 ∧ ∠ A B C < π / 2 ∧ ∠ A C B < π / 2)\n    (I : P) (hI : I = (⟨![A, B, C], hTriangle⟩ : Affine.Triangle ℝ P).incenter)\n    (D : P) (hD : D = (⟨![A, B, C], hTriangle⟩ : Affine.Triangle ℝ P).touchpoint ∅ 0)\n    (hABD : AffineIndependent ℝ ![A, B, D])\n    (E : P) (hE : E = (⟨![A, B, D], hABD⟩ : Affine.Triangle ℝ P).touchpoint ∅ 2)\n    (hACD : AffineIndependent ℝ ![A, C, D])\n    (F : P) (hF : F = (⟨![A, C, D], hACD⟩ : Affine.Triangle ℝ P).touchpoint ∅ 0) :\n    Cospherical ({B, E, I, F} : Set P) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 39190,
+  "output_tokens": 2102,
+  "model_seconds": 37.33,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2014_4_5 (A B C : P)\n    (hTriangle : AffineIndependent ℝ ![A, B, C])\n    (hAcute : ∠ B A C < π / 2 ∧ ∠ A B C < π / 2 ∧ ∠ A C B < π / 2)\n    (I : P) (hI : I = (⟨![A, B, C], hTriangle⟩ : Affine.Triangle ℝ P).incenter)\n    (D : P) (hD : D = (⟨![A, B, C], hTriangle⟩ : Affine.Triangle ℝ P).touchpoint ∅ 0)\n    (hABD : AffineIndependent ℝ ![A, B, D])\n    (E : P) (hE : E = (⟨![A, B, D], hABD⟩ : Affine.Triangle ℝ P).touchpoint ∅ 2)\n    (hACD : AffineIndependent ℝ ![A, C, D])\n    (F : P) (hF : F = (⟨![A, C, D], hACD⟩ : Affine.Triangle ℝ P).touchpoint ∅ 0) :\n    Cospherical ({B, E, I, F} : Set P)",
+  "flags": [
+    "aux_defs"
+  ]
+}

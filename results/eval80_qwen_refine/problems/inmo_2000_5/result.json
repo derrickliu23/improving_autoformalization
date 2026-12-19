@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2000_5 (a b c : ℝ) (h₀ : 1 ≥ a) (h₁ : a ≥ b) (h₂ : b ≥ c) (h₃ : c ≥ 0)\n    (z : ℂ) (hz : aeval z (X^3 + C a * X^2 + C b * X + C c : ℝ[X]) = 0) :\n    ‖z‖ ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 35536,
+  "output_tokens": 397,
+  "model_seconds": 10.35,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2000_5 (a b c : ℝ) (h₀ : 1 ≥ a) (h₁ : a ≥ b) (h₂ : b ≥ c) (h₃ : c ≥ 0)\n    (z : ℂ) (hz : aeval z (X^3 + C a * X^2 + C b * X + C c : ℝ[X]) = 0) :\n    ‖z‖ ≤ 1",
+  "flags": []
+}

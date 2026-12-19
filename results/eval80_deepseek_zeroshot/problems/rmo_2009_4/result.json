@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\nopen Finset\n\ndef isOdd (d : ℕ) : Bool := d % 2 == 1\ndef isEven (d : ℕ) : Bool := d % 2 == 0\n\ndef allDigitsOdd (n : ℕ) : Bool := (Nat.digits 10 n).all isOdd\ndef allDigitsEven (n : ℕ) : Bool := (Nat.digits 10 n).all isEven\n\ntheorem rmo_2009_4 :\n    let S : Finset ℕ := Finset.Icc 100 999\n    let O := S.filter allDigitsOdd\n    let E := S.filter allDigitsEven in\n    S.sum id - O.sum id - E.sum id = 370775 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "15:36: error: expected ';' or line break\n    let E := S.filter allDigitsEven in"
+  ],
+  "input_tokens": 1002,
+  "output_tokens": 6159,
+  "model_seconds": 215.48,
+  "header": "import Mathlib\n\nopen Nat\nopen Finset\n\n",
+  "statement": "def isOdd (d : ℕ) : Bool := d % 2 == 1\ndef isEven (d : ℕ) : Bool := d % 2 == 0\n\ndef allDigitsOdd (n : ℕ) : Bool := (Nat.digits 10 n).all isOdd\ndef allDigitsEven (n : ℕ) : Bool := (Nat.digits 10 n).all isEven\n\ntheorem rmo_2009_4 :\n    let S : Finset ℕ := Finset.Icc 100 999\n    let O := S.filter allDigitsOdd\n    let E := S.filter allDigitsEven in\n    S.sum id - O.sum id - E.sum id = 370775",
+  "flags": [
+    "aux_defs"
+  ]
+}

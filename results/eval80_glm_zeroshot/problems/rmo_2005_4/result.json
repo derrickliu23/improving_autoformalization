@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ndef hasBlock15 (n : ℕ) : Prop :=\n  ∃ k : ℕ, (n / 10^k) % 10 = 5 ∧ (n / 10^(k+1)) % 10 = 1\n\ntheorem rmo_2005_4 :\n    (filter (fun n => 15 ∣ n ∧ hasBlock15 n) (Ico 10000 100000)).card = 479 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:5: error: failed to synthesize\n  DecidablePred fun n => 15 ∣ n ∧ hasBlock15 n\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (filter (fun n => 15 ∣ n ∧ hasBlock15 n) (Ico 10000 100000)).card = 479 := by sorry"
+  ],
+  "input_tokens": 1097,
+  "output_tokens": 8921,
+  "model_seconds": 169.31,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def hasBlock15 (n : ℕ) : Prop :=\n  ∃ k : ℕ, (n / 10^k) % 10 = 5 ∧ (n / 10^(k+1)) % 10 = 1\n\ntheorem rmo_2005_4 :\n    (filter (fun n => 15 ∣ n ∧ hasBlock15 n) (Ico 10000 100000)).card = 479",
+  "flags": [
+    "aux_defs"
+  ]
+}

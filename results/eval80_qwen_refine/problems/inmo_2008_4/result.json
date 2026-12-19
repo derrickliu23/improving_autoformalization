@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n-- Define the embedding of integers into reals\ndef integerSet : Set ℝ := Set.range (Int.cast : ℤ → ℝ)\n\ntheorem inmo_2008_4 :\n    ∃ (A B C : EuclideanSpace ℝ (Fin 2))\n        (color : EuclideanSpace ℝ (Fin 2) → Option (Fin 3)),\n      -- A, B, C have integer coordinates\n      (A 0 ∈ integerSet ∧ A 1 ∈ integerSet) ∧\n      (B 0 ∈ integerSet ∧ B 1 ∈ integerSet) ∧\n      (C 0 ∈ integerSet ∧ C 1 ∈ integerSet) ∧\n      -- The coloring uses all three colors somewhere\n      (∃ P, color P = some 0) ∧\n      (∃ Q, color Q = some 1) ∧\n      (∃ R, color R = some 2) ∧\n      -- Given colorings\n      color (WithLp.toLp 2 ![0, 0]) = some 0 ∧ -- (0,0) is red\n      color (WithLp.toLp 2 ![0, 1]) = some 1 ∧ -- (0,1) is blue\n      -- A, B, C have distinct colors\n      color A = some 0 ∧\n      color B = some 1 ∧\n      color C = some 2 ∧\n      -- Triangle ABC is right-angled\n      (∠ A B C = π / 2 ∨ ∠ B A C = π / 2 ∨ ∠ B C A = π / 2) := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 59973,
+  "output_tokens": 1957,
+  "model_seconds": 33.51,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n-- Define the embedding of integers into reals\n",
+  "statement": "def integerSet : Set ℝ := Set.range (Int.cast : ℤ → ℝ)\n\ntheorem inmo_2008_4 :\n    ∃ (A B C : EuclideanSpace ℝ (Fin 2))\n        (color : EuclideanSpace ℝ (Fin 2) → Option (Fin 3)),\n      -- A, B, C have integer coordinates\n      (A 0 ∈ integerSet ∧ A 1 ∈ integerSet) ∧\n      (B 0 ∈ integerSet ∧ B 1 ∈ integerSet) ∧\n      (C 0 ∈ integerSet ∧ C 1 ∈ integerSet) ∧\n      -- The coloring uses all three colors somewhere\n      (∃ P, color P = some 0) ∧\n      (∃ Q, color Q = some 1) ∧\n      (∃ R, color R = some 2) ∧\n      -- Given colorings\n      color (WithLp.toLp 2 ![0, 0]) = some 0 ∧ -- (0,0) is red\n      color (WithLp.toLp 2 ![0, 1]) = some 1 ∧ -- (0,1) is blue\n      -- A, B, C have distinct colors\n      color A = some 0 ∧\n      color B = some 1 ∧\n      color C = some 2 ∧\n      -- Triangle ABC is right-angled\n      (∠ A B C = π / 2 ∨ ∠ B A C = π / 2 ∨ ∠ B C A = π / 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

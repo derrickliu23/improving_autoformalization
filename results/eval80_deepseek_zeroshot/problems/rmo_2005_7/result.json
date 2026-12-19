@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2005_7",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2005_7 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (h : a + b + c = 1) :\n    min (a^3 + a^2 * b * c) (min (b^3 + a * b^2 * c) (c^3 + a * b * c^2)) ≤ 1/16 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 253,
+  "output_tokens": 3211,
+  "model_seconds": 81.31,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem rmo_2005_7 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (h : a + b + c = 1) :\n    min (a^3 + a^2 * b * c) (min (b^3 + a * b^2 * c) (c^3 + a * b * c^2)) ≤ 1/16",
+  "flags": []
+}

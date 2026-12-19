@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2011_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2011_2 :\n  ∀ f : Fin 2011 → Fin 2011, Bijective f →\n    ∃ j k : Fin 2011, j < k ∧ |((f j : ℤ) - j)| = |((f k : ℤ) - k)| := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:29: error: Function expected at\n  Bijective\nbut this term has type\n  ?m.23\n\nNote: Expected a function because this term is being applied to the argument\n  f\n    ∀ f : Fin 2011 → Fin 2011, Bijective f →"
+  ],
+  "input_tokens": 293,
+  "output_tokens": 7808,
+  "model_seconds": 123.12,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2011_2 :\n  ∀ f : Fin 2011 → Fin 2011, Bijective f →\n    ∃ j k : Fin 2011, j < k ∧ |((f j : ℤ) - j)| = |((f k : ℤ) - k)|",
+  "flags": []
+}

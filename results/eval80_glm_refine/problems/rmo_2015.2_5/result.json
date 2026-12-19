@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2015.2_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2015_2_5 [Fact (Module.finrank ℝ V = 2)]\n    (Γ Sigma : Sphere P) (A B C D E : P)\n    (hAΓ : A ∈ Γ) (hBΓ : B ∈ Γ)\n    (hASigma : A ∈ Sigma) (hBSigma : B ∈ Sigma)\n    (hO : Sigma.center ∈ Γ)\n    (hC : C ∈ Γ) (hD : D ∈ Sigma)\n    (hcoll : Collinear ℝ ({C, B, D} : Set P))\n    (hE : E ∈ Sigma)\n    (hneAB : A ≠ B) (hneAC : A ≠ C) (hneCB : C ≠ B) (hneDB : D ≠ B) (hneDE : D ≠ E)\n    (hpar : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 39055,
+  "output_tokens": 11541,
+  "model_seconds": 202.68,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2015_2_5 [Fact (Module.finrank ℝ V = 2)]\n    (Γ Sigma : Sphere P) (A B C D E : P)\n    (hAΓ : A ∈ Γ) (hBΓ : B ∈ Γ)\n    (hASigma : A ∈ Sigma) (hBSigma : B ∈ Sigma)\n    (hO : Sigma.center ∈ Γ)\n    (hC : C ∈ Γ) (hD : D ∈ Sigma)\n    (hcoll : Collinear ℝ ({C, B, D} : Set P))\n    (hE : E ∈ Sigma)\n    (hneAB : A ≠ B) (hneAC : A ≠ C) (hneCB : C ≠ B) (hneDB : D ≠ B) (hneDE : D ≠ E)\n    (hpar : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B",
+  "flags": [
+    "aux_defs"
+  ]
+}

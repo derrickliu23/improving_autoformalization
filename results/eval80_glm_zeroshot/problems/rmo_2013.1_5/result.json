@@ -1,0 +1,18 @@
+{
+  "problem_id": "rmo_2013.1_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib.Geometry.Euclidean.Basic\nimport Mathlib.Data.Real.Pi\n\ntheorem rmo_2013_1_5 {P : Type*} [InnerProductSpace ℝ P]\n    (A B C D E : P)\n    (hne1 : A ≠ B) (hne2 : A ≠ C) (hne3 : B ≠ C)\n    (hABAC : dist A B = dist A C)\n    (hright : ∠ B A C = π/2)\n    (hD : D ∈ segment ℝ B C)\n    (hE : E ∈ segment ℝ B C)\n    (hratio : ∃ k : ℝ, 0 < k ∧ dist B D = 3*k ∧ dist D E = 5*k ∧ dist E C = 4*k)\n    (horder : dist B D + dist D E + dist E C = dist B C)\n    : ∠ D A E = π/4 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Real/Pi.olean' of module Mathlib.Data.Real.Pi does not exist\n    import Mathlib.Geometry.Euclidean.Basic",
+    "4:30: error: unexpected token '*'; expected '}'\n    theorem rmo_2013_1_5 {P : Type*} [InnerProductSpace ℝ P]"
+  ],
+  "input_tokens": 246,
+  "output_tokens": 20714,
+  "model_seconds": 322.72,
+  "header": "import Mathlib.Geometry.Euclidean.Basic\nimport Mathlib.Data.Real.Pi\n\n",
+  "statement": "theorem rmo_2013_1_5 {P : Type*} [InnerProductSpace ℝ P]\n    (A B C D E : P)\n    (hne1 : A ≠ B) (hne2 : A ≠ C) (hne3 : B ≠ C)\n    (hABAC : dist A B = dist A C)\n    (hright : ∠ B A C = π/2)\n    (hD : D ∈ segment ℝ B C)\n    (hE : E ∈ segment ℝ B C)\n    (hratio : ∃ k : ℝ, 0 < k ∧ dist B D = 3*k ∧ dist D E = 5*k ∧ dist E C = 4*k)\n    (horder : dist B D + dist D E + dist E C = dist B C)\n    : ∠ D A E = π/4",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2002_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen BigOperators\n\ntheorem rmo_2002_4\n    (a b : Fin 5 → ℕ)\n    (ha_vals : ∀ i, a i ∈ Set.Icc 1 10)\n    (hb_vals : ∀ i, b i ∈ Set.Icc 1 10)\n    (ha_inc : ∀ i j, i < j → a i < a j)\n    (hb_dec : ∀ i j, i < j → b i > b j)\n    (hdisj : Set.range a ∩ Set.range b = ∅)\n    (hcover : Set.range a ∪ Set.range b = Set.Icc 1 10) :\n    (∀ j, max (a j) (b j) ≥ 6) ∧\n    (∑ j in Finset.univ, (max (a j) (b j) - min (a j) (b j))) = 25 :=\nby sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 352,
+  "output_tokens": 8628,
+  "model_seconds": 154.79,
+  "header": "import Mathlib\nopen BigOperators\n\n",
+  "statement": "theorem rmo_2002_4\n    (a b : Fin 5 → ℕ)\n    (ha_vals : ∀ i, a i ∈ Set.Icc 1 10)\n    (hb_vals : ∀ i, b i ∈ Set.Icc 1 10)\n    (ha_inc : ∀ i j, i < j → a i < a j)\n    (hb_dec : ∀ i j, i < j → b i > b j)\n    (hdisj : Set.range a ∩ Set.range b = ∅)\n    (hcover : Set.range a ∪ Set.range b = Set.Icc 1 10) :\n    (∀ j, max (a j) (b j) ≥ 6) ∧\n    (∑ j in Finset.univ, (max (a j) (b j) - min (a j) (b j))) = 25",
+  "flags": []
+}

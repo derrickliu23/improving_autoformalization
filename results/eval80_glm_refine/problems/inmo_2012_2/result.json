@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2012_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2012_2\n    (p1 p2 p3 p4 q1 q2 q3 q4 : ℕ)\n    (hp1 : p1.Prime) (hp2 : p2.Prime) (hp3 : p3.Prime) (hp4 : p4.Prime)\n    (hq1 : q1.Prime) (hq2 : q2.Prime) (hq3 : q3.Prime) (hq4 : q4.Prime)\n    (hp_order : p1 < p2 ∧ p2 < p3 ∧ p3 < p4)\n    (hq_order : q1 < q2 ∧ q2 < q3 ∧ q3 < q4)\n    (hp_diff : p4 - p1 = 8)\n    (hq_diff : q4 - q1 = 8)\n    (hp1_gt_5 : 5 < p1)\n    (hq1_gt_5 : 5 < q1) :\n    p1 ≡ q1 [MOD 30] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20026,
+  "output_tokens": 11677,
+  "model_seconds": 193.2,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2012_2\n    (p1 p2 p3 p4 q1 q2 q3 q4 : ℕ)\n    (hp1 : p1.Prime) (hp2 : p2.Prime) (hp3 : p3.Prime) (hp4 : p4.Prime)\n    (hq1 : q1.Prime) (hq2 : q2.Prime) (hq3 : q3.Prime) (hq4 : q4.Prime)\n    (hp_order : p1 < p2 ∧ p2 < p3 ∧ p3 < p4)\n    (hq_order : q1 < q2 ∧ q2 < q3 ∧ q3 < q4)\n    (hp_diff : p4 - p1 = 8)\n    (hq_diff : q4 - q1 = 8)\n    (hp1_gt_5 : 5 < p1)\n    (hq1_gt_5 : 5 < q1) :\n    p1 ≡ q1 [MOD 30]",
+  "flags": []
+}

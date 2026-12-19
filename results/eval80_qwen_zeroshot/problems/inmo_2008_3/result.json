@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Set Real\n\ntheorem inmo_2008_3 : \n  ∀ (A : Set ℝ),\n    Set.Finite A →\n    Set.Nonempty A →\n    (A.card ≥ 4) →\n    (∀ a b c ∈ A, a ≠ b → a ≠ c → b ≠ c → (a^2 + b * c) ∈ ℚ) →\n    ∃ M : ℕ, 0 < M ∧ ∀ a ∈ A, ∃ q ∈ ℚ, a * Real.sqrt (↑M) = q :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "10:12: error: unexpected token '∈'; expected ','\n    (∀ a b c ∈ A, a ≠ b → a ≠ c → b ≠ c → (a^2 + b * c) ∈ ℚ) →"
+  ],
+  "input_tokens": 259,
+  "output_tokens": 132,
+  "model_seconds": 2.27,
+  "header": "import Mathlib\n\nopen Set Real\n\n",
+  "statement": "theorem inmo_2008_3 : \n  ∀ (A : Set ℝ),\n    Set.Finite A →\n    Set.Nonempty A →\n    (A.card ≥ 4) →\n    (∀ a b c ∈ A, a ≠ b → a ≠ c → b ≠ c → (a^2 + b * c) ∈ ℚ) →\n    ∃ M : ℕ, 0 < M ∧ ∀ a ∈ A, ∃ q ∈ ℚ, a * Real.sqrt (↑M) = q",
+  "flags": []
+}

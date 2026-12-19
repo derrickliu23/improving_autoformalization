@@ -1,0 +1,23 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Real Set Function\n\n/-- Representing points in the plane as complex numbers for convenience -/\ndef Pt := ℂ\n\n/-- Euclidean distance between two points -/\ndef dist (z₁ z₂ : Pt) : ℝ := complex.abs (z₂ - z₁)\n\n/-- Angle ∠ABC measured in degrees, using argument of complex numbers -/\ndef angle (A B C : Pt) : ℝ :=\n  let v1 := A - B\n  let v2 := C - B\n  ((Complex.arg v2 - Complex.arg v1) * 180 / π + 360) % 360\n\n/-- Avoid using mod for angle comparison; instead, define directed difference modulo 360 -/\ndef angleDiff (α β : ℝ) : ℝ := ((α - β) + 180) % 360 - 180\n\ntheorem inmo_2000_4 :\n  ∀ (P Q R S : Pt),\n    dist P Q = dist R S ∧\n    (√3 + 1) * dist Q R = dist S P ∧\n    angleDiff (angle R S P) (angle S P Q) = 30 →\n    angleDiff (angle P Q R) (angle Q R S) = 90 :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:29: error: unknown identifier 'complex.abs'\n    def dist (z₁ z₂ : Pt) : ℝ := complex.abs (z₂ - z₁)",
+    "13:12: error: failed to synthesize\n  HSub Pt Pt ?m.471\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    let v1 := A - B",
+    "14:12: error: failed to synthesize\n  HSub Pt Pt ?m.824\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    let v2 := C - B",
+    "12:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.pi', which is 'noncomputable'\n    def angle (A B C : Pt) : ℝ :=",
+    "18:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.field', which is 'noncomputable'\n    def angleDiff (α β : ℝ) : ℝ := ((α - β) + 180) % 360 - 180"
+  ],
+  "input_tokens": 247,
+  "output_tokens": 286,
+  "model_seconds": 4.59,
+  "header": "import Mathlib\n\nopen Real Set Function\n\n",
+  "statement": "/-- Representing points in the plane as complex numbers for convenience -/\ndef Pt := ℂ\n\n/-- Euclidean distance between two points -/\ndef dist (z₁ z₂ : Pt) : ℝ := complex.abs (z₂ - z₁)\n\n/-- Angle ∠ABC measured in degrees, using argument of complex numbers -/\ndef angle (A B C : Pt) : ℝ :=\n  let v1 := A - B\n  let v2 := C - B\n  ((Complex.arg v2 - Complex.arg v1) * 180 / π + 360) % 360\n\n/-- Avoid using mod for angle comparison; instead, define directed difference modulo 360 -/\ndef angleDiff (α β : ℝ) : ℝ := ((α - β) + 180) % 360 - 180\n\ntheorem inmo_2000_4 :\n  ∀ (P Q R S : Pt),\n    dist P Q = dist R S ∧\n    (√3 + 1) * dist Q R = dist S P ∧\n    angleDiff (angle R S P) (angle S P Q) = 30 →\n    angleDiff (angle P Q R) (angle Q R S) = 90",
+  "flags": [
+    "aux_defs"
+  ]
+}

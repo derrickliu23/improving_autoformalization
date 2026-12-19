@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2016.1_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\n/-- Defines the problem setup in Lean: Given triangle ABC with centroid G,\n  let X and Y be the second intersections of the circumcircles of AGB and AGC\n  with line BC (distinct from B and C). Then G is the centroid of triangle AXY. -/\ntheorem rmo_2016_1_5 : ∀ {V : Type} [NormedAddTorsor V],\n    ∀ (A B C : Point V) (G : Point V) (X Y : Point V),\n      Centroid G A B C →\n      (∃ c1 : Circle V, LiesOn A c1 ∧ LiesOn G c1 ∧ LiesOn B c1 ∧ LiesOn X c1 ∧ X ≠ B ∧ LiesOnLine X (line BC)) →\n      (∃ c2 : Circle V, LiesOn A c2 ∧ LiesOn G c2 ∧ LiesOn C c2 ∧ LiesOn Y c2 ∧ Y ≠ C ∧ LiesOnLine Y (line BC)) →\n      Centroid G A X Y :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "8:37: error: type expected, got\n  (NormedAddTorsor V : (P : Type ?u.5) → [SeminormedAddCommGroup V] → [PseudoMetricSpace P] → Type (max 0 ?u.5))\n    theorem rmo_2016_1_5 : ∀ {V : Type} [NormedAddTorsor V],"
+  ],
+  "input_tokens": 276,
+  "output_tokens": 237,
+  "model_seconds": 3.42,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "/-- Defines the problem setup in Lean: Given triangle ABC with centroid G,\n  let X and Y be the second intersections of the circumcircles of AGB and AGC\n  with line BC (distinct from B and C). Then G is the centroid of triangle AXY. -/\ntheorem rmo_2016_1_5 : ∀ {V : Type} [NormedAddTorsor V],\n    ∀ (A B C : Point V) (G : Point V) (X Y : Point V),\n      Centroid G A B C →\n      (∃ c1 : Circle V, LiesOn A c1 ∧ LiesOn G c1 ∧ LiesOn B c1 ∧ LiesOn X c1 ∧ X ≠ B ∧ LiesOnLine X (line BC)) →\n      (∃ c2 : Circle V, LiesOn A c2 ∧ LiesOn G c2 ∧ LiesOn C c2 ∧ LiesOn Y c2 ∧ Y ≠ C ∧ LiesOnLine Y (line BC)) →\n      Centroid G A X Y",
+  "flags": []
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2005_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Polynomial\n\nnoncomputable def p1 (p q r : ℝ) : ℝ[X] := C p * X ^ 2 + C q * X + C r\nnoncomputable def p2 (p q r : ℝ) : ℝ[X] := C q * X ^ 2 + C (2 * r) * X + C p\nnoncomputable def p3 (p q r : ℝ) : ℝ[X] := C r * X ^ 2 + C (2 * p) * X + C q\n\ntheorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hne : ¬(p = q ∧ q = r)) :\n    (∀ α : ℝ, (p1 p q r).IsRoot α ∧ (p2 p q r).IsRoot α → α < 0 ∧ (p3 p q r).roots.toFinset.card = 0) ∧\n    (∀ α : ℝ, (p2 p q r).IsRoot α ∧ (p3 p q r).IsRoot α → α < 0 ∧ (p1 p q r).roots.toFinset.card = 0) ∧\n    (∀ α : ℝ, (p3 p q r).IsRoot α ∧ (p1 p q r).IsRoot α → α < 0 ∧ (p2 p q r).roots.toFinset.card = 0) := by sorry",
+  "compiled": true,
+  "rounds": 3,
+  "errors": [],
+  "input_tokens": 76067,
+  "output_tokens": 5159,
+  "model_seconds": 82.84,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "noncomputable def p1 (p q r : ℝ) : ℝ[X] := C p * X ^ 2 + C q * X + C r\nnoncomputable def p2 (p q r : ℝ) : ℝ[X] := C q * X ^ 2 + C (2 * r) * X + C p\nnoncomputable def p3 (p q r : ℝ) : ℝ[X] := C r * X ^ 2 + C (2 * p) * X + C q\n\ntheorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hne : ¬(p = q ∧ q = r)) :\n    (∀ α : ℝ, (p1 p q r).IsRoot α ∧ (p2 p q r).IsRoot α → α < 0 ∧ (p3 p q r).roots.toFinset.card = 0) ∧\n    (∀ α : ℝ, (p2 p q r).IsRoot α ∧ (p3 p q r).IsRoot α → α < 0 ∧ (p1 p q r).roots.toFinset.card = 0) ∧\n    (∀ α : ℝ, (p3 p q r).IsRoot α ∧ (p1 p q r).IsRoot α → α < 0 ∧ (p2 p q r).roots.toFinset.card = 0)",
+  "flags": [
+    "aux_defs"
+  ]
+}

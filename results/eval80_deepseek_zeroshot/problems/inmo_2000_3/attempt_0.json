@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2000_3:\nIf a, b, c, x are real numbers such that abc ≠ 0 and\n(xb + (1 - x)c)/a = (xc + (1 - x)a)/b = (xa + (1 - x)b)/c,\nthen prove that either a + b + c = 0 or a = b = c.\n",
+  "reply": "```lean\nimport Mathlib\n\ntheorem inmo_2000_3 (a b c x : ℝ) (hprod : a * b * c ≠ 0)\n    (h_eq1 : (x * b + (1 - x) * c) / a = (x * c + (1 - x) * a) / b)\n    (h_eq2 : (x * c + (1 - x) * a) / b = (x * a + (1 - x) * b) / c) :\n    a + b + c = 0 ∨ (a = b ∧ b = c) := by\n  sorry\n```",
+  "code": "import Mathlib\n\ntheorem inmo_2000_3 (a b c x : ℝ) (hprod : a * b * c ≠ 0)\n    (h_eq1 : (x * b + (1 - x) * c) / a = (x * c + (1 - x) * a) / b)\n    (h_eq2 : (x * c + (1 - x) * a) / b = (x * a + (1 - x) * b) / c) :\n    a + b + c = 0 ∨ (a = b ∧ b = c) := by\n  sorry",
+  "errors": [],
+  "input_tokens": 257,
+  "output_tokens": 3281,
+  "stop_reason": "end_turn",
+  "model_seconds": 67.47941120894393,
+  "validate_seconds": 6.591650333022699,
+  "problem_id": "inmo_2000_3"
+}

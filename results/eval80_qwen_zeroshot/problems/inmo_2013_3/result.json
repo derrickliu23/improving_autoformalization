@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2013_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem inmo_2013_3 : ∀ (a b c d : ℕ) (ha : a ≥ b) (hb : b ≥ c) (hc : c ≥ d) (hd : d > 0),\n    ∀ x : ℤ, x ^ 4 - ↑a * x ^ 3 - ↑b * x ^ 2 - ↑c * x - ↑d ≠ 0 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 239,
+  "output_tokens": 100,
+  "model_seconds": 1.52,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2013_3 : ∀ (a b c d : ℕ) (ha : a ≥ b) (hb : b ≥ c) (hc : c ≥ d) (hd : d > 0),\n    ∀ x : ℤ, x ^ 4 - ↑a * x ^ 3 - ↑b * x ^ 2 - ↑c * x - ↑d ≠ 0",
+  "flags": []
+}

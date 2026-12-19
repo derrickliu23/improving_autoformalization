@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2023_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 (n : ℕ) (S : Finset P) (hS : S.card = n) :\n    Set.ncard {k : ℤ | ∃ p ∈ S, ∃ q ∈ S, p ≠ q ∧ k = ⌊Real.log (dist p q) / Real.log 2⌋} < 2 * n := by\n  sorry",
+  "compiled": true,
+  "rounds": 3,
+  "errors": [],
+  "input_tokens": 80105,
+  "output_tokens": 1610,
+  "model_seconds": 32.45,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 (n : ℕ) (S : Finset P) (hS : S.card = n) :\n    Set.ncard {k : ℤ | ∃ p ∈ S, ∃ q ∈ S, p ≠ q ∧ k = ⌊Real.log (dist p q) / Real.log 2⌋} < 2 * n",
+  "flags": [
+    "aux_defs"
+  ]
+}

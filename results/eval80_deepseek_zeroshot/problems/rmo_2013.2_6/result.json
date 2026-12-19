@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2013.2_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\nopen BigOperators\n\ndef T (n : ℕ) : ℕ :=\n  let S : Finset ℕ := Icc 1 n in\n  (S.powerset.filter fun A => 2 * (∑ x in A, x) = ∑ x in S, x).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:30: error: expected ';' or line break\n    let S : Finset ℕ := Icc 1 n in"
+  ],
+  "input_tokens": 259,
+  "output_tokens": 4951,
+  "model_seconds": 161.13,
+  "header": "import Mathlib\nopen Finset\nopen BigOperators\n\n",
+  "statement": "def T (n : ℕ) : ℕ :=\n  let S : Finset ℕ := Icc 1 n in\n  (S.powerset.filter fun A => 2 * (∑ x in A, x) = ∑ x in S, x).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99",
+  "flags": [
+    "aux_defs"
+  ]
+}

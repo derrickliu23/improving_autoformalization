@@ -1,0 +1,16 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2004_3:\nLet α and β be the roots of the quadratic equation x² + mx - 1 = 0, where m is an odd integer. Let λₙ = αⁿ + βⁿ, for n ≥ 0. Prove that for n ≥ 0,\n\n(a) λₙ is an integer; and\n\n(b) gcd(λₙ, λₙ₊₁) = 1.\n",
+  "reply": "```lean\nimport Mathlib\n\nopen Classical NumberTheory\n\ntheorem rmo_2004_3 : ∀ (m : ℤ), Odd m → ∀ (n : ℕ), let αβ := rootsOfUnityOrQuadratic 2 (1 : ℂ) m (-1 : ℂ) in\n  let λ : ℕ → ℂ := fun n => (αβ.1 ^ n) + (αβ.2 ^ n) in\n  (∀ n, λ n ∈ ℤ) ∧ ∀ n, Nat.gcd (Int.toNat (λ n).intCast) (Int.toNat (λ (n + 1)).intCast) = 1 := by sorry\n```",
+  "code": "import Mathlib\n\nopen Classical NumberTheory\n\ntheorem rmo_2004_3 : ∀ (m : ℤ), Odd m → ∀ (n : ℕ), let αβ := rootsOfUnityOrQuadratic 2 (1 : ℂ) m (-1 : ℂ) in\n  let λ : ℕ → ℂ := fun n => (αβ.1 ^ n) + (αβ.2 ^ n) in\n  (∀ n, λ n ∈ ℤ) ∧ ∀ n, Nat.gcd (Int.toNat (λ n).intCast) (Int.toNat (λ (n + 1)).intCast) = 1 := by sorry",
+  "errors": [
+    "3:15: error: unknown namespace 'NumberTheory'\n    open Classical NumberTheory",
+    "5:106: error: expected ';' or line break\n    theorem rmo_2004_3 : ∀ (m : ℤ), Odd m → ∀ (n : ℕ), let αβ := rootsOfUnityOrQuadratic 2 (1 : ℂ) m (-1 : ℂ) in"
+  ],
+  "input_tokens": 276,
+  "output_tokens": 150,
+  "stop_reason": "end_turn",
+  "model_seconds": 2.1022237919969484,
+  "validate_seconds": 0.015213542035780847,
+  "problem_id": "rmo_2004_3"
+}

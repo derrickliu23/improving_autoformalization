@@ -6,7 +6,7 @@
 #   scripts/run_eval80.sh all       gen, score, analyze (default)
 # Logs go to results/logs/. Run from anywhere. Keep the machine awake: caffeinate -i -s scripts/run_eval80.sh all
 cd "$(dirname "$0")/.."
-SET=configs/indimathbench_eval80_answerfree.json
+SET=configs/indimathbench_eval80.json
 Q=qwen.qwen3-235b-a22b-2507-v1:0     # non-thinking Instruct-2507
 D=deepseek.v3.2                      # thinking: --reasoning-effort high
 G=zai.glm-5                          # thinking: --reasoning-effort high (GLM 5.4 is not enabled for this account)

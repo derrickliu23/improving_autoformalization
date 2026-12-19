@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2018_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2018_3 (Γ₁ Γ₂ : Sphere P) (O₁ O₂ A B C D E F : P)\n    (hO₁ : O₁ = Γ₁.center)\n    (hO₂ : O₂ = Γ₂.center)\n    (hAΓ₁ : A ∈ Γ₁)\n    (hAΓ₂ : A ∈ Γ₂)\n    (hBΓ₁ : B ∈ Γ₁)\n    (hBΓ₂ : B ∈ Γ₂)\n    (hAB : A ≠ B)\n    (T : Affine.Triangle ℝ P) (hT : T = ⟨![O₁, A, O₂], sorry⟩)\n    (hC : C ∈ T.circumsphere ∧ C ∈ Γ₁ ∧ C ≠ A)\n    (hD : D ∈ T.circumsphere ∧ D ∈ Γ₂ ∧ D ≠ A)\n    (hE : E ∈ Γ₂ ∧ E ∈ line[ℝ, C, B] ∧ E ≠ B)\n    (hF : F ∈ Γ₁ ∧ F ∈ line[ℝ, D, B] ∧ F ≠ B)\n    (hObtuse : ∠ O₁ A O₂ > π / 2) :\n    Cospherical ({C, D, E, F} : Set P) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19164,
+  "output_tokens": 352,
+  "model_seconds": 6.13,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2018_3 (Γ₁ Γ₂ : Sphere P) (O₁ O₂ A B C D E F : P)\n    (hO₁ : O₁ = Γ₁.center)\n    (hO₂ : O₂ = Γ₂.center)\n    (hAΓ₁ : A ∈ Γ₁)\n    (hAΓ₂ : A ∈ Γ₂)\n    (hBΓ₁ : B ∈ Γ₁)\n    (hBΓ₂ : B ∈ Γ₂)\n    (hAB : A ≠ B)\n    (T : Affine.Triangle ℝ P) (hT : T = ⟨![O₁, A, O₂], sorry⟩)\n    (hC : C ∈ T.circumsphere ∧ C ∈ Γ₁ ∧ C ≠ A)\n    (hD : D ∈ T.circumsphere ∧ D ∈ Γ₂ ∧ D ≠ A)\n    (hE : E ∈ Γ₂ ∧ E ∈ line[ℝ, C, B] ∧ E ≠ B)\n    (hF : F ∈ Γ₁ ∧ F ∈ line[ℝ, D, B] ∧ F ≠ B)\n    (hObtuse : ∠ O₁ A O₂ > π / 2) :\n    Cospherical ({C, D, E, F} : Set P)",
+  "flags": [
+    "aux_defs"
+  ]
+}

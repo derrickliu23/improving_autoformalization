@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2009_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem inmo_2009_6 : ∀ {a b c : ℝ}, a > 0 → b > 0 → c > 0 → a^3 + b^3 = c^3 → a^2 + b^2 - c^2 > 6 * (c - a) * (c - b) :=\nby sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 248,
+  "output_tokens": 88,
+  "model_seconds": 1.56,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem inmo_2009_6 : ∀ {a b c : ℝ}, a > 0 → b > 0 → c > 0 → a^3 + b^3 = c^3 → a^2 + b^2 - c^2 > 6 * (c - a) * (c - b)",
+  "flags": []
+}

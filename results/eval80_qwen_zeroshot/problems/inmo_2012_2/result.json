@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2012_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nimport Mathlib.Data.Real.Basic\n\n-- We formalize the problem using first principles and the given constraints.\n-- We define what it means for a number to be prime, and then express the conditions.\n\n/-- A natural number n is prime if it is greater than 1 and all d dividing n are 1 or n. -/\ndef IsPrime (n : Nat) : Prop :=\n  n > 1 ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\n/-- A sorted list of 4 primes with difference 8 between last and first. -/\ndef IsPrimeQuadruplet (p₁ p₂ p₃ p₄ : Nat) : Prop :=\n  p₁ < p₂ ∧ p₂ < p₃ ∧ p₃ < p₄ ∧\n  IsPrime p₁ ∧ IsPrime p₂ ∧ IsPrime p₃ ∧ IsPrime p₄ ∧\n  p₄ - p₁ = 8\n\ntheorem inmo_2012_2 (p₁ p₂ p₃ p₄ q₁ q₂ q₃ q₄ : Nat) :\n  IsPrimeQuadruplet p₁ p₂ p₃ p₄ →\n  IsPrimeQuadruplet q₁ q₂ q₃ q₄ →\n  p₁ > 5 →\n  q₁ > 5 →\n  30 ∣ (p₁ - q₁) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 302,
+  "output_tokens": 318,
+  "model_seconds": 3.82,
+  "header": "import Mathlib\nimport Mathlib.Data.Real.Basic\n\n-- We formalize the problem using first principles and the given constraints.\n-- We define what it means for a number to be prime, and then express the conditions.\n\n",
+  "statement": "/-- A natural number n is prime if it is greater than 1 and all d dividing n are 1 or n. -/\ndef IsPrime (n : Nat) : Prop :=\n  n > 1 ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n\n\n/-- A sorted list of 4 primes with difference 8 between last and first. -/\ndef IsPrimeQuadruplet (p₁ p₂ p₃ p₄ : Nat) : Prop :=\n  p₁ < p₂ ∧ p₂ < p₃ ∧ p₃ < p₄ ∧\n  IsPrime p₁ ∧ IsPrime p₂ ∧ IsPrime p₃ ∧ IsPrime p₄ ∧\n  p₄ - p₁ = 8\n\ntheorem inmo_2012_2 (p₁ p₂ p₃ p₄ q₁ q₂ q₃ q₄ : Nat) :\n  IsPrimeQuadruplet p₁ p₂ p₃ p₄ →\n  IsPrimeQuadruplet q₁ q₂ q₃ q₄ →\n  p₁ > 5 →\n  q₁ > 5 →\n  30 ∣ (p₁ - q₁)",
+  "flags": [
+    "aux_defs"
+  ]
+}

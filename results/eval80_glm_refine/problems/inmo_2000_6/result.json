@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- The number of non-congruent integer-sided triangles with perimeter n.\n    We count triples of side lengths (a, b, c) with:\n    - positive lengths (1 ≤ a, b, c)\n    - fixed perimeter (a + b + c = n)\n    - non-degeneracy (triangle inequality a + b > c)\n    - non-congruent representation (a ≤ b ≤ c)\n    The triangle inequality reduces to a + b > c under a ≤ b ≤ c.\n    The search space for sides given perimeter n is bounded by n. -/\ndef f (n : ℕ) : ℕ :=\n  ((Icc 1 n) ×ˢ ((Icc 1 n) ×ˢ (Icc 1 n))).filter\n    (fun (a, b, c) => a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c) |>.card\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23324,
+  "output_tokens": 6890,
+  "model_seconds": 148.14,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- The number of non-congruent integer-sided triangles with perimeter n.\n    We count triples of side lengths (a, b, c) with:\n    - positive lengths (1 ≤ a, b, c)\n    - fixed perimeter (a + b + c = n)\n    - non-degeneracy (triangle inequality a + b > c)\n    - non-congruent representation (a ≤ b ≤ c)\n    The triangle inequality reduces to a + b > c under a ≤ b ≤ c.\n    The search space for sides given perimeter n is bounded by n. -/\ndef f (n : ℕ) : ℕ :=\n  ((Icc 1 n) ×ˢ ((Icc 1 n) ×ˢ (Icc 1 n))).filter\n    (fun (a, b, c) => a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c) |>.card\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997",
+  "flags": [
+    "aux_defs"
+  ]
+}

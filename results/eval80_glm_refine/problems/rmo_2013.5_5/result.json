@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.5_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2013_5_5 (a₁ b₁ c₁ : ℕ) :\n    let a₂ := Nat.gcd b₁ c₁\n    let b₂ := Nat.gcd c₁ a₁\n    let c₂ := Nat.gcd a₁ b₁\n    let a₃ := Nat.lcm b₂ c₂\n    let b₃ := Nat.lcm c₂ a₂\n    let c₃ := Nat.lcm a₂ b₂\n    Nat.gcd b₃ c₃ = a₂ := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20069,
+  "output_tokens": 3463,
+  "model_seconds": 37.71,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_5_5 (a₁ b₁ c₁ : ℕ) :\n    let a₂ := Nat.gcd b₁ c₁\n    let b₂ := Nat.gcd c₁ a₁\n    let c₂ := Nat.gcd a₁ b₁\n    let a₃ := Nat.lcm b₂ c₂\n    let b₃ := Nat.lcm c₂ a₂\n    let c₃ := Nat.lcm a₂ b₂\n    Nat.gcd b₃ c₃ = a₂",
+  "flags": []
+}

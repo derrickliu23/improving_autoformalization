@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2019_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem inmo_2019_6 (f : ℝ → ℝ → ℝ)\n    (hpos : ∀ x y, x ≠ 0 → y ≠ 0 → 0 < f x y)\n    (h1 : ∀ x y z, x ≠ 0 → y ≠ 0 → z ≠ 0 → f (x * y) z = f x z * f y z)\n    (h2 : ∀ x y z, x ≠ 0 → y ≠ 0 → z ≠ 0 → f x (y * z) = f x y * f x z)\n    (h3 : ∀ x, x ≠ 0 → x ≠ 1 → f x (1 - x) = 1) :\n    (∀ x, x ≠ 0 → f x x = 1 ∧ f x (-x) = 1) ∧ (∀ x y, x ≠ 0 → y ≠ 0 → f x y * f y x = 1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 18363,
+  "output_tokens": 2806,
+  "model_seconds": 99.4,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2019_6 (f : ℝ → ℝ → ℝ)\n    (hpos : ∀ x y, x ≠ 0 → y ≠ 0 → 0 < f x y)\n    (h1 : ∀ x y z, x ≠ 0 → y ≠ 0 → z ≠ 0 → f (x * y) z = f x z * f y z)\n    (h2 : ∀ x y z, x ≠ 0 → y ≠ 0 → z ≠ 0 → f x (y * z) = f x y * f x z)\n    (h3 : ∀ x, x ≠ 0 → x ≠ 1 → f x (1 - x) = 1) :\n    (∀ x, x ≠ 0 → f x x = 1 ∧ f x (-x) = 1) ∧ (∀ x y, x ≠ 0 → y ≠ 0 → f x y * f y x = 1)",
+  "flags": []
+}

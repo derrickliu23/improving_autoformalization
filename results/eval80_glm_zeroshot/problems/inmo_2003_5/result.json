@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2003_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef triangleArea (a b c : ℝ) : ℝ :=\n  let s := (a + b + c) / 2\n  Real.sqrt (s * (s - a) * (s - b) * (s - c))\n\ntheorem inmo_2003_5 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (hab : a + b > c) (hbc : b + c > a) (hca : c + a > b) :\n    triangleArea (a + b / 2) (b + c / 2) (c + a / 2) ≥ (9 / 4 : ℝ) * triangleArea a b c := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\n    def triangleArea (a b c : ℝ) : ℝ :="
+  ],
+  "input_tokens": 286,
+  "output_tokens": 6401,
+  "model_seconds": 118.91,
+  "header": "import Mathlib\n\n",
+  "statement": "def triangleArea (a b c : ℝ) : ℝ :=\n  let s := (a + b + c) / 2\n  Real.sqrt (s * (s - a) * (s - b) * (s - c))\n\ntheorem inmo_2003_5 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (hab : a + b > c) (hbc : b + c > a) (hca : c + a > b) :\n    triangleArea (a + b / 2) (b + c / 2) (c + a / 2) ≥ (9 / 4 : ℝ) * triangleArea a b c",
+  "flags": [
+    "aux_defs"
+  ]
+}

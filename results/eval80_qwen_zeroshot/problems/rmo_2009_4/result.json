@@ -1,0 +1,23 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ndef threeDigitNumbers : Set Nat := { n | 100 ≤ n ∧ n ≤ 999 }\n\ndef hasOnlyOddDigits (n : Nat) : Bool :=\n  let d1 := n % 10;\n  let d2 := (n / 10) % 10;\n  let d3 := n / 100;\n  (d1 % 2 = 1) ∧ (d2 % 2 = 1) ∧ (d3 % 2 = 1) ∧ d3 ≠ 0\n\ndef hasOnlyEvenDigits (n : Nat) : Bool :=\n  let d1 := n % 10;\n  let d2 := (n / 10) % 10;\n  let d3 := n / 100;\n  (d1 % 2 = 0) ∧ (d2 % 2 = 0) ∧ (d3 % 2 = 0) ∧ d3 ≠ 0\n\ndef sumOfSet (S : Set Nat) : Nat := (S ∩ threeDigitNumbers).toList.sum\n\ntheorem rmo_2009_4 : sumOfSet fun n => True - sumOfSet hasOnlyOddDigits - sumOfSet hasOnlyEvenDigits = 370775 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "17:36: error: Invalid field `toList`: The environment does not contain `Set.toList`\n  S ∩ threeDigitNumbers\nhas type\n  Set ℕ\n    def sumOfSet (S : Set Nat) : Nat := (S ∩ threeDigitNumbers).toList.sum",
+    "17:36: error: Invalid field `toList`: The environment does not contain `Function.toList`\n  S ∩ threeDigitNumbers\nhas type\n  ℕ → Prop\n    def sumOfSet (S : Set Nat) : Nat := (S ∩ threeDigitNumbers).toList.sum",
+    "19:55: error: Application type mismatch: In the application\n  sumOfSet hasOnlyOddDigits\nthe argument\n  hasOnlyOddDigits\nhas type\n  ℕ → Bool : Type\nbut is expected to have type\n  Set ℕ : Type\n    theorem rmo_2009_4 : sumOfSet fun n => True - sumOfSet hasOnlyOddDigits - sumOfSet hasOnlyEvenDigits = 370775 := by sorry",
+    "19:83: error: Application type mismatch: In the application\n  sumOfSet hasOnlyEvenDigits\nthe argument\n  hasOnlyEvenDigits\nhas type\n  ℕ → Bool : Type\nbut is expected to have type\n  Set ℕ : Type\n    theorem rmo_2009_4 : sumOfSet fun n => True - sumOfSet hasOnlyOddDigits - sumOfSet hasOnlyEvenDigits = 370775 := by sorry",
+    "19:39: error: failed to synthesize\n  HSub Prop ℕ ?m.8936\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    theorem rmo_2009_4 : sumOfSet fun n => True - sumOfSet hasOnlyOddDigits - sumOfSet hasOnlyEvenDigits = 370775 := by sorry"
+  ],
+  "input_tokens": 1107,
+  "output_tokens": 290,
+  "model_seconds": 4.86,
+  "header": "import Mathlib\n\n",
+  "statement": "def threeDigitNumbers : Set Nat := { n | 100 ≤ n ∧ n ≤ 999 }\n\ndef hasOnlyOddDigits (n : Nat) : Bool :=\n  let d1 := n % 10;\n  let d2 := (n / 10) % 10;\n  let d3 := n / 100;\n  (d1 % 2 = 1) ∧ (d2 % 2 = 1) ∧ (d3 % 2 = 1) ∧ d3 ≠ 0\n\ndef hasOnlyEvenDigits (n : Nat) : Bool :=\n  let d1 := n % 10;\n  let d2 := (n / 10) % 10;\n  let d3 := n / 100;\n  (d1 % 2 = 0) ∧ (d2 % 2 = 0) ∧ (d3 % 2 = 0) ∧ d3 ≠ 0\n\ndef sumOfSet (S : Set Nat) : Nat := (S ∩ threeDigitNumbers).toList.sum\n\ntheorem rmo_2009_4 : sumOfSet fun n => True - sumOfSet hasOnlyOddDigits - sumOfSet hasOnlyEvenDigits = 370775",
+  "flags": [
+    "aux_defs"
+  ]
+}

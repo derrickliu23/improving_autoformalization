@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2021_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Classical\n\nabbrev Card := Fin 52\nabbrev Perm := Equiv.Perm Card\n\ndef areConsecutive (n m : ℕ) : Prop := n + 1 = m ∨ m + 1 = n\n\ndef Consecutive (p : Perm) (pair : Card × Card) : Prop :=\n  areConsecutive (p pair.1).val (p pair.2).val\n\ninductive QueryTree where\n  | leaf : Card × Card → QueryTree\n  | node : Card × Card → QueryTree → QueryTree → QueryTree\n\nnoncomputable def execute (T : QueryTree) (p : Perm) : Card × Card :=\n  match T with\n  | .leaf g => g\n  | .node q yes no =>\n    if Consecutive p q then execute yes p else execute no p\n\ndef IsWinning (T : QueryTree) : Prop :=\n  ∀ p, Consecutive p (execute T p)\n\ndef depth (T : QueryTree) : ℕ :=\n  match T with\n  | .leaf _ => 0\n  | .node _ l r => 1 + max (depth l) (depth r)\n\ndef DetectiveWins (K : ℕ) : Prop :=\n  ∃ T : QueryTree, depth T ≤ K ∧ IsWinning T\n\ntheorem inmo_2021_4 (K : ℕ) : DetectiveWins K ↔ 50 ≤ K := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 71775,
+  "output_tokens": 22581,
+  "model_seconds": 449.91,
+  "header": "import Mathlib\n\nopen Classical\n\n",
+  "statement": "abbrev Card := Fin 52\nabbrev Perm := Equiv.Perm Card\n\ndef areConsecutive (n m : ℕ) : Prop := n + 1 = m ∨ m + 1 = n\n\ndef Consecutive (p : Perm) (pair : Card × Card) : Prop :=\n  areConsecutive (p pair.1).val (p pair.2).val\n\ninductive QueryTree where\n  | leaf : Card × Card → QueryTree\n  | node : Card × Card → QueryTree → QueryTree → QueryTree\n\nnoncomputable def execute (T : QueryTree) (p : Perm) : Card × Card :=\n  match T with\n  | .leaf g => g\n  | .node q yes no =>\n    if Consecutive p q then execute yes p else execute no p\n\ndef IsWinning (T : QueryTree) : Prop :=\n  ∀ p, Consecutive p (execute T p)\n\ndef depth (T : QueryTree) : ℕ :=\n  match T with\n  | .leaf _ => 0\n  | .node _ l r => 1 + max (depth l) (depth r)\n\ndef DetectiveWins (K : ℕ) : Prop :=\n  ∃ T : QueryTree, depth T ≤ K ∧ IsWinning T\n\ntheorem inmo_2021_4 (K : ℕ) : DetectiveWins K ↔ 50 ≤ K",
+  "flags": [
+    "aux_defs"
+  ]
+}

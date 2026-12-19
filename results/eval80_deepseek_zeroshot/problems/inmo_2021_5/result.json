@@ -1,0 +1,28 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Real\nopen EuclideanGeometry\nopen scoped EuclideanGeometry\n\nvariable (A B C D E : EuclideanPlane)\n\ntheorem inmo_2021_5 (hconv : ConvexIndependent ℝ ![A, B, C, D])\n  (h1 : ∠ A B D = π / 6)\n  (h2 : ∠ B C A = 5 * π / 12)\n  (h3 : ∠ A C D = 5 * π / 36)\n  (h4 : dist C D = dist C B)\n  (h5 : B ∈ openSegment ℝ C E)\n  (h6 : E ∈ (Triangle.mk D A C).circumsphere) : dist C E = dist B D := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:29: error: failed to synthesize\n  AddCommGroup EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    theorem inmo_2021_5 (hconv : ConvexIndependent ℝ ![A, B, C, D])",
+    "10:8: error: failed to synthesize\n  MetricSpace EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h1 : ∠ A B D = π / 6)",
+    "11:8: error: failed to synthesize\n  MetricSpace EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h2 : ∠ B C A = 5 * π / 12)",
+    "12:8: error: failed to synthesize\n  MetricSpace EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h3 : ∠ A C D = 5 * π / 36)",
+    "13:8: error: failed to synthesize\n  Dist EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h4 : dist C D = dist C B)",
+    "13:19: error: failed to synthesize\n  Dist EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h4 : dist C D = dist C B)",
+    "14:12: error: failed to synthesize\n  AddCommMonoid EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h5 : B ∈ openSegment ℝ C E)",
+    "15:48: error: failed to synthesize\n  Dist EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h6 : E ∈ (Triangle.mk D A C).circumsphere) : dist C E = dist B D := by sorry",
+    "15:59: error: failed to synthesize\n  Dist EuclideanPlane\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (h6 : E ∈ (Triangle.mk D A C).circumsphere) : dist C E = dist B D := by sorry",
+    "15:13: error: unknown identifier 'Triangle.mk'\n    (h6 : E ∈ (Triangle.mk D A C).circumsphere) : dist C E = dist B D := by sorry"
+  ],
+  "input_tokens": 238,
+  "output_tokens": 12909,
+  "model_seconds": 453.7,
+  "header": "import Mathlib\n\nopen Real\nopen EuclideanGeometry\nopen scoped EuclideanGeometry\n\n",
+  "statement": "variable (A B C D E : EuclideanPlane)\n\ntheorem inmo_2021_5 (hconv : ConvexIndependent ℝ ![A, B, C, D])\n  (h1 : ∠ A B D = π / 6)\n  (h2 : ∠ B C A = 5 * π / 12)\n  (h3 : ∠ A C D = 5 * π / 36)\n  (h4 : dist C D = dist C B)\n  (h5 : B ∈ openSegment ℝ C E)\n  (h6 : E ∈ (Triangle.mk D A C).circumsphere) : dist C E = dist B D",
+  "flags": [
+    "aux_defs"
+  ]
+}

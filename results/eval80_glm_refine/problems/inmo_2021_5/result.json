@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- Definition of a convex quadrilateral ABCD: each side-line has the other two vertices on the same side. -/\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2021_5 (A B C D E : P)\n    (h_conv : ConvexQuad A B C D)\n    (h1 : ∠ A B D = π / 6)\n    (h2 : ∠ B C A = 5 * π / 12)\n    (h3 : ∠ A C D = 5 * π / 36)\n    (h4 : dist C D = dist C B)\n    (h5 : Sbtw ℝ C B E) -- E lies on the extension of CB\n    (h6 : Cospherical ({D, A, C, E} : Set P)) : -- E lies on circumcircle of DAC\n    dist C E = dist B D := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19247,
+  "output_tokens": 11264,
+  "model_seconds": 208.07,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- Definition of a convex quadrilateral ABCD: each side-line has the other two vertices on the same side. -/\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2021_5 (A B C D E : P)\n    (h_conv : ConvexQuad A B C D)\n    (h1 : ∠ A B D = π / 6)\n    (h2 : ∠ B C A = 5 * π / 12)\n    (h3 : ∠ A C D = 5 * π / 36)\n    (h4 : dist C D = dist C B)\n    (h5 : Sbtw ℝ C B E) -- E lies on the extension of CB\n    (h6 : Cospherical ({D, A, C, E} : Set P)) : -- E lies on circumcircle of DAC\n    dist C E = dist B D",
+  "flags": [
+    "aux_defs"
+  ]
+}

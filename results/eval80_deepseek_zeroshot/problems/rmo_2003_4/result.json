@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2003_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\ndef rmo_2003_4_set : Finset (ℕ × ℕ × ℕ) :=\n  (Finset.Icc (0,0,0) (100,100,100)).filter (λ (x, y, z) => x ≤ y ∧ y ≤ z ∧ x + y + z ≤ 100)\n\ntheorem rmo_2003_4 : rmo_2003_4_set.card = 30787 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1165,
+  "output_tokens": 2998,
+  "model_seconds": 77.65,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def rmo_2003_4_set : Finset (ℕ × ℕ × ℕ) :=\n  (Finset.Icc (0,0,0) (100,100,100)).filter (λ (x, y, z) => x ≤ y ∧ y ≤ z ∧ x + y + z ≤ 100)\n\ntheorem rmo_2003_4 : rmo_2003_4_set.card = 30787",
+  "flags": [
+    "aux_defs"
+  ]
+}

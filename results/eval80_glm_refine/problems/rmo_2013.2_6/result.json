@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.2_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ndef T (n : ℕ) : ℕ :=\n  #{S ∈ powerset (Icc 1 n) | 2 * (∑ x ∈ S, x) = ∑ i ∈ Icc 1 n, i}\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23314,
+  "output_tokens": 7767,
+  "model_seconds": 152.68,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def T (n : ℕ) : ℕ :=\n  #{S ∈ powerset (Icc 1 n) | 2 * (∑ x ∈ S, x) = ∑ i ∈ Icc 1 n, i}\n\ntheorem rmo_2013_2_6 : T 100 > T 99",
+  "flags": [
+    "aux_defs"
+  ]
+}

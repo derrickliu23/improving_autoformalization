@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2023_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 [Fact (Module.finrank ℝ V = 2)] (n : ℕ) (points : Fin n → P)\n    (hdistinct : Function.Injective points) :\n    Set.ncard {v : ℤ | ∃ i j : Fin n, i < j ∧\n      v = Int.floor (Real.log (dist (points i) (points j)) / Real.log 2)} < 2 * n := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19245,
+  "output_tokens": 7775,
+  "model_seconds": 161.42,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 [Fact (Module.finrank ℝ V = 2)] (n : ℕ) (points : Fin n → P)\n    (hdistinct : Function.Injective points) :\n    Set.ncard {v : ℤ | ∃ i j : Fin n, i < j ∧\n      v = Int.floor (Real.log (dist (points i) (points j)) / Real.log 2)} < 2 * n",
+  "flags": [
+    "aux_defs"
+  ]
+}

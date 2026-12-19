@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ndef a : ℕ → ℤ\n| 0 => 0\n| 1 => 1\n| n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 : \n  (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m → (2 * a m) ∣ (a (m + j) + (-1) ^ j * a (m - j))) ∧\n  (∀ n k : ℕ, 2^k ∣ n → (2^k : ℤ) ∣ a n) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 351,
+  "output_tokens": 8072,
+  "model_seconds": 112.7,
+  "header": "import Mathlib\n\n",
+  "statement": "def a : ℕ → ℤ\n| 0 => 0\n| 1 => 1\n| n + 2 => 2 * a (n + 1) + a n\n\ntheorem inmo_2010_6 : \n  (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m → (2 * a m) ∣ (a (m + j) + (-1) ^ j * a (m - j))) ∧\n  (∀ n k : ℕ, 2^k ∣ n → (2^k : ℤ) ∣ a n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

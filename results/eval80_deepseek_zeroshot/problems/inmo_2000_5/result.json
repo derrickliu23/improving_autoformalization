@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem inmo_2000_5 (a b c : ℝ) (h : a ≤ 1 ∧ b ≤ a ∧ c ≤ b ∧ 0 ≤ c) :\n    ∀ (λ : ℂ), λ ^ 3 + (a : ℂ) * λ ^ 2 + (b : ℂ) * λ + (c : ℂ) = 0 → Complex.abs λ ≤ 1 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:7: error: unexpected token 'λ'; expected '_' or identifier\n    ∀ (λ : ℂ), λ ^ 3 + (a : ℂ) * λ ^ 2 + (b : ℂ) * λ + (c : ℂ) = 0 → Complex.abs λ ≤ 1 := by"
+  ],
+  "input_tokens": 246,
+  "output_tokens": 3766,
+  "model_seconds": 108.9,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2000_5 (a b c : ℝ) (h : a ≤ 1 ∧ b ≤ a ∧ c ≤ b ∧ 0 ≤ c) :\n    ∀ (λ : ℂ), λ ^ 3 + (a : ℂ) * λ ^ 2 + (b : ℂ) * λ + (c : ℂ) = 0 → Complex.abs λ ≤ 1",
+  "flags": []
+}

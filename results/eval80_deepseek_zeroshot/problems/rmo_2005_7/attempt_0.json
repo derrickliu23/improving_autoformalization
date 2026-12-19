@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2005_7:\nLet a, b, c be three positive real numbers such that a + b + c = 1. Let λ = min{a³ + a²bc, b³ + ab²c, c³ + abc²}. Prove that the roots of the equation x² + x + 4λ = 0 are real.\n",
+  "reply": "```lean\nimport Mathlib\n\nopen Real\n\ntheorem rmo_2005_7 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (h : a + b + c = 1) :\n    min (a^3 + a^2 * b * c) (min (b^3 + a * b^2 * c) (c^3 + a * b * c^2)) ≤ 1/16 := by\n  sorry\n```",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2005_7 (a b c : ℝ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (h : a + b + c = 1) :\n    min (a^3 + a^2 * b * c) (min (b^3 + a * b^2 * c) (c^3 + a * b * c^2)) ≤ 1/16 := by\n  sorry",
+  "errors": [],
+  "input_tokens": 253,
+  "output_tokens": 3211,
+  "stop_reason": "end_turn",
+  "model_seconds": 81.31065691699041,
+  "validate_seconds": 0.06761358299991116,
+  "problem_id": "rmo_2005_7"
+}

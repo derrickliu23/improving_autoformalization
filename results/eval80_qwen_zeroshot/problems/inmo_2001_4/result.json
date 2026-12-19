@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem inmo_2001_4 :=\n  (∀ (s : Finset ℤ), s.card = 9 → ∃ a b c d ∈ s, 20 ∣ (a + b - c - d)) ∧\n  (∃ (s : Finset ℤ), s.card = 8 ∧ ∀ a b c d ∈ s, ¬(20 ∣ (a + b - c - d))) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:19: error: unexpected token ':='; expected ':'\n    theorem inmo_2001_4 :="
+  ],
+  "input_tokens": 258,
+  "output_tokens": 106,
+  "model_seconds": 1.98,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_4 :=\n  (∀ (s : Finset ℤ), s.card = 9 → ∃ a b c d ∈ s, 20 ∣ (a + b - c - d)) ∧\n  (∃ (s : Finset ℤ), s.card = 8 ∧ ∀ a b c d ∈ s, ¬(20 ∣ (a + b - c - d)))",
+  "flags": []
+}

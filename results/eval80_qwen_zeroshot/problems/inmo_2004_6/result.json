@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2004_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem inmo_2004_6 : Odd (Nat.card { t : Nat × Nat × Nat × Nat × Nat | \n  let a := t.1.1.1.1; let b := t.1.1.1.2; let c := t.1.1.2; let d := t.1.2; let e := t.2;\n  a > 0 ∧ b > 0 ∧ c > 0 ∧ d > 0 ∧ e > 0 ∧ \n  a * b * c * d * e = 5 * (b * c * d * e + a * c * d * e + a * b * d * e + a * b * c * e + a * b * c * d) }) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:11: error: Invalid projection: Expected a value whose type is a structure\n  t.1\nhas type\n  ℕ\n    let a := t.1.1.1.1; let b := t.1.1.1.2; let c := t.1.1.2; let d := t.1.2; let e := t.2;",
+    "4:31: error: Invalid projection: Expected a value whose type is a structure\n  t.1\nhas type\n  ℕ\n    let a := t.1.1.1.1; let b := t.1.1.1.2; let c := t.1.1.2; let d := t.1.2; let e := t.2;",
+    "4:51: error: Invalid projection: Expected a value whose type is a structure\n  t.1\nhas type\n  ℕ\n    let a := t.1.1.1.1; let b := t.1.1.1.2; let c := t.1.1.2; let d := t.1.2; let e := t.2;",
+    "4:69: error: Invalid projection: Expected a value whose type is a structure\n  t.1\nhas type\n  ℕ\n    let a := t.1.1.1.1; let b := t.1.1.1.2; let c := t.1.1.2; let d := t.1.2; let e := t.2;"
+  ],
+  "input_tokens": 244,
+  "output_tokens": 179,
+  "model_seconds": 2.56,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2004_6 : Odd (Nat.card { t : Nat × Nat × Nat × Nat × Nat | \n  let a := t.1.1.1.1; let b := t.1.1.1.2; let c := t.1.1.2; let d := t.1.2; let e := t.2;\n  a > 0 ∧ b > 0 ∧ c > 0 ∧ d > 0 ∧ e > 0 ∧ \n  a * b * c * d * e = 5 * (b * c * d * e + a * c * d * e + a * b * d * e + a * b * c * e + a * b * c * d) })",
+  "flags": []
+}

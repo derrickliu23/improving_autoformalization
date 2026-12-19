@@ -1,0 +1,14 @@
+{
+  "problem_id": "rmo_2014.4_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": null,
+  "compiled": false,
+  "rounds": 6,
+  "errors": [
+    "no ```lean code block found in the reply"
+  ],
+  "input_tokens": 147444,
+  "output_tokens": 35573,
+  "model_seconds": 942.11
+}

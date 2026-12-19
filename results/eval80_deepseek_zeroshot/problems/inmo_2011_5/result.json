@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2011_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib.Geometry.Euclidean.Basic\nopen EuclideanGeometry\nopen Real\n\ntheorem inmo_2011_5 (O : EuclideanPlane) (r : ℝ) (A B C D E F G H : EuclideanPlane)\n    (hA : A ∈ Metric.sphere O r) (hB : B ∈ Metric.sphere O r) (hC : C ∈ Metric.sphere O r) (hD : D ∈ Metric.sphere O r)\n    (hE : E ∈ Metric.sphere O r) (hF : F ∈ Metric.sphere O r) (hG : G ∈ Metric.sphere O r) (hH : H ∈ Metric.sphere O r)\n    (hAB : A ≠ B) (hBC : B ≠ C) (hCD : C ≠ D) (hDA : D ≠ A)\n    (hAC : A ≠ C) (hBD : B ≠ D)\n    (hEG : E ≠ G) (hFH : F ≠ H)\n    (hEA : dist E A = dist E B) (hFB : dist F B = dist F C) (hGC : dist G C = dist G D) (hHD : dist H D = dist H A)\n    (hE_arc : ∠ A E B + ∠ A C B = π)\n    (hF_arc : ∠ B F C + ∠ B A C = π)\n    (hG_arc : ∠ C G D + ∠ C A D = π)\n    (hH_arc : ∠ D H A + ∠ D B A = π)\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    ∃ P : EuclideanPlane, P ∈ line A C ∧ P ∈ line B D ∧ P ∈ line E G ∧ P ∈ line F H := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "12:14: error: expected token\n    (hE_arc : ∠ A E B + ∠ A C B = π)"
+  ],
+  "input_tokens": 245,
+  "output_tokens": 18893,
+  "model_seconds": 558.33,
+  "header": "import Mathlib.Geometry.Euclidean.Basic\nopen EuclideanGeometry\nopen Real\n\n",
+  "statement": "theorem inmo_2011_5 (O : EuclideanPlane) (r : ℝ) (A B C D E F G H : EuclideanPlane)\n    (hA : A ∈ Metric.sphere O r) (hB : B ∈ Metric.sphere O r) (hC : C ∈ Metric.sphere O r) (hD : D ∈ Metric.sphere O r)\n    (hE : E ∈ Metric.sphere O r) (hF : F ∈ Metric.sphere O r) (hG : G ∈ Metric.sphere O r) (hH : H ∈ Metric.sphere O r)\n    (hAB : A ≠ B) (hBC : B ≠ C) (hCD : C ≠ D) (hDA : D ≠ A)\n    (hAC : A ≠ C) (hBD : B ≠ D)\n    (hEG : E ≠ G) (hFH : F ≠ H)\n    (hEA : dist E A = dist E B) (hFB : dist F B = dist F C) (hGC : dist G C = dist G D) (hHD : dist H D = dist H A)\n    (hE_arc : ∠ A E B + ∠ A C B = π)\n    (hF_arc : ∠ B F C + ∠ B A C = π)\n    (hG_arc : ∠ C G D + ∠ C A D = π)\n    (hH_arc : ∠ D H A + ∠ D B A = π)\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    ∃ P : EuclideanPlane, P ∈ line A C ∧ P ∈ line B D ∧ P ∈ line E G ∧ P ∈ line F H",
+  "flags": []
+}

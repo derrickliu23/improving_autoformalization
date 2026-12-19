@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2003_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2003_4 :=\n  ∃! n : ℕ,\n    n = (∑ k in Finset.range 17, (51 - 3*k)^2) + (∑ k in Finset.range 17, (49 - 3*k)*(50 - 3*k)) ∧\n    n = 30787 :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:18: error: unexpected token ':='; expected ':'\n    theorem rmo_2003_4 :="
+  ],
+  "input_tokens": 1267,
+  "output_tokens": 95,
+  "model_seconds": 1.84,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2003_4 :=\n  ∃! n : ℕ,\n    n = (∑ k in Finset.range 17, (51 - 3*k)^2) + (∑ k in Finset.range 17, (49 - 3*k)*(50 - 3*k)) ∧\n    n = 30787",
+  "flags": []
+}

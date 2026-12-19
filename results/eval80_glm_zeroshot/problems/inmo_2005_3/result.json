@@ -1,0 +1,22 @@
+{
+  "problem_id": "inmo_2005_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Polynomial Complex\n\ndef poly (i : Fin 3) (p q r : ℝ) : Polynomial ℝ :=\n  match i with\n  | 0 => C p * X^2 + C q * X + C r\n  | 1 => C q * X^2 + C (2 * r) * X + C p\n  | 2 => C r * X^2 + C (2 * p) * X + C q\n\ntheorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hne : ¬(p = q ∧ q = r))\n    (i j : Fin 3) (hij : i ≠ j) (α : ℂ)\n    (h_i : (poly i p q r).IsRoot α) (h_j : (poly j p q r).IsRoot α) :\n    α.im = 0 ∧ α.re < 0 ∧ (∀ k : Fin 3, k ≠ i ∧ k ≠ j → (poly k p q r).discr < 0) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:4: error: failed to compile definition, compiler IR check failed at 'poly._closed_0'. Error: depends on declaration 'Polynomial.semiring', which has no executable code; consider marking definition as 'noncomputable'\n    def poly (i : Fin 3) (p q r : ℝ) : Polynomial ℝ :=",
+    "12:33: error: Application type mismatch: In the application\n  (poly i p q r).IsRoot α\nthe argument\n  α\nhas type\n  ℂ : Type\nbut is expected to have type\n  ℝ : Type\n    (h_i : (poly i p q r).IsRoot α) (h_j : (poly j p q r).IsRoot α) :",
+    "12:65: error: Application type mismatch: In the application\n  (poly j p q r).IsRoot α\nthe argument\n  α\nhas type\n  ℂ : Type\nbut is expected to have type\n  ℝ : Type\n    (h_i : (poly i p q r).IsRoot α) (h_j : (poly j p q r).IsRoot α) :",
+    "13:56: error: Invalid field `discr`: The environment does not contain `Polynomial.discr`\n  poly k p q r\nhas type\n  ℝ[X]\n    α.im = 0 ∧ α.re < 0 ∧ (∀ k : Fin 3, k ≠ i ∧ k ≠ j → (poly k p q r).discr < 0) := by sorry"
+  ],
+  "input_tokens": 273,
+  "output_tokens": 24558,
+  "model_seconds": 458.49,
+  "header": "import Mathlib\nopen Polynomial Complex\n\n",
+  "statement": "def poly (i : Fin 3) (p q r : ℝ) : Polynomial ℝ :=\n  match i with\n  | 0 => C p * X^2 + C q * X + C r\n  | 1 => C q * X^2 + C (2 * r) * X + C p\n  | 2 => C r * X^2 + C (2 * p) * X + C q\n\ntheorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hne : ¬(p = q ∧ q = r))\n    (i j : Fin 3) (hij : i ≠ j) (α : ℂ)\n    (h_i : (poly i p q r).IsRoot α) (h_j : (poly j p q r).IsRoot α) :\n    α.im = 0 ∧ α.re < 0 ∧ (∀ k : Fin 3, k ≠ i ∧ k ≠ j → (poly k p q r).discr < 0)",
+  "flags": [
+    "aux_defs"
+  ]
+}

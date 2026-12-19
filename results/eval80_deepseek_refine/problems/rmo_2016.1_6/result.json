@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ndef ArithmeticProgression (seq : ℕ → ℕ) : Prop :=\n  ∃ a d, a > 0 ∧ d > 0 ∧ ∀ n, seq n = a + n * d\n\ntheorem rmo_2016_1_6 (seq : ℕ → ℕ) (h : ArithmeticProgression seq) :\n    ∃ (f : ℕ → ℕ) (hf : StrictMono f) (r : ℚ), r > 1 ∧ ∀ k, (seq (f (k+1)) : ℚ) = r * (seq (f k) : ℚ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24163,
+  "output_tokens": 9330,
+  "model_seconds": 270.51,
+  "header": "import Mathlib\n\n",
+  "statement": "def ArithmeticProgression (seq : ℕ → ℕ) : Prop :=\n  ∃ a d, a > 0 ∧ d > 0 ∧ ∀ n, seq n = a + n * d\n\ntheorem rmo_2016_1_6 (seq : ℕ → ℕ) (h : ArithmeticProgression seq) :\n    ∃ (f : ℕ → ℕ) (hf : StrictMono f) (r : ℚ), r > 1 ∧ ∀ k, (seq (f (k+1)) : ℚ) = r * (seq (f k) : ℚ)",
+  "flags": [
+    "aux_defs"
+  ]
+}

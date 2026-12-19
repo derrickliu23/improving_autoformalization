@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2001_2 : Set.Infinite { (x, y, z) : ℤ × ℤ × ℤ | x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) } := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 230,
+  "output_tokens": 2036,
+  "model_seconds": 50.78,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_2 : Set.Infinite { (x, y, z) : ℤ × ℤ × ℤ | x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) }",
+  "flags": []
+}

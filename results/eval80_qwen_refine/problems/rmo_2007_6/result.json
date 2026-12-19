@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2007_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2007_6 :\n    5 < √5 + 5 ^ (1 / 3 : ℝ) + 5 ^ (1 / 4 : ℝ) ∧\n    8 > √8 + 8 ^ (1 / 3 : ℝ) + 8 ^ (1 / 4 : ℝ) ∧\n    ∀ n : ℕ, 9 ≤ n → (n : ℝ) > √n + n ^ (1 / 3 : ℝ) + n ^ (1 / 4 : ℝ) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17619,
+  "output_tokens": 135,
+  "model_seconds": 3.21,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem rmo_2007_6 :\n    5 < √5 + 5 ^ (1 / 3 : ℝ) + 5 ^ (1 / 4 : ℝ) ∧\n    8 > √8 + 8 ^ (1 / 3 : ℝ) + 8 ^ (1 / 4 : ℝ) ∧\n    ∀ n : ℕ, 9 ≤ n → (n : ℝ) > √n + n ^ (1 / 3 : ℝ) + n ^ (1 / 4 : ℝ)",
+  "flags": []
+}

@@ -1,0 +1,18 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2014_1:\nIn a triangle ABC, let D be a point on the segment BC such that AB + BD = AC + CD. Suppose that the points B, C and the centroids of triangles ABD and ACD lie on a circle. Prove that AB = AC.\n",
+  "reply": "```lean\nimport Mathlib\n\nopen EuclideanGeometry\n\n/-- Represents a point lying on a segment. -/\ndef OnSegment {V : Type*} [NormedAddTorsor V Point] (P : Point) (A B : Point) : Prop :=\n  ∃ t ∈ Set.Icc 0 1, P = (1 - t) • A + t • B\n\n/-- Centroid of a triangle. -/\ndef Centroid (A B C : Point) : Point :=\n  (A + B + C) / 3\n\ntheorem inmo_2014_1 :\n  ∀ {V : Type*} [NormedAddTorsor V Point] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Fact (finrank V = 2)],\n    ∀ A B C D : Point,\n      OnSegment D B C →\n      (dist A B + dist B D = dist A C + dist C D) →\n      Concyclic B C (Centroid A B D) (Centroid A C D) →\n      dist A B = dist A C :=\nby sorry\n```",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\n/-- Represents a point lying on a segment. -/\ndef OnSegment {V : Type*} [NormedAddTorsor V Point] (P : Point) (A B : Point) : Prop :=\n  ∃ t ∈ Set.Icc 0 1, P = (1 - t) • A + t • B\n\n/-- Centroid of a triangle. -/\ndef Centroid (A B C : Point) : Point :=\n  (A + B + C) / 3\n\ntheorem inmo_2014_1 :\n  ∀ {V : Type*} [NormedAddTorsor V Point] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Fact (finrank V = 2)],\n    ∀ A B C D : Point,\n      OnSegment D B C →\n      (dist A B + dist B D = dist A C + dist C D) →\n      Concyclic B C (Centroid A B D) (Centroid A C D) →\n      dist A B = dist A C :=\nby sorry",
+  "errors": [
+    "6:27: error: failed to synthesize\n  SeminormedAddCommGroup V\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    def OnSegment {V : Type*} [NormedAddTorsor V Point] (P : Point) (A B : Point) : Prop :=",
+    "11:3: error: failed to synthesize\n  HAdd Point Point ?m.434\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (A + B + C) / 3",
+    "14:17: error: failed to synthesize\n  SeminormedAddCommGroup V\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    ∀ {V : Type*} [NormedAddTorsor V Point] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Fact (finrank V = 2)],",
+    "13:0: error: unused universe parameter 'u_1'\n    theorem inmo_2014_1 :"
+  ],
+  "input_tokens": 245,
+  "output_tokens": 240,
+  "stop_reason": "end_turn",
+  "model_seconds": 3.6177664170390926,
+  "validate_seconds": 0.044720874982886016,
+  "problem_id": "inmo_2014_1"
+}

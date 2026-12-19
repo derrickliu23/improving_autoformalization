@@ -1,0 +1,37 @@
+{
+  "problem_id": "rmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nimport Std.Data.Matrix\n\nopen Std\n\nvariable {n : Nat}\n\ndef is_row_permutation (row : Fin n → Nat) : Prop :=\n  ∀ k : Nat, 1 ≤ k ∧ k ≤ n → ∃ i : Fin n, row i = k\n\ndef is_symmetric (a : Matrix (Fin n) (Fin n) Nat) : Prop :=\n  ∀ i j : Fin n, a i j = a j i\n\ndef diagonal_list (a : Matrix (Fin n) (Fin n) Nat) : List Nat :=\n  List.map (fun i => a i i) (List.range n).map Fin.mk\n\ndef is_permutation_of_range (l : List Nat) (n : Nat) : Prop :=\n  l.length = n ∧ ∀ k : Nat, 1 ≤ k ∧ k ≤ n → List.count k l = 1\n\ntheorem rmo_2001_4 :\n  let a : Matrix (Fin n) (Fin n) Nat;\n  (∀ i : Fin n, is_row_permutation (fun j => a i j)) ∧\n  is_symmetric a ∧\n  Odd n\n  →\n  is_permutation_of_range (diagonal_list a) n :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/.elan/toolchains/leanprover--lean4---v4.22.0-rc3/lib/lean/Std/Data/Matrix.olean' of module Std.Data.Matrix does not exist\n    import Mathlib",
+    "4:5: error: unknown namespace 'Std'\n    open Std",
+    "8:30: error: unknown constant 'Unit'\n    def is_row_permutation (row : Fin n → Nat) : Prop :=",
+    "9:2: error: unknown constant 'Unit'\n    ∀ k : Nat, 1 ≤ k ∧ k ≤ n → ∃ i : Fin n, row i = k",
+    "8:4: error: unknown constant 'Lean.Name'\n    def is_row_permutation (row : Fin n → Nat) : Prop :=",
+    "9:15: error: expected token\n    ∀ k : Nat, 1 ≤ k ∧ k ≤ n → ∃ i : Fin n, row i = k",
+    "11:22: error: unknown constant 'Unit'\n    def is_symmetric (a : Matrix (Fin n) (Fin n) Nat) : Prop :=",
+    "12:2: error: unknown constant 'Unit'\n    ∀ i j : Fin n, a i j = a j i",
+    "11:4: error: unknown constant 'Lean.Name'\n    def is_symmetric (a : Matrix (Fin n) (Fin n) Nat) : Prop :=",
+    "12:23: error: expected token\n    ∀ i j : Fin n, a i j = a j i",
+    "14:23: error: unknown constant 'Unit'\n    def diagonal_list (a : Matrix (Fin n) (Fin n) Nat) : List Nat :=",
+    "14:53: error: unknown constant 'Unit'\n    def diagonal_list (a : Matrix (Fin n) (Fin n) Nat) : List Nat :=",
+    "15:2: error: unknown constant 'Unit'\n    List.map (fun i => a i i) (List.range n).map Fin.mk",
+    "14:4: error: unknown constant 'Lean.Name'\n    def diagonal_list (a : Matrix (Fin n) (Fin n) Nat) : List Nat :=",
+    "17:33: error: unknown constant 'Unit'\n    def is_permutation_of_range (l : List Nat) (n : Nat) : Prop :=",
+    "18:2: error: unknown constant 'Unit'\n    l.length = n ∧ ∀ k : Nat, 1 ≤ k ∧ k ≤ n → List.count k l = 1",
+    "17:4: error: unknown constant 'Lean.Name'\n    def is_permutation_of_range (l : List Nat) (n : Nat) : Prop :=",
+    "18:11: error: expected token\n    l.length = n ∧ ∀ k : Nat, 1 ≤ k ∧ k ≤ n → List.count k l = 1",
+    "21:36: error: unexpected token ';'; expected ':=' or '|'\n    let a : Matrix (Fin n) (Fin n) Nat;"
+  ],
+  "input_tokens": 296,
+  "output_tokens": 271,
+  "model_seconds": 4.51,
+  "header": "import Mathlib\nimport Std.Data.Matrix\n\nopen Std\n\n",
+  "statement": "variable {n : Nat}\n\ndef is_row_permutation (row : Fin n → Nat) : Prop :=\n  ∀ k : Nat, 1 ≤ k ∧ k ≤ n → ∃ i : Fin n, row i = k\n\ndef is_symmetric (a : Matrix (Fin n) (Fin n) Nat) : Prop :=\n  ∀ i j : Fin n, a i j = a j i\n\ndef diagonal_list (a : Matrix (Fin n) (Fin n) Nat) : List Nat :=\n  List.map (fun i => a i i) (List.range n).map Fin.mk\n\ndef is_permutation_of_range (l : List Nat) (n : Nat) : Prop :=\n  l.length = n ∧ ∀ k : Nat, 1 ≤ k ∧ k ≤ n → List.count k l = 1\n\ntheorem rmo_2001_4 :\n  let a : Matrix (Fin n) (Fin n) Nat;\n  (∀ i : Fin n, is_row_permutation (fun j => a i j)) ∧\n  is_symmetric a ∧\n  Odd n\n  →\n  is_permutation_of_range (diagonal_list a) n",
+  "flags": [
+    "aux_defs"
+  ]
+}

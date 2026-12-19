@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2009_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset Real Polynomial\nopen scoped Nat\n\ntheorem inmo_2009_6 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h : a ^ 3 + b ^ 3 = c ^ 3) :\n    a ^ 2 + b ^ 2 - c ^ 2 > 6 * (c - a) * (c - b) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17762,
+  "output_tokens": 2685,
+  "model_seconds": 41.51,
+  "header": "import Mathlib\n\nopen Finset Real Polynomial\nopen scoped Nat\n\n",
+  "statement": "theorem inmo_2009_6 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h : a ^ 3 + b ^ 3 = c ^ 3) :\n    a ^ 2 + b ^ 2 - c ^ 2 > 6 * (c - a) * (c - b)",
+  "flags": []
+}

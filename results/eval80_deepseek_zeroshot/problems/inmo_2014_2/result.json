@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2014_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\nopen Finset\n\ntheorem inmo_2014_2 (n : ℕ) : Even ((∑ i in Finset.Icc 1 n, n / i) + Nat.sqrt n) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 277,
+  "output_tokens": 2366,
+  "model_seconds": 61.58,
+  "header": "import Mathlib\n\nopen Nat\nopen Finset\n\n",
+  "statement": "theorem inmo_2014_2 (n : ℕ) : Even ((∑ i in Finset.Icc 1 n, n / i) + Nat.sqrt n)",
+  "flags": []
+}

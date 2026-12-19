@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset List\n\nopen Classical\n\n/-- A 6-digit number with digits in non-increasing order (left to right). -/\ndef nonIncreasingDigits (n : ℕ) : Prop :=\n  let d := (Nat.digits 10 n).reverse;\n  d.length = 6 ∧ List.Sorted (· ≥ ·) d\n\ntheorem inmo_2005_4 :\n  let seq := (Icc 100000 999999).filter nonIncreasingDigits |>.sort (· ≤ ·);\n  (List.get? seq 2004) = some 864110 := by sorry",
+  "compiled": true,
+  "rounds": 4,
+  "errors": [],
+  "input_tokens": 129678,
+  "output_tokens": 2493,
+  "model_seconds": 52.53,
+  "header": "import Mathlib\n\nopen Finset List\n\nopen Classical\n\n",
+  "statement": "/-- A 6-digit number with digits in non-increasing order (left to right). -/\ndef nonIncreasingDigits (n : ℕ) : Prop :=\n  let d := (Nat.digits 10 n).reverse;\n  d.length = 6 ∧ List.Sorted (· ≥ ·) d\n\ntheorem inmo_2005_4 :\n  let seq := (Icc 100000 999999).filter nonIncreasingDigits |>.sort (· ≤ ·);\n  (List.get? seq 2004) = some 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

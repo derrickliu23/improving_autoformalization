@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.5_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\n\ntheorem rmo_2013_5_5 (a1 b1 c1 : ℕ) :\n    let a2 := gcd b1 c1\n    let b2 := gcd c1 a1\n    let c2 := gcd a1 b1\n    let b3 := lcm c2 a2\n    let c3 := lcm a2 b2\n    in gcd b3 c3 = a2 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "10:23: error: unexpected token 'in'; expected term\n    let c3 := lcm a2 b2"
+  ],
+  "input_tokens": 337,
+  "output_tokens": 1689,
+  "model_seconds": 43.7,
+  "header": "import Mathlib\n\nopen Nat\n\n",
+  "statement": "theorem rmo_2013_5_5 (a1 b1 c1 : ℕ) :\n    let a2 := gcd b1 c1\n    let b2 := gcd c1 a1\n    let c2 := gcd a1 b1\n    let b3 := lcm c2 a2\n    let c3 := lcm a2 b2\n    in gcd b3 c3 = a2",
+  "flags": []
+}

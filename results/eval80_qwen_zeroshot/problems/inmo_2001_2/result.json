@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem inmo_2001_2 : ∀ n : ℤ, ∃ x y z : ℤ, x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 235,
+  "output_tokens": 68,
+  "model_seconds": 1.38,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_2 : ∀ n : ℤ, ∃ x y z : ℤ, x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x)",
+  "flags": []
+}

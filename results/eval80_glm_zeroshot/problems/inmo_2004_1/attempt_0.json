@@ -1,0 +1,17 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2004_1:\nConsider a convex quadrilateral ABCD, in which K, L, M, N are the midpoints of the sides AB, BC, CD, DA respectively. Suppose (a) BD bisects KM at Q; (b) QA = QB = QC = QD; and (c) LK/LM = CD/CB. Prove that ABCD is a square.\n",
+  "reply": "```lean\nimport Mathlib\nopen EuclideanGeometry\n\ndef ConvexQuadrilateral (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  ∃ (poly : Polygon (EuclideanSpace ℝ (Fin 2)) 4),\n    poly.vertices 0 = A ∧ poly.vertices 1 = B ∧ poly.vertices 2 = C ∧ poly.vertices 3 = D ∧\n    poly.IsConvex\n\ndef IsSquare (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n  angle A B C = Real.pi / 2 ∧ angle B C D = Real.pi / 2\n\ntheorem inmo_2004_1 (A B C D : EuclideanSpace ℝ (Fin 2))\n    (hconv : ConvexQuadrilateral A B C D)\n    (let K := (A + B) / 2)\n    (let L := (B + C) / 2)\n    (let M := (C + D) / 2)\n    (let N := (D + A) / 2)\n    (let Q := (K + M) / 2)\n    (hQon : Q ∈ segment B D)\n    (hdist : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (hratio : dist L K / dist L M = dist C D / dist C B) :\n    IsSquare A B C D := by sorry\n```",
+  "code": "import Mathlib\nopen EuclideanGeometry\n\ndef ConvexQuadrilateral (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  ∃ (poly : Polygon (EuclideanSpace ℝ (Fin 2)) 4),\n    poly.vertices 0 = A ∧ poly.vertices 1 = B ∧ poly.vertices 2 = C ∧ poly.vertices 3 = D ∧\n    poly.IsConvex\n\ndef IsSquare (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=\n  dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n  angle A B C = Real.pi / 2 ∧ angle B C D = Real.pi / 2\n\ntheorem inmo_2004_1 (A B C D : EuclideanSpace ℝ (Fin 2))\n    (hconv : ConvexQuadrilateral A B C D)\n    (let K := (A + B) / 2)\n    (let L := (B + C) / 2)\n    (let M := (C + D) / 2)\n    (let N := (D + A) / 2)\n    (let Q := (K + M) / 2)\n    (hQon : Q ∈ segment B D)\n    (hdist : dist Q A = dist Q B ∧ dist Q B = dist Q C ∧ dist Q C = dist Q D)\n    (hratio : dist L K / dist L M = dist C D / dist C B) :\n    IsSquare A B C D := by sorry",
+  "errors": [
+    "5:12: error: unknown identifier 'Polygon'\n    ∃ (poly : Polygon (EuclideanSpace ℝ (Fin 2)) 4),",
+    "9:4: error: 'IsSquare' has already been declared\n    def IsSquare (A B C D : EuclideanSpace ℝ (Fin 2)) : Prop :=",
+    "15:5: error: unexpected token 'let'; expected '_' or identifier\n    (let K := (A + B) / 2)"
+  ],
+  "input_tokens": 266,
+  "output_tokens": 27230,
+  "stop_reason": "end_turn",
+  "model_seconds": 557.364893416001,
+  "validate_seconds": 0.020687124982941896,
+  "problem_id": "inmo_2004_1"
+}

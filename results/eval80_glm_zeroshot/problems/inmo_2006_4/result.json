@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2006_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Finset\n\ndef block (c : Fin 8 × Fin 8) : Finset (Fin 9 × Fin 9) :=\n  let i := Fin.castSucc c.1\n  let j := Fin.castSucc c.2\n  {(i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)}\n\ntheorem inmo_2006_4 (red : Finset (Fin 9 × Fin 9)) (hred : red.card = 46) :\n    ∃ c : Fin 8 × Fin 8, (red ∩ block c).card ≥ 3 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 232,
+  "output_tokens": 5843,
+  "model_seconds": 91.3,
+  "header": "import Mathlib\nopen Finset\n\n",
+  "statement": "def block (c : Fin 8 × Fin 8) : Finset (Fin 9 × Fin 9) :=\n  let i := Fin.castSucc c.1\n  let j := Fin.castSucc c.2\n  {(i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1)}\n\ntheorem inmo_2006_4 (red : Finset (Fin 9 × Fin 9)) (hred : red.card = 46) :\n    ∃ c : Fin 8 × Fin 8, (red ∩ block c).card ≥ 3",
+  "flags": [
+    "aux_defs"
+  ]
+}

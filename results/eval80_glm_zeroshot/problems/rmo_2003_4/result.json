@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2003_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ndef validTriples : Finset (ℕ × ℕ × ℕ) :=\n  (Iic 100) ×ˢ ((Iic 100) ×ˢ (Iic 100)) |>.filter\n    fun ⟨x, ⟨y, z⟩⟩ => x ≤ y ∧ y ≤ z ∧ x + y + z ≤ 100\n\ntheorem rmo_2003_4 : validTriples.card = 30787 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1179,
+  "output_tokens": 6352,
+  "model_seconds": 113.93,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def validTriples : Finset (ℕ × ℕ × ℕ) :=\n  (Iic 100) ×ˢ ((Iic 100) ×ˢ (Iic 100)) |>.filter\n    fun ⟨x, ⟨y, z⟩⟩ => x ≤ y ∧ y ≤ z ∧ x + y + z ≤ 100\n\ntheorem rmo_2003_4 : validTriples.card = 30787",
+  "flags": [
+    "aux_defs"
+  ]
+}

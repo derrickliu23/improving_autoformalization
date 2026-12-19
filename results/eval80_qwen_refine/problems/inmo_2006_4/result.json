@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2006_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- We model the 9x9 chessboard as `Fin 9 × Fin 9`.\nA 2×2 block is defined by its top-left corner `(i, j)` where `i`, `j` are in `Fin 9` with `i.1 < 8` and `j.1 < 8`.\nThe four squares are `(i,j)`, `(i,j+1)`, `(i+1,j)`, `(i+1,j+1)`.\nWe state that for any set `R` of 46 red squares, there is such a block where at least three squares are red. -/\ntheorem inmo_2006_4 :\n    ∀ R : Finset (Fin 9 × Fin 9), #R = 46 →\n      ∃ i : Fin 9, ∃ j : Fin 9, i.val < 8 ∧ j.val < 8 ∧\n        let block : Finset (Fin 9 × Fin 9) := {(i, j), (i, j + 1), (i + 1, j), (i + 1, j + 1)};\n        #(block ∩ R) ≥ 3 :=\nby sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 73483,
+  "output_tokens": 2862,
+  "model_seconds": 48.03,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- We model the 9x9 chessboard as `Fin 9 × Fin 9`.\nA 2×2 block is defined by its top-left corner `(i, j)` where `i`, `j` are in `Fin 9` with `i.1 < 8` and `j.1 < 8`.\nThe four squares are `(i,j)`, `(i,j+1)`, `(i+1,j)`, `(i+1,j+1)`.\nWe state that for any set `R` of 46 red squares, there is such a block where at least three squares are red. -/\ntheorem inmo_2006_4 :\n    ∀ R : Finset (Fin 9 × Fin 9), #R = 46 →\n      ∃ i : Fin 9, ∃ j : Fin 9, i.val < 8 ∧ j.val < 8 ∧\n        let block : Finset (Fin 9 × Fin 9) := {(i, j), (i, j + 1), (i + 1, j), (i + 1, j + 1)};\n        #(block ∩ R) ≥ 3",
+  "flags": []
+}

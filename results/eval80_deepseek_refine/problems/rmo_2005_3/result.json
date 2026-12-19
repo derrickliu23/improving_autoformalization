@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2005_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2005_3 (a b c : ℝ) (h1 : |a - b| ≥ |c|) (h2 : |b - c| ≥ |a|) (h3 : |c - a| ≥ |b|) :\n    a = b + c ∨ b = a + c ∨ c = a + b := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 18220,
+  "output_tokens": 1082,
+  "model_seconds": 34.08,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem rmo_2005_3 (a b c : ℝ) (h1 : |a - b| ≥ |c|) (h2 : |b - c| ≥ |a|) (h3 : |c - a| ≥ |b|) :\n    a = b + c ∨ b = a + c ∨ c = a + b",
+  "flags": []
+}

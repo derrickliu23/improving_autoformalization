@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2018_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\nopen scoped Matrix\n\nabbrev P := EuclideanSpace ℝ (Fin 2)\n\ndef Γ1 (O1 A : P) : Set P := Metric.sphere O1 (dist O1 A)\ndef Γ2 (O2 A : P) : Set P := Metric.sphere O2 (dist O2 A)\n\ntheorem inmo_2018_3 (O1 O2 A B C D E F : P)\n    (hBΓ1 : B ∈ Γ1 O1 A)\n    (hBΓ2 : B ∈ Γ2 O2 A)\n    (hAB : A ≠ B)\n    (hObtuse : Angle O1 A O2 > π / 2)\n    (hNonCollinear : ¬ Collinear ℝ {O1, A, O2})\n    (hC : C ∈ Γ1 O1 A ∧ C ∈ circumsphere ![O1, A, O2] ∧ C ≠ A)\n    (hD : D ∈ Γ2 O2 A ∧ D ∈ circumsphere ![O1, A, O2] ∧ D ≠ A)\n    (hE : E ∈ affineSpan ℝ {B, C} ∧ E ∈ Γ2 O2 A ∧ E ≠ B)\n    (hF : F ∈ affineSpan ℝ {B, D} ∧ F ∈ Γ1 O1 A ∧ F ≠ B)\n    (hCB : C ≠ B) (hDB : D ≠ B) :\n    Concyclic {C, D, E, F} :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "15:15: error: Function expected at\n  Angle\nbut this term has type\n  ?m.731\n\nNote: Expected a function because this term is being applied to the argument\n  O1\n    (hObtuse : Angle O1 A O2 > π / 2)",
+    "17:28: error: Function expected at\n  circumsphere\nbut this term has type\n  ?m.3490\n\nNote: Expected a function because this term is being applied to the argument\n  ![O1, A, O2]\n    (hC : C ∈ Γ1 O1 A ∧ C ∈ circumsphere ![O1, A, O2] ∧ C ≠ A)",
+    "18:28: error: Function expected at\n  circumsphere\nbut this term has type\n  ?m.3490\n\nNote: Expected a function because this term is being applied to the argument\n  ![O1, A, O2]\n    (hD : D ∈ Γ2 O2 A ∧ D ∈ circumsphere ![O1, A, O2] ∧ D ≠ A)"
+  ],
+  "input_tokens": 298,
+  "output_tokens": 21729,
+  "model_seconds": 363.68,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\nopen scoped Matrix\n\n",
+  "statement": "abbrev P := EuclideanSpace ℝ (Fin 2)\n\ndef Γ1 (O1 A : P) : Set P := Metric.sphere O1 (dist O1 A)\ndef Γ2 (O2 A : P) : Set P := Metric.sphere O2 (dist O2 A)\n\ntheorem inmo_2018_3 (O1 O2 A B C D E F : P)\n    (hBΓ1 : B ∈ Γ1 O1 A)\n    (hBΓ2 : B ∈ Γ2 O2 A)\n    (hAB : A ≠ B)\n    (hObtuse : Angle O1 A O2 > π / 2)\n    (hNonCollinear : ¬ Collinear ℝ {O1, A, O2})\n    (hC : C ∈ Γ1 O1 A ∧ C ∈ circumsphere ![O1, A, O2] ∧ C ≠ A)\n    (hD : D ∈ Γ2 O2 A ∧ D ∈ circumsphere ![O1, A, O2] ∧ D ≠ A)\n    (hE : E ∈ affineSpan ℝ {B, C} ∧ E ∈ Γ2 O2 A ∧ E ≠ B)\n    (hF : F ∈ affineSpan ℝ {B, D} ∧ F ∈ Γ1 O1 A ∧ F ≠ B)\n    (hCB : C ≠ B) (hDB : D ≠ B) :\n    Concyclic {C, D, E, F}",
+  "flags": [
+    "aux_defs"
+  ]
+}

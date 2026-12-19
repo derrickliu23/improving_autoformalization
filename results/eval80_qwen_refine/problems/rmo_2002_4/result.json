@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2002_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2002_4 :\n    ∀ (A B : Finset ℕ) (hA : #A = 5) (hB : #B = 5) (hdj : Disjoint A B) (hu : A ∪ B = Icc 1 10)\n      (a : Fin 5 → ℕ) (ha : A = univ.image a ∧ StrictMono a)\n      (b : Fin 5 → ℕ) (hb : B = univ.image b ∧ StrictMono (fun i => b (4 - i))),\n      (∀ j : Fin 5, max (a j) (b j) ≥ 6) ∧\n      ∑ j : Fin 5, Int.natAbs (↑(a j) - ↑(b j)) = 25 := by sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 73119,
+  "output_tokens": 2919,
+  "model_seconds": 47.66,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2002_4 :\n    ∀ (A B : Finset ℕ) (hA : #A = 5) (hB : #B = 5) (hdj : Disjoint A B) (hu : A ∪ B = Icc 1 10)\n      (a : Fin 5 → ℕ) (ha : A = univ.image a ∧ StrictMono a)\n      (b : Fin 5 → ℕ) (hb : B = univ.image b ∧ StrictMono (fun i => b (4 - i))),\n      (∀ j : Fin 5, max (a j) (b j) ≥ 6) ∧\n      ∑ j : Fin 5, Int.natAbs (↑(a j) - ↑(b j)) = 25",
+  "flags": []
+}

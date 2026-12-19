@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2021_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\nopen Sym2\n\n-- Cards are numbered 1 to 52, represented by Fin 52 (0 to 51)\nabbrev Fin52 := Fin 52\n\ndef consecutive (a b : Fin52) : Bool :=\n  (a.val + 1 = b.val) ∨ (b.val + 1 = a.val)\n\ndef answer (σ : Equiv.Perm Fin52) : Sym2 Fin52 → Bool :=\n  Sym2.lift ⟨fun a b => consecutive (σ a) (σ b), by\n    intro a b\n    simp [consecutive, or_comm]⟩\n\ninductive Strategy : ℕ → Type\n  | guess (p : Sym2 Fin52) : Strategy 0\n  | query (p : Sym2 Fin52) (yes : Strategy k) (no : Strategy k) : Strategy (k+1)\n\ndef run (σ : Equiv.Perm Fin52) : ∀ {k}, Strategy k → Sym2 Fin52\n  | 0, Strategy.guess p => p\n  | k+1, Strategy.query p yes no =>\n      if answer σ p then run σ yes else run σ no\n\ndef wins (σ : Equiv.Perm Fin52) {k} (s : Strategy k) : Prop :=\n  answer σ (run σ s) = true\n\ndef solves (k : ℕ) : Prop :=\n  ∃ (s : Strategy k), ∀ (σ : Equiv.Perm Fin52), wins σ s\n\ntheorem inmo_2021_4 (k : ℕ) : solves k ↔ 50 ≤ k := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 49160,
+  "output_tokens": 10846,
+  "model_seconds": 350.51,
+  "header": "import Mathlib\n\nopen Finset\nopen Sym2\n\n-- Cards are numbered 1 to 52, represented by Fin 52 (0 to 51)\n",
+  "statement": "abbrev Fin52 := Fin 52\n\ndef consecutive (a b : Fin52) : Bool :=\n  (a.val + 1 = b.val) ∨ (b.val + 1 = a.val)\n\ndef answer (σ : Equiv.Perm Fin52) : Sym2 Fin52 → Bool :=\n  Sym2.lift ⟨fun a b => consecutive (σ a) (σ b), by\n    intro a b\n    simp [consecutive, or_comm]⟩\n\ninductive Strategy : ℕ → Type\n  | guess (p : Sym2 Fin52) : Strategy 0\n  | query (p : Sym2 Fin52) (yes : Strategy k) (no : Strategy k) : Strategy (k+1)\n\ndef run (σ : Equiv.Perm Fin52) : ∀ {k}, Strategy k → Sym2 Fin52\n  | 0, Strategy.guess p => p\n  | k+1, Strategy.query p yes no =>\n      if answer σ p then run σ yes else run σ no\n\ndef wins (σ : Equiv.Perm Fin52) {k} (s : Strategy k) : Prop :=\n  answer σ (run σ s) = true\n\ndef solves (k : ℕ) : Prop :=\n  ∃ (s : Strategy k), ∀ (σ : Equiv.Perm Fin52), wins σ s\n\ntheorem inmo_2021_4 (k : ℕ) : solves k ↔ 50 ≤ k",
+  "flags": [
+    "aux_defs"
+  ]
+}

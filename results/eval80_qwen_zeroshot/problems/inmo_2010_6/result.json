@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ndef inmo_2010_6_seq : Nat → Nat\n| 0 => 0\n| 1 => 1\n| n + 2 => 2 * inmo_2010_6_seq (n + 1) + inmo_2010_6_seq n\n\ntheorem inmo_2010_6 :\n  (∀ m > 0, ∀ j ≤ m, (2 * inmo_2010_6_seq m) ∣ (inmo_2010_6_seq (m + j) + ((-1 : Int)^j * inmo_2010_6_seq (m - j)))) ∧\n  (∀ n k, 2^k ∣ n → 2^k ∣ inmo_2010_6_seq n) :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:48: error: type mismatch\n  ↑(inmo_2010_6_seq (m + j)) + (-1) ^ j * ↑(inmo_2010_6_seq (m - j))\nhas type\n  ℤ : outParam Type\nbut is expected to have type\n  ℕ : Type\n    (∀ m > 0, ∀ j ≤ m, (2 * inmo_2010_6_seq m) ∣ (inmo_2010_6_seq (m + j) + ((-1 : Int)^j * inmo_2010_6_seq (m - j)))) ∧"
+  ],
+  "input_tokens": 356,
+  "output_tokens": 196,
+  "model_seconds": 3.09,
+  "header": "import Mathlib\n\n",
+  "statement": "def inmo_2010_6_seq : Nat → Nat\n| 0 => 0\n| 1 => 1\n| n + 2 => 2 * inmo_2010_6_seq (n + 1) + inmo_2010_6_seq n\n\ntheorem inmo_2010_6 :\n  (∀ m > 0, ∀ j ≤ m, (2 * inmo_2010_6_seq m) ∣ (inmo_2010_6_seq (m + j) + ((-1 : Int)^j * inmo_2010_6_seq (m - j)))) ∧\n  (∀ n k, 2^k ∣ n → 2^k ∣ inmo_2010_6_seq n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

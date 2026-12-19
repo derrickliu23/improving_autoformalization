@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Set\n\ntheorem inmo_2008_3 (A : Set ℝ) (hA : ∃ (s : Finset ℝ), s.card = 4 ∧ s ⊆ A)\n    (h : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → ∃ q : ℚ, (q : ℝ) = a ^ 2 + b * c) :\n    ∃ (M : ℕ) (hM : M > 0), ∀ a ∈ A, ∃ q : ℚ, (q : ℝ) = a * Real.sqrt (M : ℝ) := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:73: error: Application type mismatch: In the application\n  s ⊆ A\nthe argument\n  A\nhas type\n  Set ℝ : Type\nbut is expected to have type\n  Finset ℝ : Type\n    theorem inmo_2008_3 (A : Set ℝ) (hA : ∃ (s : Finset ℝ), s.card = 4 ∧ s ⊆ A)"
+  ],
+  "input_tokens": 252,
+  "output_tokens": 5282,
+  "model_seconds": 171.42,
+  "header": "import Mathlib\n\nopen Set\n\n",
+  "statement": "theorem inmo_2008_3 (A : Set ℝ) (hA : ∃ (s : Finset ℝ), s.card = 4 ∧ s ⊆ A)\n    (h : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → ∃ q : ℚ, (q : ℝ) = a ^ 2 + b * c) :\n    ∃ (M : ℕ) (hM : M > 0), ∀ a ∈ A, ∃ q : ℚ, (q : ℝ) = a * Real.sqrt (M : ℝ)",
+  "flags": []
+}

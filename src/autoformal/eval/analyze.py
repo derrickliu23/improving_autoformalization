@@ -1,7 +1,7 @@
 """Tables and plots for scored runs (`results/<run>/results.jsonl` + `eval.jsonl`).
 
     python -m autoformal.eval.analyze                       # the four eval80 runs, writes results/analysis_eval80/
-    python -m autoformal.eval.analyze --out DIR --problem-set configs/indimathbench_eval80_answerfree.json
+    python -m autoformal.eval.analyze --out DIR --problem-set configs/indimathbench_eval80.json
 
 Needs matplotlib (`pip install -e ".[analysis]"`). It reads what `autoformal.run` and `autoformal.eval.run_eval`
 wrote and calls no model or Lean.
@@ -10,12 +10,15 @@ Problem groups: the four categories (without the problems that were given their 
 given their solution ("with solution"), and all problems. GTED is only defined for problems that compiled, so
 GTED statistics are over compiled problems; BEq+ counts are out of every problem in the group.
 
-Outputs (CSV and Markdown tables, PNG plots):
-  gted_stats        GTED count/mean/std/quartiles per run x group, and over all compiled problems
-  beq_counts        BEq+ true / compiled / group size per run x group
-  correlation       GTED Pearson and Spearman correlation between two runs, on problems both compiled
-  beq_overlap       BEq+ successes of two runs: both / only one / only the other (problem ids listed)
-  beq_by_group.png, gted_by_group.png, gted_scatter_<pair>.png, beq_overlap_<pair>.png
+Outputs (in --out):
+  beq_by_group.png, gted_by_group.png   the main plots, per run and problem group
+  beq_venn_refine.png                   BEq+ successes shared by the three refinement runs
+  summary.csv                           one row per run: BEq+, mean GTED, GTED > 0.9 count, compile count (like the paper's Table 2)
+  gted_stats.csv                        GTED count/mean/std/quartiles per run x group, and over all compiled problems
+  beq_counts.csv                        BEq+ true / compiled / group size per run x group
+  correlation.csv                       GTED Pearson and Spearman correlation between two models under the same setting
+  beq_venn_refine.csv                   the seven Venn regions with their problem ids
+  gted_scatter_<pair>.png               only with --scatter
 """
 
 from __future__ import annotations
@@ -148,6 +151,18 @@ def beq_counts(runs: list[Run], groups: dict[str, list[str]]) -> list[dict]:
     return rows
 
 
+def summary_table(runs: list[Run], ids: list[str]) -> list[dict]:
+    """One row per run, laid out like Table 2 of the IndiMathBench paper (BEq, GTED mean, compile counts)."""
+    rows = []
+    for run in runs:
+        gted = [g for i in ids if (g := run.gted(i)) is not None]
+        rows.append({"run": run.label, f"BEq+ ({len(ids)})": sum(run.beq(i) for i in ids),
+                     "GTED mean (over compiled)": round(sum(gted) / len(gted), 3) if gted else "",
+                     "GTED > 0.9": sum(g > 0.9 for g in gted),
+                     f"Compile ({len(ids)})": sum(run.compiled(i) for i in ids)})
+    return rows
+
+
 def correlation_rows(a: Run, b: Run, groups: dict[str, list[str]]) -> list[dict]:
     rows = []
     for name, ids in groups.items():
@@ -157,35 +172,30 @@ def correlation_rows(a: Run, b: Run, groups: dict[str, list[str]]) -> list[dict]
     return rows
 
 
-def overlap(a: Run, b: Run, ids: list[str]) -> dict:
-    sa, sb = {i for i in ids if a.beq(i)}, {i for i in ids if b.beq(i)}
-    both, only_a, only_b = sa & sb, sa - sb, sb - sa
-    union = sa | sb
-    return {"pair": f"{a.label} vs {b.label}", f"{a.label} total": len(sa), f"{b.label} total": len(sb),
-            "both": len(both), f"only {a.label}": len(only_a), f"only {b.label}": len(only_b),
-            "jaccard": len(both) / len(union) if union else "",
-            "both_ids": " ".join(sorted(both)), f"only_{a.label}_ids": " ".join(sorted(only_a)),
-            f"only_{b.label}_ids": " ".join(sorted(only_b))}
+def venn_regions(runs: list[Run], ids: list[str]) -> list[dict]:
+    """For three runs: the problems whose BEq+ succeeded in exactly each combination of runs (7 regions)."""
+    assert len(runs) == 3
+    sets = [{i for i in ids if r.beq(i)} for r in runs]
+    rows = []
+    for mask in range(7, 0, -1):
+        members = [k for k in range(3) if mask >> k & 1]
+        region = {i for i in ids if all((i in sets[k]) == (k in members) for k in range(3))}
+        name = " + ".join(runs[k].label for k in members)
+        rows.append({"region": ("only " + name) if len(members) == 1 else name,
+                     "mask": "".join(str(mask >> k & 1) for k in range(3)),
+                     "n": len(region), "ids": " ".join(sorted(region))})
+    return rows
 
 
 # --- output --------------------------------------------------------------------------------------
 
-def fmt(v) -> str:
-    return f"{v:.3f}" if isinstance(v, float) else str(v)
-
-
 def write_table(rows: list[dict], path: Path) -> None:
-    """Write `path` (.csv) and a `.md` copy."""
     if not rows:
         return
-    cols = list(rows[0])
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols)
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    md += ["| " + " | ".join(fmt(r.get(c, "")) for c in cols) + " |" for r in rows]
-    path.with_suffix(".md").write_text("\n".join(md) + "\n")
 
 
 # --- plots ---------------------------------------------------------------------------------------
@@ -310,23 +320,30 @@ def plot_scatter(a: Run, b: Run, ids: list[str], category: dict[str, str], path:
     plt.close(fig)
 
 
-def plot_overlap(a: Run, b: Run, ids: list[str], path: Path):
+def plot_venn(runs: list[Run], ids: list[str], path: Path):
+    """Three-set Venn of BEq+ successes, one circle per run, the number of problems in each region."""
     import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle
 
-    o = overlap(a, b, ids)
-    parts = [(f"only {a.label}", o[f"only {a.label}"], ORANGE), ("both", o["both"], BLUE),
-             (f"only {b.label}", o[f"only {b.label}"], GREEN)]
-    fig, ax = plt.subplots(figsize=(7.5, 2.0), facecolor="white")
-    left = 0
-    for name, n, color in parts:
-        ax.barh([0], [n], left=left, color=color, edgecolor="white", linewidth=2, height=0.55)
-        if n:
-            ax.text(left + n / 2, 0, str(n), ha="center", va="center", color="white", fontsize=11, fontweight="bold")
-        ax.text(left + n / 2, 0.45, name, ha="center", va="bottom", fontsize=8.5, color=INK)
-        left += n
-    ax.set_xlim(0, max(left, 1)); ax.set_ylim(-0.5, 1.0)
-    ax.axis("off")
-    ax.set_title(f"BEq+ successes: {a.label} vs {b.label} (union {left} problems)", loc="left", color=INK, fontsize=11)
+    rows = {r["mask"]: r["n"] for r in venn_regions(runs, ids)}
+    centers = [(-0.5, 0.3), (0.5, 0.3), (0.0, -0.57)]  # circle k <-> bit k of the mask
+    # label positions for each mask (bit k set = inside circle k)
+    spots = {"100": (-1.0, 0.55), "010": (1.0, 0.55), "001": (0.0, -1.2), "110": (0.0, 0.62),
+             "101": (-0.55, -0.35), "011": (0.55, -0.35), "111": (0.0, 0.05)}
+    fig, ax = plt.subplots(figsize=(6.4, 5.6), facecolor="white")
+    for (x, y), r in zip(centers, runs):
+        color = _run_look(r.label)["color"]
+        ax.add_patch(Circle((x, y), 1.0, facecolor=color, alpha=0.30, edgecolor=color, linewidth=2))
+    for mask, (x, y) in spots.items():
+        ax.text(x, y, str(rows[mask]), ha="center", va="center", fontsize=15, fontweight="bold", color=INK)
+    names = [(-1.25, 1.45), (1.25, 1.45), (0.0, -1.85)]  # run names outside the circles
+    for k, (r, (x, y)) in enumerate(zip(runs, names)):
+        total = sum(n for m, n in rows.items() if m[k] == "1")
+        ax.text(x, y, f"{r.label}\n{total} BEq+", ha="center", va="center", fontsize=10, color=INK)
+    ax.set_xlim(-2.2, 2.2); ax.set_ylim(-2.1, 1.9); ax.set_aspect("equal"); ax.axis("off")
+    union = sum(rows.values())
+    ax.set_title(f"BEq+ successes of the refinement runs ({union} of {len(ids)} problems solved by at least one)",
+                 loc="center", color=INK, fontsize=10.5)
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
@@ -339,10 +356,11 @@ def main() -> None:
     ap.add_argument("--results-dir", type=Path, default=Path("results"))
     ap.add_argument("--run", action="append", metavar="LABEL=DIR",
                     help="a scored run (DIR under --results-dir); repeat. Default: the eval80 runs (Qwen, DeepSeek, GLM-5; those scored)")
-    ap.add_argument("--problem-set", type=Path, default=Path("configs/indimathbench_eval80_answerfree.json"))
+    ap.add_argument("--problem-set", type=Path, default=Path("configs/indimathbench_eval80.json"))
     ap.add_argument("--pair", nargs=2, action="append", metavar=("A", "B"),
                     help="two run labels to compare; repeat. Default: every two models under the same setting")
     ap.add_argument("--out", type=Path, default=Path("results/analysis_eval80"))
+    ap.add_argument("--scatter", action="store_true", help="also write a GTED scatter plot for each pair")
     args = ap.parse_args()
 
     specs = dict(kv.split("=", 1) for kv in args.run) if args.run else DEFAULT_RUNS
@@ -359,19 +377,23 @@ def main() -> None:
 
     extra = helper_groups(all_ids)
     table_groups = {**groups, **{k: v for k, v in extra.items() if v}}
+    write_table(summary_table(runs, all_ids), args.out / "summary.csv")
     write_table(gted_stats(runs, table_groups), args.out / "gted_stats.csv")
     write_table(beq_counts(runs, table_groups), args.out / "beq_counts.csv")
     corr = []
     for a_label, b_label in pairs:
         a, b = by_label[a_label], by_label[b_label]
         corr += correlation_rows(a, b, groups)
-        stem = f"{a_label}_{b_label}".lower().replace(" ", "-")
-        write_table([overlap(a, b, all_ids)], args.out / f"beq_overlap_{stem}.csv")
-        plot_scatter(a, b, all_ids, category, args.out / f"gted_scatter_{stem}.png")
-        plot_overlap(a, b, all_ids, args.out / f"beq_overlap_{stem}.png")
+        if args.scatter:
+            stem = f"{a_label}_{b_label}".lower().replace(" ", "-")
+            plot_scatter(a, b, all_ids, category, args.out / f"gted_scatter_{stem}.png")
     write_table(corr, args.out / "correlation.csv")
     plot_beq_by_group(runs, groups, args.out / "beq_by_group.png")
     plot_gted_by_group(runs, groups, args.out / "gted_by_group.png")
+    refine = [r for r in runs if r.label.endswith("refine")]
+    if len(refine) == 3:
+        write_table(venn_regions(refine, all_ids), args.out / "beq_venn_refine.csv")
+        plot_venn(refine, all_ids, args.out / "beq_venn_refine.png")
     print(f"wrote tables and plots to {args.out}")
 
 

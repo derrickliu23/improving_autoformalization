@@ -1,0 +1,24 @@
+{
+  "problem_id": "inmo_2020_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\n\ndef all_strominos : Finset (Finset (Fin 5 × Fin 5)) :=\n  let horiz : Finset (Finset (Fin 5 × Fin 5)) :=\n    (univ : Finset (Fin 5 × Fin 3)).image fun ⟨i, j⟩ =>\n      let j0 : Fin 5 := j.castLT (by decide)\n      {(i, j0), (i, j0.succ), (i, j0.succ.succ)}\n  let vert : Finset (Finset (Fin 5 × Fin 5)) :=\n    (univ : Finset (Fin 3 × Fin 5)).image fun ⟨i, j⟩ =>\n      let i0 : Fin 5 := i.castLT (by decide)\n      {(i0, j), (i0.succ, j), (i0.succ.succ, j)}\n  horiz ∪ vert\n\ntheorem inmo_2020_6 : ¬ ∃ (S : Multiset (Finset (Fin 5 × Fin 5))),\n    S.card = 16 ∧\n    (∀ s ∈ S, s ∈ all_strominos) ∧\n    (∀ p : Fin 5 × Fin 5, 1 ≤ (S.filter (fun s => p ∈ s)).card ∧ (S.filter (fun s => p ∈ s)).card ≤ 2) := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "8:6: error: failed to synthesize\n  Singleton (Fin 5 × Fin (5 + 1 + 1)) (Finset (Fin 5 × Fin 5))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    {(i, j0), (i, j0.succ), (i, j0.succ.succ)}",
+    "8:6: error: failed to synthesize\n  Insert (Fin 5 × Fin (5 + 1)) (Finset (Fin 5 × Fin 5))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    {(i, j0), (i, j0.succ), (i, j0.succ.succ)}",
+    "12:6: error: failed to synthesize\n  Singleton (Fin (5 + 1 + 1) × Fin 5) (Finset (Fin 5 × Fin 5))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    {(i0, j), (i0.succ, j), (i0.succ.succ, j)}",
+    "12:6: error: failed to synthesize\n  Insert (Fin (5 + 1) × Fin 5) (Finset (Fin 5 × Fin 5))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    {(i0, j), (i0.succ, j), (i0.succ.succ, j)}",
+    "7:37: error: expected type must not contain free variables\n  ↑j < 5\nUse the '+revert' option to automatically cleanup and revert free variables.\n    let j0 : Fin 5 := j.castLT (by decide)",
+    "11:37: error: expected type must not contain free variables\n  ↑i < 5\nUse the '+revert' option to automatically cleanup and revert free variables.\n    let i0 : Fin 5 := i.castLT (by decide)"
+  ],
+  "input_tokens": 267,
+  "output_tokens": 8055,
+  "model_seconds": 193.2,
+  "header": "import Mathlib\nopen Finset\n\n",
+  "statement": "def all_strominos : Finset (Finset (Fin 5 × Fin 5)) :=\n  let horiz : Finset (Finset (Fin 5 × Fin 5)) :=\n    (univ : Finset (Fin 5 × Fin 3)).image fun ⟨i, j⟩ =>\n      let j0 : Fin 5 := j.castLT (by decide)\n      {(i, j0), (i, j0.succ), (i, j0.succ.succ)}\n  let vert : Finset (Finset (Fin 5 × Fin 5)) :=\n    (univ : Finset (Fin 3 × Fin 5)).image fun ⟨i, j⟩ =>\n      let i0 : Fin 5 := i.castLT (by decide)\n      {(i0, j), (i0.succ, j), (i0.succ.succ, j)}\n  horiz ∪ vert\n\ntheorem inmo_2020_6 : ¬ ∃ (S : Multiset (Finset (Fin 5 × Fin 5))),\n    S.card = 16 ∧\n    (∀ s ∈ S, s ∈ all_strominos) ∧\n    (∀ p : Fin 5 × Fin 5, 1 ≤ (S.filter (fun s => p ∈ s)).card ∧ (S.filter (fun s => p ∈ s)).card ≤ 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

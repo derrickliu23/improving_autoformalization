@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2018_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Nat\n\ndef TileFunc (n : ℕ) : ℕ :=\n  if n = 0 then 1\n  else if n = 1 then 2\n  else TileFunc (n - 1) + TileFunc (n - 1) + TileFunc (n - 2)\n\n-- Explanation of definition:\n-- We define t_n recursively:\n-- - Base case: t_0 = 1 (one way to tile zero length)\n-- - t_1: two 1x1 tiles (red, green) → t_1 = 2\n-- - For n ≥ 2: \n--   - Place a red tile: t_{n-1} ways\n--   - Place a green tile: t_{n-1} ways\n--   - Place a blue domino (1x2): t_{n-2} ways\n-- So t_n = 2 * t_{n-1} + t_{n-2} for n ≥ 2.\n\n-- But note: above definition is not well-founded due to duplication in conditionals.\n-- Let's correctly define the recurrence.\n\ndef t : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 2 * t (n + 1) + t n\n\ntheorem inmo_2018_2 : ∀ n : ℕ, (t n) ∣ (t (2 * n + 1)) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 283,
+  "output_tokens": 322,
+  "model_seconds": 5.05,
+  "header": "import Mathlib\n\nopen Nat\n\n",
+  "statement": "def TileFunc (n : ℕ) : ℕ :=\n  if n = 0 then 1\n  else if n = 1 then 2\n  else TileFunc (n - 1) + TileFunc (n - 1) + TileFunc (n - 2)\n\n-- Explanation of definition:\n-- We define t_n recursively:\n-- - Base case: t_0 = 1 (one way to tile zero length)\n-- - t_1: two 1x1 tiles (red, green) → t_1 = 2\n-- - For n ≥ 2: \n--   - Place a red tile: t_{n-1} ways\n--   - Place a green tile: t_{n-1} ways\n--   - Place a blue domino (1x2): t_{n-2} ways\n-- So t_n = 2 * t_{n-1} + t_{n-2} for n ≥ 2.\n\n-- But note: above definition is not well-founded due to duplication in conditionals.\n-- Let's correctly define the recurrence.\n\ndef t : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | n + 2 => 2 * t (n + 1) + t n\n\ntheorem inmo_2018_2 : ∀ n : ℕ, (t n) ∣ (t (2 * n + 1))",
+  "flags": [
+    "aux_defs"
+  ]
+}

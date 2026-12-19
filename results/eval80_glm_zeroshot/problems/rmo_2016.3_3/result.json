@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.3_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2016_3_3 (a b c d e f : ℤ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (hd : d > 0) (he : e > 0) (hf : f > 0)\n    (h1 : a * d < c * b) (h2 : c * f < e * d) (h3 : a * f - b * e = -1) : d ≥ b + f := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 256,
+  "output_tokens": 4071,
+  "model_seconds": 71.26,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2016_3_3 (a b c d e f : ℤ) (ha : a > 0) (hb : b > 0) (hc : c > 0) (hd : d > 0) (he : e > 0) (hf : f > 0)\n    (h1 : a * d < c * b) (h2 : c * f < e * d) (h3 : a * f - b * e = -1) : d ≥ b + f",
+  "flags": []
+}

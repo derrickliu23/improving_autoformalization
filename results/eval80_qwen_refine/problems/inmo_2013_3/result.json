@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2013_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Polynomial\nopen scoped Nat\n\ntheorem inmo_2013_3 (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habcd : a ≥ b ∧ b ≥ c ∧ c ≥ d) :\n    ∀ x : ℤ, ¬ (eval x ( (X : Polynomial ℤ)^4 - C ↑a * X^3 - C ↑b * X^2 - C ↑c * X - C ↑d ) = 0) :=\n  by sorry",
+  "compiled": false,
+  "rounds": 6,
+  "errors": [
+    "7:25: error: failed to synthesize\n  HSub ℤ[X] ℕ[X] (?m.9343 x)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    ∀ x : ℤ, ¬ (eval x ( (X : Polynomial ℤ)^4 - C ↑a * X^3 - C ↑b * X^2 - C ↑c * X - C ↑d ) = 0) :="
+  ],
+  "input_tokens": 136458,
+  "output_tokens": 4113,
+  "model_seconds": 68.31,
+  "header": "import Mathlib\n\nopen Polynomial\nopen scoped Nat\n\n",
+  "statement": "theorem inmo_2013_3 (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (habcd : a ≥ b ∧ b ≥ c ∧ c ≥ d) :\n    ∀ x : ℤ, ¬ (eval x ( (X : Polynomial ℤ)^4 - C ↑a * X^3 - C ↑b * X^2 - C ↑c * X - C ↑d ) = 0)",
+  "flags": []
+}

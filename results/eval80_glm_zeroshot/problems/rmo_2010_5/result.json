@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2010_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen EuclideanGeometry Real Affine\n\nabbrev P := EuclideanSpace ℝ (Fin 2)\n\nnoncomputable def reflection_across_line (A E F : P) (hEF : E ≠ F) : P :=\n  let v := F - E\n  let proj := ((A - E) ⬝ v / (v ⬝ v)) * v\n  let foot := E + proj\n  foot + (foot - A)\n\ntheorem rmo_2010_5 (A B C E F : P)\n    (h_ne : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hA : angle B A C = π / 3)\n    (hE : Sbtw ℝ A E C)\n    (hE_bis : angle A B E = angle E B C)\n    (hF : Sbtw ℝ A F B)\n    (hF_bis : angle A C F = angle F C B)\n    (hEF : E ≠ F) :\n    let M := reflection_across_line A E F hEF\n    Wbtw ℝ B M C := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "8:23: error: expected token\n    let proj := ((A - E) ⬝ v / (v ⬝ v)) * v"
+  ],
+  "input_tokens": 249,
+  "output_tokens": 21792,
+  "model_seconds": 433.29,
+  "header": "import Mathlib\nopen EuclideanGeometry Real Affine\n\n",
+  "statement": "abbrev P := EuclideanSpace ℝ (Fin 2)\n\nnoncomputable def reflection_across_line (A E F : P) (hEF : E ≠ F) : P :=\n  let v := F - E\n  let proj := ((A - E) ⬝ v / (v ⬝ v)) * v\n  let foot := E + proj\n  foot + (foot - A)\n\ntheorem rmo_2010_5 (A B C E F : P)\n    (h_ne : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hA : angle B A C = π / 3)\n    (hE : Sbtw ℝ A E C)\n    (hE_bis : angle A B E = angle E B C)\n    (hF : Sbtw ℝ A F B)\n    (hF_bis : angle A C F = angle F C B)\n    (hEF : E ≠ F) :\n    let M := reflection_across_line A E F hEF\n    Wbtw ℝ B M C",
+  "flags": [
+    "aux_defs"
+  ]
+}

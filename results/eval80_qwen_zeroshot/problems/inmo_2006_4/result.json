@@ -1,0 +1,26 @@
+{
+  "problem_id": "inmo_2006_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\n/-- A position on the 9x9 chess board -/\ndef Pos := Fin 9 × Fin 9\n\n/-- A red coloring is a set of 46 positions -/\ndef Coloring (R : Set Pos) : Prop := R.card = 46\n\n/-- A 2x2 block is defined by its top-left corner, which must be in Fin 8 × Fin 8 -/\ndef TwoByTwoBlock (tl : Fin 8 × Fin 8) : Set Pos :=\n  { (tl.1, tl.2),\n    (tl.1, tl.2 + 1),\n    (tl.1 + 1, tl.2),\n    (tl.1 + 1, tl.2 + 1) }\n\n/-- The number of red squares in a given 2x2 block -/\ndef redCountInBlock (R : Set Pos) (tl : Fin 8 × Fin 8) : ℕ :=\n  (R ∩ TwoByTwoBlock tl).card\n\n/-- The statement of IMO 2006 Shortlist Problem 4: \n  In any coloring of 46 squares of a 9×9 board red, \n  there exists some 2×2 block containing at least three red squares. -/\ntheorem inmo_2006_4 : ∀ (R : Set Pos), Coloring R → ∃ (tl : Fin 8 × Fin 8), redCountInBlock R tl ≥ 3 :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "7:37: error: Invalid field `card`: The environment does not contain `Set.card`\n  R\nhas type\n  Set Pos\n    def Coloring (R : Set Pos) : Prop := R.card = 46",
+    "7:37: error: Invalid field notation: Type is not of the form `C ...` where C is a constant\n  R\nhas type\n  Pos → Prop\n    def Coloring (R : Set Pos) : Prop := R.card = 46",
+    "11:2: error: failed to synthesize\n  Singleton (Fin 8 × Fin 8) (Set Pos)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    { (tl.1, tl.2),",
+    "11:2: error: failed to synthesize\n  Insert (Fin 8 × Fin 8) (Set Pos)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    { (tl.1, tl.2),",
+    "11:2: error: failed to synthesize\n  Insert (Fin 8 × Fin 8) (Set Pos)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    { (tl.1, tl.2),",
+    "11:2: error: failed to synthesize\n  Insert (Fin 8 × Fin 8) (Set Pos)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    { (tl.1, tl.2),",
+    "18:2: error: Invalid field `card`: The environment does not contain `Set.card`\n  R ∩ TwoByTwoBlock tl\nhas type\n  Set Pos\n    (R ∩ TwoByTwoBlock tl).card",
+    "18:2: error: Invalid field `card`: The environment does not contain `Function.card`\n  R ∩ TwoByTwoBlock tl\nhas type\n  Pos → Prop\n    (R ∩ TwoByTwoBlock tl).card"
+  ],
+  "input_tokens": 238,
+  "output_tokens": 317,
+  "model_seconds": 4.91,
+  "header": "import Mathlib\n\n",
+  "statement": "/-- A position on the 9x9 chess board -/\ndef Pos := Fin 9 × Fin 9\n\n/-- A red coloring is a set of 46 positions -/\ndef Coloring (R : Set Pos) : Prop := R.card = 46\n\n/-- A 2x2 block is defined by its top-left corner, which must be in Fin 8 × Fin 8 -/\ndef TwoByTwoBlock (tl : Fin 8 × Fin 8) : Set Pos :=\n  { (tl.1, tl.2),\n    (tl.1, tl.2 + 1),\n    (tl.1 + 1, tl.2),\n    (tl.1 + 1, tl.2 + 1) }\n\n/-- The number of red squares in a given 2x2 block -/\ndef redCountInBlock (R : Set Pos) (tl : Fin 8 × Fin 8) : ℕ :=\n  (R ∩ TwoByTwoBlock tl).card\n\n/-- The statement of IMO 2006 Shortlist Problem 4: \n  In any coloring of 46 squares of a 9×9 board red, \n  there exists some 2×2 block containing at least three red squares. -/\ntheorem inmo_2006_4 : ∀ (R : Set Pos), Coloring R → ∃ (tl : Fin 8 × Fin 8), redCountInBlock R tl ≥ 3",
+  "flags": [
+    "aux_defs"
+  ]
+}

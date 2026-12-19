@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2023_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Classical Real\n\ntheorem inmo_2023_5 (S : Finset (EuclideanSpace ℝ (Fin 2))) (hn : 1 ≤ S.card) :\n    (S.offDiag.image (fun p => Int.floor (Real.log2 (dist p.1 p.2)))).card < 2 * S.card := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:42: error: unknown constant 'Real.log2'\n    (S.offDiag.image (fun p => Int.floor (Real.log2 (dist p.1 p.2)))).card < 2 * S.card := by sorry"
+  ],
+  "input_tokens": 244,
+  "output_tokens": 8606,
+  "model_seconds": 168.22,
+  "header": "import Mathlib\n\nopen Classical Real\n\n",
+  "statement": "theorem inmo_2023_5 (S : Finset (EuclideanSpace ℝ (Fin 2))) (hn : 1 ≤ S.card) :\n    (S.offDiag.image (fun p => Int.floor (Real.log2 (dist p.1 p.2)))).card < 2 * S.card",
+  "flags": []
+}

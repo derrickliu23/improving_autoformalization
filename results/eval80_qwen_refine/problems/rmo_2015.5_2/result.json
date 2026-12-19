@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.5_2",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- The number of 3-digit numbers (from 100 to 999) that contain at least one digit '5'\nand contain the digit '3' at most once. -/\ntheorem rmo_2015_5_2 : #{n ∈ (Icc 100 999 : Finset ℕ) | (∃ d ∈ Nat.digits 10 n, d = 5) ∧ ((Nat.digits 10 n).countP (· = 3) ≤ 1)} = 249 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23821,
+  "output_tokens": 135,
+  "model_seconds": 3.52,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- The number of 3-digit numbers (from 100 to 999) that contain at least one digit '5'\nand contain the digit '3' at most once. -/\ntheorem rmo_2015_5_2 : #{n ∈ (Icc 100 999 : Finset ℕ) | (∃ d ∈ Nat.digits 10 n, d = 5) ∧ ((Nat.digits 10 n).countP (· = 3) ≤ 1)} = 249",
+  "flags": []
+}

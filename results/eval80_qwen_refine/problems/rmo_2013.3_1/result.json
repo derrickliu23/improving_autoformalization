@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.3_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset Fintype\n\n/-- The number of eight-digit numbers whose digits sum to 4 is 120.\nAn eight-digit number corresponds to a function `a : Fin 8 → ℕ` where the first digit `a 0 ≥ 1`\nand the sum of digits `∑ i, a i = 4`. We restrict to digits in `{0, 1, 2, 3, 4}` since larger digits are impossible.\nUsing `piFinset`, we form the finset of all such bounded functions and filter those satisfying the conditions.\nThe cardinality of this subset is 120. -/\ntheorem rmo_2013_3_1 :\n    #{a ∈ piFinset (fun _ : Fin 8 => Icc 0 4) | a 0 ≥ 1 ∧ ∑ i : Fin 8, a i = 4} = 120 := by sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 73621,
+  "output_tokens": 2093,
+  "model_seconds": 36.9,
+  "header": "import Mathlib\n\nopen Finset Fintype\n\n",
+  "statement": "/-- The number of eight-digit numbers whose digits sum to 4 is 120.\nAn eight-digit number corresponds to a function `a : Fin 8 → ℕ` where the first digit `a 0 ≥ 1`\nand the sum of digits `∑ i, a i = 4`. We restrict to digits in `{0, 1, 2, 3, 4}` since larger digits are impossible.\nUsing `piFinset`, we form the finset of all such bounded functions and filter those satisfying the conditions.\nThe cardinality of this subset is 120. -/\ntheorem rmo_2013_3_1 :\n    #{a ∈ piFinset (fun _ : Fin 8 => Icc 0 4) | a 0 ≥ 1 ∧ ∑ i : Fin 8, a i = 4} = 120",
+  "flags": []
+}

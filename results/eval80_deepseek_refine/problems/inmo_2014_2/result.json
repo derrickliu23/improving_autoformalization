@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2014_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem inmo_2014_2 (n : ℕ) : 2 ∣ (∑ i ∈ Icc 1 n, n / i) + Nat.sqrt n := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20513,
+  "output_tokens": 1373,
+  "model_seconds": 47.89,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem inmo_2014_2 (n : ℕ) : 2 ∣ (∑ i ∈ Icc 1 n, n / i) + Nat.sqrt n",
+  "flags": []
+}

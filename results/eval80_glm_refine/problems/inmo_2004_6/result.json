@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2004_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem inmo_2004_6 :\n    Odd (Set.ncard { t : ℕ × ℕ × ℕ × ℕ × ℕ |\n      let (a, b, c, d, e) := t\n      1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c ∧ 1 ≤ d ∧ 1 ≤ e ∧\n      a * b * c * d * e = 5 * (b * c * d * e + a * c * d * e + a * b * d * e + a * b * c * e + a * b * c * d) }) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 23289,
+  "output_tokens": 8393,
+  "model_seconds": 170.3,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem inmo_2004_6 :\n    Odd (Set.ncard { t : ℕ × ℕ × ℕ × ℕ × ℕ |\n      let (a, b, c, d, e) := t\n      1 ≤ a ∧ 1 ≤ b ∧ 1 ≤ c ∧ 1 ≤ d ∧ 1 ≤ e ∧\n      a * b * c * d * e = 5 * (b * c * d * e + a * c * d * e + a * b * d * e + a * b * c * e + a * b * c * d) })",
+  "flags": []
+}

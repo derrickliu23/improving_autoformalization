@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2012.1_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem rmo_2012_1_3 (a b : ℝ) (ha : a > 0) (hb : b > 0) (h : a + b = 1) : a ^ a * b ^ b + b ^ a * a ^ b ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 234,
+  "output_tokens": 2007,
+  "model_seconds": 51.51,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2012_1_3 (a b : ℝ) (ha : a > 0) (hb : b > 0) (h : a + b = 1) : a ^ a * b ^ b + b ^ a * a ^ b ≤ 1",
+  "flags": []
+}

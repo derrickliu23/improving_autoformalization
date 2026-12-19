@@ -1,0 +1,4 @@
+import Mathlib
+
+theorem rmo_2012_2_6 : ∀ (x y z : ℝ), x + y + z = 0 → x * y + y * z + z * x = -3 → x ^ 3 * y + y ^ 3 * z + z ^ 3 * x = -9 := by
+  sorry

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2011_2",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ntheorem rmo_2011_2 : ∀ (σ : Equiv.Perm (Fin 2011)), ∃ (j k : Fin 2011), (j : ℕ) < (k : ℕ) ∧ Nat.dist ((σ j : ℕ)) (j : ℕ) = Nat.dist ((σ k : ℕ)) (k : ℕ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 284,
+  "output_tokens": 5293,
+  "model_seconds": 147.84,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2011_2 : ∀ (σ : Equiv.Perm (Fin 2011)), ∃ (j k : Fin 2011), (j : ℕ) < (k : ℕ) ∧ Nat.dist ((σ j : ℕ)) (j : ℕ) = Nat.dist ((σ k : ℕ)) (k : ℕ)",
+  "flags": []
+}

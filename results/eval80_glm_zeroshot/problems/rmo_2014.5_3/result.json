@@ -1,0 +1,33 @@
+{
+  "problem_id": "rmo_2014.5_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen EuclideanGeometry scoped Affine\n\ntheorem rmo_2014_5_3\n    (A B C O X Y D E : EuclideanSpace ℝ (Fin 2))\n    (h_ne : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (h_acute : Angle A B C < π / 2 ∧ Angle B C A < π / 2 ∧ Angle C A B < π / 2)\n    (h_largest : Angle C A B < Angle A B C ∧ Angle B C A < Angle A B C)\n    (hO : O = circumcenter A B C)\n    (hX : X ∈ affineSpan ℝ ({A, C} : Set _) ∧ inner (X -ᵥ midpoint ℝ B C) (B -ᵥ C) = 0)\n    (hY : Y ∈ affineSpan ℝ ({A, C} : Set _) ∧ inner (Y -ᵥ midpoint ℝ A B) (A -ᵥ B) = 0)\n    (hD : D ∈ affineSpan ℝ ({A, B} : Set _) ∧ Angle A X D = Angle D X B)\n    (hE : E ∈ affineSpan ℝ ({B, C} : Set _) ∧ Angle B Y E = Angle E Y C)\n    (h_parallel : Parallel (affineSpan ℝ ({D, E} : Set _)) (affineSpan ℝ ({A, C} : Set _)))\n    : inner (B -ᵥ O) (A -ᵥ C) = 0 :=\n  by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:29: error: unexpected identifier; expected '[', 'add_aesop_rules', 'binder_predicate', 'builtin_dsimproc', 'builtin_simproc', 'dsimproc', 'elab', 'elab_rules', 'infix', 'infixl', 'infixr', 'instance', 'macro', 'macro_rules', 'notation', 'notation3', 'postfix', 'prefix', 'simproc', 'syntax' or 'unif_hint'\n    open EuclideanGeometry scoped Affine",
+    "11:52: error: Application type mismatch: In the application\n  @inner (X -ᵥ midpoint ℝ B C)\nthe argument\n  X -ᵥ midpoint ℝ B C\nhas type\n  EuclideanSpace ℝ (Fin 2) : outParam Type\nbut is expected to have type\n  Type ?u.27586 : Type (?u.27586 + 1)\n    (hX : X ∈ affineSpan ℝ ({A, C} : Set _) ∧ inner (X -ᵥ midpoint ℝ B C) (B -ᵥ C) = 0)",
+    "12:52: error: Application type mismatch: In the application\n  @inner (Y -ᵥ midpoint ℝ A B)\nthe argument\n  Y -ᵥ midpoint ℝ A B\nhas type\n  EuclideanSpace ℝ (Fin 2) : outParam Type\nbut is expected to have type\n  Type ?u.33412 : Type (?u.33412 + 1)\n    (hY : Y ∈ affineSpan ℝ ({A, C} : Set _) ∧ inner (Y -ᵥ midpoint ℝ A B) (A -ᵥ B) = 0)",
+    "16:12: error: Application type mismatch: In the application\n  @inner (B -ᵥ O)\nthe argument\n  B -ᵥ O\nhas type\n  EuclideanSpace ℝ (Fin 2) : outParam Type\nbut is expected to have type\n  Type ?u.41272 : Type (?u.41272 + 1)\n    : inner (B -ᵥ O) (A -ᵥ C) = 0 :=",
+    "8:15: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  A\n    (h_acute : Angle A B C < π / 2 ∧ Angle B C A < π / 2 ∧ Angle C A B < π / 2)",
+    "8:37: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  B\n    (h_acute : Angle A B C < π / 2 ∧ Angle B C A < π / 2 ∧ Angle C A B < π / 2)",
+    "8:59: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  C\n    (h_acute : Angle A B C < π / 2 ∧ Angle B C A < π / 2 ∧ Angle C A B < π / 2)",
+    "9:17: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  C\n    (h_largest : Angle C A B < Angle A B C ∧ Angle B C A < Angle A B C)",
+    "9:31: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  A\n    (h_largest : Angle C A B < Angle A B C ∧ Angle B C A < Angle A B C)",
+    "9:45: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  B\n    (h_largest : Angle C A B < Angle A B C ∧ Angle B C A < Angle A B C)",
+    "9:59: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  A\n    (h_largest : Angle C A B < Angle A B C ∧ Angle B C A < Angle A B C)",
+    "10:14: error: Function expected at\n  circumcenter\nbut this term has type\n  ?m.5397\n\nNote: Expected a function because this term is being applied to the argument\n  A\n    (hO : O = circumcenter A B C)",
+    "13:46: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  A\n    (hD : D ∈ affineSpan ℝ ({A, B} : Set _) ∧ Angle A X D = Angle D X B)",
+    "13:60: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  D\n    (hD : D ∈ affineSpan ℝ ({A, B} : Set _) ∧ Angle A X D = Angle D X B)",
+    "14:46: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  B\n    (hE : E ∈ affineSpan ℝ ({B, C} : Set _) ∧ Angle B Y E = Angle E Y C)",
+    "14:60: error: Function expected at\n  Angle\nbut this term has type\n  ?m.2121\n\nNote: Expected a function because this term is being applied to the argument\n  E\n    (hE : E ∈ affineSpan ℝ ({B, C} : Set _) ∧ Angle B Y E = Angle E Y C)",
+    "15:18: error: Function expected at\n  Parallel\nbut this term has type\n  ?m.23487\n\nNote: Expected a function because this term is being applied to the argument\n  (affineSpan ℝ ({ D, E } : Set _))\n    (h_parallel : Parallel (affineSpan ℝ ({D, E} : Set _)) (affineSpan ℝ ({A, C} : Set _)))"
+  ],
+  "input_tokens": 268,
+  "output_tokens": 10298,
+  "model_seconds": 201.76,
+  "header": "import Mathlib\n\nopen EuclideanGeometry scoped Affine\n\n",
+  "statement": "theorem rmo_2014_5_3\n    (A B C O X Y D E : EuclideanSpace ℝ (Fin 2))\n    (h_ne : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (h_acute : Angle A B C < π / 2 ∧ Angle B C A < π / 2 ∧ Angle C A B < π / 2)\n    (h_largest : Angle C A B < Angle A B C ∧ Angle B C A < Angle A B C)\n    (hO : O = circumcenter A B C)\n    (hX : X ∈ affineSpan ℝ ({A, C} : Set _) ∧ inner (X -ᵥ midpoint ℝ B C) (B -ᵥ C) = 0)\n    (hY : Y ∈ affineSpan ℝ ({A, C} : Set _) ∧ inner (Y -ᵥ midpoint ℝ A B) (A -ᵥ B) = 0)\n    (hD : D ∈ affineSpan ℝ ({A, B} : Set _) ∧ Angle A X D = Angle D X B)\n    (hE : E ∈ affineSpan ℝ ({B, C} : Set _) ∧ Angle B Y E = Angle E Y C)\n    (h_parallel : Parallel (affineSpan ℝ ({D, E} : Set _)) (affineSpan ℝ ({A, C} : Set _)))\n    : inner (B -ᵥ O) (A -ᵥ C) = 0",
+  "flags": []
+}

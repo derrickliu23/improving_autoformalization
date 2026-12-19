@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2001_2:\nShow that the equation \\( x^2 + y^2 + z^2 = (x-y)(y-z)(z-x) \\) has infinitely many solutions in integers \\( x, y, z \\).\n",
+  "reply": "```lean\nimport Mathlib\n\ntheorem inmo_2001_2 : ∀ n : ℤ, ∃ x y z : ℤ, x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem inmo_2001_2 : ∀ n : ℤ, ∃ x y z : ℤ, x^2 + y^2 + z^2 = (x - y) * (y - z) * (z - x) := by sorry",
+  "errors": [],
+  "input_tokens": 235,
+  "output_tokens": 68,
+  "stop_reason": "end_turn",
+  "model_seconds": 1.38072033401113,
+  "validate_seconds": 0.03506575000938028,
+  "problem_id": "inmo_2001_2"
+}

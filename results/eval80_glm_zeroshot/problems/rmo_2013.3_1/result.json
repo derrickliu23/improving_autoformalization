@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.3_1",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2013_3_1 :\n    (Finset.Ico (10 ^ 7) (10 ^ 8)).filter (fun n => (Nat.digits 10 n).sum = 4)).card = 120 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:78: error: unexpected token ')'; expected ':=', 'where' or '|'\n    (Finset.Ico (10 ^ 7) (10 ^ 8)).filter (fun n => (Nat.digits 10 n).sum = 4)).card = 120 := by sorry"
+  ],
+  "input_tokens": 577,
+  "output_tokens": 3545,
+  "model_seconds": 89.34,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2013_3_1 :\n    (Finset.Ico (10 ^ 7) (10 ^ 8)).filter (fun n => (Nat.digits 10 n).sum = 4)).card = 120",
+  "flags": []
+}

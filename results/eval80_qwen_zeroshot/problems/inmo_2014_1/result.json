@@ -1,0 +1,22 @@
+{
+  "problem_id": "inmo_2014_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\n/-- Represents a point lying on a segment. -/\ndef OnSegment {V : Type*} [NormedAddTorsor V Point] (P : Point) (A B : Point) : Prop :=\n  ∃ t ∈ Set.Icc 0 1, P = (1 - t) • A + t • B\n\n/-- Centroid of a triangle. -/\ndef Centroid (A B C : Point) : Point :=\n  (A + B + C) / 3\n\ntheorem inmo_2014_1 :\n  ∀ {V : Type*} [NormedAddTorsor V Point] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Fact (finrank V = 2)],\n    ∀ A B C D : Point,\n      OnSegment D B C →\n      (dist A B + dist B D = dist A C + dist C D) →\n      Concyclic B C (Centroid A B D) (Centroid A C D) →\n      dist A B = dist A C :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:27: error: failed to synthesize\n  SeminormedAddCommGroup V\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    def OnSegment {V : Type*} [NormedAddTorsor V Point] (P : Point) (A B : Point) : Prop :=",
+    "11:3: error: failed to synthesize\n  HAdd Point Point ?m.434\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (A + B + C) / 3",
+    "14:17: error: failed to synthesize\n  SeminormedAddCommGroup V\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    ∀ {V : Type*} [NormedAddTorsor V Point] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Fact (finrank V = 2)],",
+    "13:0: error: unused universe parameter 'u_1'\n    theorem inmo_2014_1 :"
+  ],
+  "input_tokens": 245,
+  "output_tokens": 240,
+  "model_seconds": 3.62,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "/-- Represents a point lying on a segment. -/\ndef OnSegment {V : Type*} [NormedAddTorsor V Point] (P : Point) (A B : Point) : Prop :=\n  ∃ t ∈ Set.Icc 0 1, P = (1 - t) • A + t • B\n\n/-- Centroid of a triangle. -/\ndef Centroid (A B C : Point) : Point :=\n  (A + B + C) / 3\n\ntheorem inmo_2014_1 :\n  ∀ {V : Type*} [NormedAddTorsor V Point] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Fact (finrank V = 2)],\n    ∀ A B C D : Point,\n      OnSegment D B C →\n      (dist A B + dist B D = dist A C + dist C D) →\n      Concyclic B C (Centroid A B D) (Centroid A C D) →\n      dist A B = dist A C",
+  "flags": [
+    "aux_defs"
+  ]
+}

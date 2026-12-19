@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Function\n\ntheorem rmo_2016_1_6 : ∀ (a : ℕ → ℕ) (hpos : ∀ n, 0 < a n), (∃ (A d : ℕ) (hd : d > 0), ∀ n, a n = A + n * d) → \n  ∃ (i : ℕ → ℕ) (hi : StrictMono i), ∀ n, a (i (n+1)) * a (i 0) = a (i n) * a (i 1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 240,
+  "output_tokens": 5174,
+  "model_seconds": 122.13,
+  "header": "import Mathlib\n\nopen Function\n\n",
+  "statement": "theorem rmo_2016_1_6 : ∀ (a : ℕ → ℕ) (hpos : ∀ n, 0 < a n), (∃ (A d : ℕ) (hd : d > 0), ∀ n, a n = A + n * d) → \n  ∃ (i : ℕ → ℕ) (hi : StrictMono i), ∀ n, a (i (n+1)) * a (i 0) = a (i n) * a (i 1)",
+  "flags": []
+}

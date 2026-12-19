@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Data.Rat.Defs\n\nopen Polynomial\n\ntheorem inmo_2011_3 : ∀ {n : ℕ} (P Q : Polynomial ℤ) (r : ℚ),\n    (∃ a : Fin n.succ → ℤ, P = ∑ i : Fin n.succ, Polynomial.C (a i) * X ^ i ∧\n                 (∃ b : Fin n.succ → ℤ, Q = ∑ i : Fin n.succ, Polynomial.C (b i) * X ^ i)) →\n    (∃ (a_n b_n : ℤ) (a_n_minus_b_n_prime : Fact (Nat.Prime (Int.natAbs (a_n - b_n)))),\n        P.leadingCoeff = a_n ∧ Q.leadingCoeff = b_n) →\n    (P.coeff (n - 1) = Q.coeff (n - 1)) →\n    (a_n * Q.constantTerm - P.constantTerm * b_n ≠ 0) →\n    (Polynomial.aeval r P = 0 ∧ Polynomial.aeval r Q = 0) →\n    r.IsInt := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "8:70: error: failed to synthesize\n  HPow ?m.12632[X] (Fin n.succ) ?m.12935\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (∃ a : Fin n.succ → ℤ, P = ∑ i : Fin n.succ, Polynomial.C (a i) * X ^ i ∧",
+    "9:83: error: failed to synthesize\n  HPow ?m.18371[X] (Fin n.succ) ?m.18670\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    (∃ b : Fin n.succ → ℤ, Q = ∑ i : Fin n.succ, Polynomial.C (b i) * X ^ i)) →",
+    "13:11: error: Invalid field `constantTerm`: The environment does not contain `Polynomial.constantTerm`\n  Q\nhas type\n  ℤ[X]\n    (a_n * Q.constantTerm - P.constantTerm * b_n ≠ 0) →",
+    "13:28: error: Invalid field `constantTerm`: The environment does not contain `Polynomial.constantTerm`\n  P\nhas type\n  ℤ[X]\n    (a_n * Q.constantTerm - P.constantTerm * b_n ≠ 0) →",
+    "15:4: error: Invalid field `IsInt`: The environment does not contain `Rat.IsInt`\n  r\nhas type\n  ℚ\n    r.IsInt := by sorry"
+  ],
+  "input_tokens": 332,
+  "output_tokens": 262,
+  "model_seconds": 4.17,
+  "header": "import Mathlib\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Data.Rat.Defs\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 : ∀ {n : ℕ} (P Q : Polynomial ℤ) (r : ℚ),\n    (∃ a : Fin n.succ → ℤ, P = ∑ i : Fin n.succ, Polynomial.C (a i) * X ^ i ∧\n                 (∃ b : Fin n.succ → ℤ, Q = ∑ i : Fin n.succ, Polynomial.C (b i) * X ^ i)) →\n    (∃ (a_n b_n : ℤ) (a_n_minus_b_n_prime : Fact (Nat.Prime (Int.natAbs (a_n - b_n)))),\n        P.leadingCoeff = a_n ∧ Q.leadingCoeff = b_n) →\n    (P.coeff (n - 1) = Q.coeff (n - 1)) →\n    (a_n * Q.constantTerm - P.constantTerm * b_n ≠ 0) →\n    (Polynomial.aeval r P = 0 ∧ Polynomial.aeval r Q = 0) →\n    r.IsInt",
+  "flags": []
+}

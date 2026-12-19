@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2002_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\nopen List\n\ndef abs_diff (a b : ℕ) : ℕ := max a b - min a b\n\ntheorem rmo_2002_4 (A B : Finset ℕ) (h_union : A ∪ B = Finset.Icc 1 10) (h_disj : A ∩ B = ∅)\n    (hA_card : A.card = 5) (hB_card : B.card = 5) :\n    let a_list := A.sort (·≤·)\n    let b_list := (B.sort (·≤·)).reverse in\n    a_list.length = 5 ∧ b_list.length = 5 ∧\n    a_list.Sorted (·<·) ∧ b_list.Sorted (·>·) ∧\n    a_list.toFinset = A ∧ b_list.toFinset = B ∧\n    (∀ j : Fin 5, max (a_list.get j) (b_list.get j) ≥ 6) ∧\n    (∑ j : Fin 5, abs_diff (a_list.get j) (b_list.get j)) = 25 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "10:41: error: expected ';' or line break\n    let b_list := (B.sort (·≤·)).reverse in"
+  ],
+  "input_tokens": 351,
+  "output_tokens": 8635,
+  "model_seconds": 245.82,
+  "header": "import Mathlib\nopen Finset\nopen List\n\n",
+  "statement": "def abs_diff (a b : ℕ) : ℕ := max a b - min a b\n\ntheorem rmo_2002_4 (A B : Finset ℕ) (h_union : A ∪ B = Finset.Icc 1 10) (h_disj : A ∩ B = ∅)\n    (hA_card : A.card = 5) (hB_card : B.card = 5) :\n    let a_list := A.sort (·≤·)\n    let b_list := (B.sort (·≤·)).reverse in\n    a_list.length = 5 ∧ b_list.length = 5 ∧\n    a_list.Sorted (·<·) ∧ b_list.Sorted (·>·) ∧\n    a_list.toFinset = A ∧ b_list.toFinset = B ∧\n    (∀ j : Fin 5, max (a_list.get j) (b_list.get j) ≥ 6) ∧\n    (∑ j : Fin 5, abs_diff (a_list.get j) (b_list.get j)) = 25",
+  "flags": [
+    "aux_defs"
+  ]
+}

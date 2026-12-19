@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2015.5_8",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2015_5_8 := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:20: error: unexpected token ':='; expected ':'\n    theorem rmo_2015_5_8 := by"
+  ],
+  "input_tokens": 245,
+  "output_tokens": 27,
+  "model_seconds": 0.74,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_5_8",
+  "flags": []
+}

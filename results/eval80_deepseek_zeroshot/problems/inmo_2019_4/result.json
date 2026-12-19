@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2019_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Nat\n\ntheorem inmo_2019_4 (n M : ℕ) (hn : n > 0) (ineq : M > n ^ (n - 1)) :\n    ∃ (p : Fin n → ℕ), (∀ i, Nat.Prime (p i)) ∧ (∀ i, (p i) ∣ M + (↑i + 1)) ∧ Function.Injective p := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 262,
+  "output_tokens": 3690,
+  "model_seconds": 145.98,
+  "header": "import Mathlib\n\nopen Nat\n\n",
+  "statement": "theorem inmo_2019_4 (n M : ℕ) (hn : n > 0) (ineq : M > n ^ (n - 1)) :\n    ∃ (p : Fin n → ℕ), (∀ i, Nat.Prime (p i)) ∧ (∀ i, (p i) ∣ M + (↑i + 1)) ∧ Function.Injective p",
+  "flags": []
+}

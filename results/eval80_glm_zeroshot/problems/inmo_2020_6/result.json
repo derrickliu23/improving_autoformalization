@@ -1,0 +1,21 @@
+{
+  "problem_id": "inmo_2020_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nimport Mathlib.Data.Fin.Basic\nimport Mathlib.Data.List.Basic\nimport Mathlib.Data.Finset.Basic\nimport Mathlib.Tactic.Linarith\n\nopen Fin\n\ndef Board := Fin 5 × Fin 5\n\ndef addFin3 (base off : Fin 3) : Fin 5 :=\n  ⟨base.val + off.val, by\n    have h1 : base.val < 3 := base.is_lt\n    have h2 : off.val < 3 := off.is_lt\n    linarith⟩\n\ninductive Stromino : Type where\n  | hor (row : Fin 5) (start : Fin 3) : Stromino\n  | ver (col : Fin 5) (start : Fin 3) : Stromino\n\ndef Stromino.squares (s : Stromino) : Finset Board :=\n  match s with\n  | hor row start => Finset.image (fun off => (row, addFin3 start off)) Finset.univ\n  | ver col start => Finset.image (fun off => (addFin3 start off, col)) Finset.univ\n\ndef coverCount (L : List Stromino) (p : Board) : Nat :=\n  (L.filter (fun s => p ∈ s.squares)).length\n\ntheorem inmo_2020_6 : ¬ ∃ (L : List Stromino) (_ : L.length = 16),\n    ∀ p : Board, coverCount L p = 1 ∨ coverCount L p = 2 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "23:21: error: failed to synthesize\n  DecidableEq Board\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    | hor row start => Finset.image (fun off => (row, addFin3 start off)) Finset.univ",
+    "24:21: error: failed to synthesize\n  DecidableEq Board\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    | ver col start => Finset.image (fun off => (addFin3 start off, col)) Finset.univ",
+    "27:22: error: type mismatch\n  p ∈ s.squares\nhas type\n  Prop : Type\nbut is expected to have type\n  Bool : Type\n    (L.filter (fun s => p ∈ s.squares)).length"
+  ],
+  "input_tokens": 273,
+  "output_tokens": 13335,
+  "model_seconds": 266.68,
+  "header": "import Mathlib\nimport Mathlib.Data.Fin.Basic\nimport Mathlib.Data.List.Basic\nimport Mathlib.Data.Finset.Basic\nimport Mathlib.Tactic.Linarith\n\nopen Fin\n\n",
+  "statement": "def Board := Fin 5 × Fin 5\n\ndef addFin3 (base off : Fin 3) : Fin 5 :=\n  ⟨base.val + off.val, by\n    have h1 : base.val < 3 := base.is_lt\n    have h2 : off.val < 3 := off.is_lt\n    linarith⟩\n\ninductive Stromino : Type where\n  | hor (row : Fin 5) (start : Fin 3) : Stromino\n  | ver (col : Fin 5) (start : Fin 3) : Stromino\n\ndef Stromino.squares (s : Stromino) : Finset Board :=\n  match s with\n  | hor row start => Finset.image (fun off => (row, addFin3 start off)) Finset.univ\n  | ver col start => Finset.image (fun off => (addFin3 start off, col)) Finset.univ\n\ndef coverCount (L : List Stromino) (p : Board) : Nat :=\n  (L.filter (fun s => p ∈ s.squares)).length\n\ntheorem inmo_2020_6 : ¬ ∃ (L : List Stromino) (_ : L.length = 16),\n    ∀ p : Board, coverCount L p = 1 ∨ coverCount L p = 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

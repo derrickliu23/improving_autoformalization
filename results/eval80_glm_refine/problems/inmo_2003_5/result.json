@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- Area of triangle ABC, computed as (1/2) * AB * AC * sin(∠BAC). -/\ndef triangleArea (A B C : P) : ℝ :=\n  (1 / 2 : ℝ) * dist A B * dist A C * Real.sin (∠ B A C)\n\ntheorem inmo_2003_5 (A B C A₁ B₁ C₁ : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hA₁B₁C₁ : AffineIndependent ℝ ![A₁, B₁, C₁])\n    (h₁ : dist B₁ C₁ = dist B C + dist C A / 2)\n    (h₂ : dist C₁ A₁ = dist C A + dist A B / 2)\n    (h₃ : dist A₁ B₁ = dist A B + dist B C / 2) :\n    triangleArea A₁ B₁ C₁ ≥ (9 / 4) * triangleArea A B C := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19287,
+  "output_tokens": 6171,
+  "model_seconds": 118.17,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n/-- Area of triangle ABC, computed as (1/2) * AB * AC * sin(∠BAC). -/\ndef triangleArea (A B C : P) : ℝ :=\n  (1 / 2 : ℝ) * dist A B * dist A C * Real.sin (∠ B A C)\n\ntheorem inmo_2003_5 (A B C A₁ B₁ C₁ : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hA₁B₁C₁ : AffineIndependent ℝ ![A₁, B₁, C₁])\n    (h₁ : dist B₁ C₁ = dist B C + dist C A / 2)\n    (h₂ : dist C₁ A₁ = dist C A + dist A B / 2)\n    (h₃ : dist A₁ B₁ = dist A B + dist B C / 2) :\n    triangleArea A₁ B₁ C₁ ≥ (9 / 4) * triangleArea A B C",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2024_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\n/-- A cardinal set is a finite set of positive integers containing its own cardinality. -/\ndef CardinalSet (S : Finset ℕ) : Prop := \n  S.card ∈ S ∧ ∀ x ∈ S, 0 < x\n\n/-- A function preserves cardinality if the image of any cardinal set is also cardinal. -/\ndef PreservesCardinality (f : ℕ → ℕ) : Prop :=\n  ∀ S : Finset ℕ, CardinalSet S → CardinalSet (S.image f)\n\n/-- A function is positive if it maps positive integers to positive integers. -/\ndef PositiveMap (f : ℕ → ℕ) : Prop := \n  ∀ n : ℕ, 0 < n → 0 < f n\n\n/-- The only possible values for f(2024) are 1, 2, and 2024, and each is achievable. -/\ntheorem inmo_2024_4 :\n    (∀ f : ℕ → ℕ, PositiveMap f → PreservesCardinality f → f 2024 ∈ ({1, 2, 2024} : Finset ℕ)) ∧\n    (∃ f : ℕ → ℕ, PositiveMap f ∧ PreservesCardinality f ∧ f 2024 = 1) ∧\n    (∃ f : ℕ → ℕ, PositiveMap f ∧ PreservesCardinality f ∧ f 2024 = 2) ∧\n    (∃ f : ℕ → ℕ, PositiveMap f ∧ PreservesCardinality f ∧ f 2024 = 2024) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24188,
+  "output_tokens": 8354,
+  "model_seconds": 142.94,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "/-- A cardinal set is a finite set of positive integers containing its own cardinality. -/\ndef CardinalSet (S : Finset ℕ) : Prop := \n  S.card ∈ S ∧ ∀ x ∈ S, 0 < x\n\n/-- A function preserves cardinality if the image of any cardinal set is also cardinal. -/\ndef PreservesCardinality (f : ℕ → ℕ) : Prop :=\n  ∀ S : Finset ℕ, CardinalSet S → CardinalSet (S.image f)\n\n/-- A function is positive if it maps positive integers to positive integers. -/\ndef PositiveMap (f : ℕ → ℕ) : Prop := \n  ∀ n : ℕ, 0 < n → 0 < f n\n\n/-- The only possible values for f(2024) are 1, 2, and 2024, and each is achievable. -/\ntheorem inmo_2024_4 :\n    (∀ f : ℕ → ℕ, PositiveMap f → PreservesCardinality f → f 2024 ∈ ({1, 2, 2024} : Finset ℕ)) ∧\n    (∃ f : ℕ → ℕ, PositiveMap f ∧ PreservesCardinality f ∧ f 2024 = 1) ∧\n    (∃ f : ℕ → ℕ, PositiveMap f ∧ PreservesCardinality f ∧ f 2024 = 2) ∧\n    (∃ f : ℕ → ℕ, PositiveMap f ∧ PreservesCardinality f ∧ f 2024 = 2024)",
+  "flags": [
+    "aux_defs"
+  ]
+}

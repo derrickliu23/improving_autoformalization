@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.3_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen scoped Rat\n\ntheorem rmo_2016_3_3 (a b c d e f : ℕ+) (h1 : (a : ℚ) / b < (c : ℚ) / d) (h2 : (c : ℚ) / d < (e : ℚ) / f) (h3 : a * f - b * e = 1) : d ≥ b + f := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19925,
+  "output_tokens": 106,
+  "model_seconds": 2.82,
+  "header": "import Mathlib\n\nopen scoped Rat\n\n",
+  "statement": "theorem rmo_2016_3_3 (a b c d e f : ℕ+) (h1 : (a : ℚ) / b < (c : ℚ) / d) (h2 : (c : ℚ) / d < (e : ℚ) / f) (h3 : a * f - b * e = 1) : d ≥ b + f",
+  "flags": []
+}

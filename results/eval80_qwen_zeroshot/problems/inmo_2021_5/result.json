@@ -1,0 +1,20 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\nimport Mathlib.EuclideanGeometry.Basic\nimport Mathlib.EuclideanGeometry.Circle\n\nopen EuclideanGeometry ℝ (point vector) Model\n\n-- Define the problem setup in Lean using Euclidean plane geometry\n-- We work in the plane with points A, B, C, D, E satisfying given angle and length conditions.\n\ntheorem inmo_2021_5 : \n  ∀ (A B C D E : Point ℝ) (_ : ConvexQuadrilateral A B C D),\n  let ∠ABD := angle B A D;\n  let ∠BCA := angle C B A;\n  let ∠ACD := angle C A D;\n  (∠ABD = (30 : ℝ) * Real.pi / 180) →\n  (∠BCA = (75 : ℝ) * Real.pi / 180) →\n  (∠ACD = (25 : ℝ) * Real.pi / 180) →\n  (dist C D = dist C B) →\n  (Cyc C D A E ∧ B ≠ C ∧ E ≠ C ∧ E ≠ A ∧ E ≠ D ∧ (B ∈ line C E)) →\n  dist C E = dist B D :=\nby sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "1:0: error: object file '/Users/steventan/autoformalization/improving_autoformalization/.venv/lib/python3.14/site-packages/lean_interact/cache/tmp_projects/v4.22.0-rc3/7f07a26fa1657a29c218ccf68b1960bf19a9be48305c22a2a7300076da6c3ae5/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/EuclideanGeometry/Basic.olean' of module Mathlib.EuclideanGeometry.Basic does not exist\n    import Mathlib",
+    "5:5: error: unknown namespace 'EuclideanGeometry'\n    open EuclideanGeometry ℝ (point vector) Model",
+    "5:25: error: unexpected token '('; expected command\n    open EuclideanGeometry ℝ (point vector) Model",
+    "12:6: error: expected token\n    let ∠ABD := angle B A D;"
+  ],
+  "input_tokens": 254,
+  "output_tokens": 274,
+  "model_seconds": 4.22,
+  "header": "import Mathlib\nimport Mathlib.EuclideanGeometry.Basic\nimport Mathlib.EuclideanGeometry.Circle\n\nopen EuclideanGeometry ℝ (point vector) Model\n\n-- Define the problem setup in Lean using Euclidean plane geometry\n-- We work in the plane with points A, B, C, D, E satisfying given angle and length conditions.\n\n",
+  "statement": "theorem inmo_2021_5 : \n  ∀ (A B C D E : Point ℝ) (_ : ConvexQuadrilateral A B C D),\n  let ∠ABD := angle B A D;\n  let ∠BCA := angle C B A;\n  let ∠ACD := angle C A D;\n  (∠ABD = (30 : ℝ) * Real.pi / 180) →\n  (∠BCA = (75 : ℝ) * Real.pi / 180) →\n  (∠ACD = (25 : ℝ) * Real.pi / 180) →\n  (dist C D = dist C B) →\n  (Cyc C D A E ∧ B ≠ C ∧ E ≠ C ∧ E ≠ A ∧ E ≠ D ∧ (B ∈ line C E)) →\n  dist C E = dist B D",
+  "flags": []
+}

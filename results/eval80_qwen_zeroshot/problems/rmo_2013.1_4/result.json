@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.1_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem rmo_2013_1_4 :=\n  let S := {(a : Fin 10 → ℤ) // |a 0| ≤ 1 ∧ (∑ i : Fin 10, a i ^ 2) - (∑ i : Fin 10, a i * a (i + 1)) = 2}\n  Fintype.card S = 3 * (10.choose 2) * (8.choose 2) := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "3:20: error: unexpected token ':='; expected ':'\n    theorem rmo_2013_1_4 :="
+  ],
+  "input_tokens": 581,
+  "output_tokens": 114,
+  "model_seconds": 2.8,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_1_4 :=\n  let S := {(a : Fin 10 → ℤ) // |a 0| ≤ 1 ∧ (∑ i : Fin 10, a i ^ 2) - (∑ i : Fin 10, a i * a (i + 1)) = 2}\n  Fintype.card S = 3 * (10.choose 2) * (8.choose 2)",
+  "flags": []
+}

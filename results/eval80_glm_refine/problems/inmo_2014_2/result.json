@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2014_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem inmo_2014_2 (n : ℕ) :\n    Even ((∑ k ∈ Finset.Icc 1 n, n / k) + Nat.sqrt n) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20020,
+  "output_tokens": 3634,
+  "model_seconds": 87.52,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2014_2 (n : ℕ) :\n    Even ((∑ k ∈ Finset.Icc 1 n, n / k) + Nat.sqrt n)",
+  "flags": []
+}

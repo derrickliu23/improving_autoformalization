@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2023_5",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen EuclideanSpace\n\ntheorem inmo_2023_5 (n : ℕ) (hn : n ≥ 1) (P : Finset (EuclideanSpace ℝ (Fin 2))) (h : P.card = n) :\n    let values : Finset ℤ :=\n      (P.offDiag : Finset (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))).image\n        (λ p : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) => \n          ⌊Real.log (dist p.1 p.2) / Real.log 2⌋)\n    in values.card < 2 * n := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "9:49: error: unexpected token 'in'; expected term\n    ⌊Real.log (dist p.1 p.2) / Real.log 2⌋)"
+  ],
+  "input_tokens": 239,
+  "output_tokens": 7741,
+  "model_seconds": 253.45,
+  "header": "import Mathlib\n\nopen EuclideanSpace\n\n",
+  "statement": "theorem inmo_2023_5 (n : ℕ) (hn : n ≥ 1) (P : Finset (EuclideanSpace ℝ (Fin 2))) (h : P.card = n) :\n    let values : Finset ℤ :=\n      (P.offDiag : Finset (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2))).image\n        (λ p : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) => \n          ⌊Real.log (dist p.1 p.2) / Real.log 2⌋)\n    in values.card < 2 * n",
+  "flags": []
+}

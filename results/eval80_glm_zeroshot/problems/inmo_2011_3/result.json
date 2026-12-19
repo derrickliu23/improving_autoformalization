@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\nopen Polynomial\n\ntheorem inmo_2011_3 (n : ℕ) (hn : 1 ≤ n) (P Q : Polynomial ℤ)\n    (hPdeg : P.natDegree = n) (hQdeg : Q.natDegree = n)\n    (hprime : Prime (P.coeff n - Q.coeff n))\n    (hcoeff : P.coeff (n - 1) = Q.coeff (n - 1))\n    (hne : P.coeff n * Q.coeff 0 - P.coeff 0 * Q.coeff n ≠ 0)\n    (r : ℚ) (hrP : aeval r P = 0) (hrQ : aeval r Q = 0) :\n    ∃ z : ℤ, r = z := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 327,
+  "output_tokens": 12065,
+  "model_seconds": 221.41,
+  "header": "import Mathlib\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 (n : ℕ) (hn : 1 ≤ n) (P Q : Polynomial ℤ)\n    (hPdeg : P.natDegree = n) (hQdeg : Q.natDegree = n)\n    (hprime : Prime (P.coeff n - Q.coeff n))\n    (hcoeff : P.coeff (n - 1) = Q.coeff (n - 1))\n    (hne : P.coeff n * Q.coeff 0 - P.coeff 0 * Q.coeff n ≠ 0)\n    (r : ℚ) (hrP : aeval r P = 0) (hrQ : aeval r Q = 0) :\n    ∃ z : ℤ, r = z",
+  "flags": []
+}

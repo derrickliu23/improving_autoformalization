@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_6",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nopen Finset\n\n-- Define the three colors\ninductive Color : Type\n  | red\n  | blue\n  | green\n\n-- Digits are 1,2,3; represent as Fin 3 where 0↔1, 1↔2, 2↔3\nabbrev Digit : Type := Fin 3\n\n-- A ticket is a 9‑digit sequence (Fin 9 → Digit)\nabbrev Ticket : Type := Fin 9 → Digit\n\n-- Specific tickets\ndef ticket122222222 : Ticket :=\n  fun i => if i = 0 then (0 : Digit) else (1 : Digit)\n\ndef ticket222222222 : Ticket :=\n  fun _ => (1 : Digit)\n\ndef ticket123123123 : Ticket :=\n  fun i =>\n    let r := i.val % 3\n    if r = 0 then (0 : Digit)\n    else if r = 1 then (1 : Digit)\n    else (2 : Digit)\n\n-- The coloring condition: if two tickets differ in all nine positions, they have different colors\ndef coloring_condition (C : Ticket → Color) : Prop :=\n  ∀ (t₁ t₂ : Ticket), (∀ i : Fin 9, t₁ i ≠ t₂ i) → C t₁ ≠ C t₂\n\ntheorem inmo_2003_6 :\n    ∀ (C : Ticket → Color),\n      coloring_condition C →\n      C ticket122222222 = Color.red →\n      C ticket222222222 = Color.green →\n      C ticket123123123 = Color.red := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 49807,
+  "output_tokens": 8431,
+  "model_seconds": 248.43,
+  "header": "import Mathlib\n\nopen Finset\n\n-- Define the three colors\n",
+  "statement": "inductive Color : Type\n  | red\n  | blue\n  | green\n\n-- Digits are 1,2,3; represent as Fin 3 where 0↔1, 1↔2, 2↔3\nabbrev Digit : Type := Fin 3\n\n-- A ticket is a 9‑digit sequence (Fin 9 → Digit)\nabbrev Ticket : Type := Fin 9 → Digit\n\n-- Specific tickets\ndef ticket122222222 : Ticket :=\n  fun i => if i = 0 then (0 : Digit) else (1 : Digit)\n\ndef ticket222222222 : Ticket :=\n  fun _ => (1 : Digit)\n\ndef ticket123123123 : Ticket :=\n  fun i =>\n    let r := i.val % 3\n    if r = 0 then (0 : Digit)\n    else if r = 1 then (1 : Digit)\n    else (2 : Digit)\n\n-- The coloring condition: if two tickets differ in all nine positions, they have different colors\ndef coloring_condition (C : Ticket → Color) : Prop :=\n  ∀ (t₁ t₂ : Ticket), (∀ i : Fin 9, t₁ i ≠ t₂ i) → C t₁ ≠ C t₂\n\ntheorem inmo_2003_6 :\n    ∀ (C : Ticket → Color),\n      coloring_condition C →\n      C ticket122222222 = Color.red →\n      C ticket222222222 = Color.green →\n      C ticket123123123 = Color.red",
+  "flags": [
+    "aux_defs"
+  ]
+}

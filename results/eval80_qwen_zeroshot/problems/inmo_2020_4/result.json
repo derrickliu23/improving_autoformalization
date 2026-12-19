@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ntheorem inmo_2020_4 : ∀ (n : ℕ) (h₂ : 3 ≤ n) (a : Fin n → ℝ) (h₁ : ∀ i, 1 < a i) (h₂' : Monotone a) (h₃ : ∑ i, a i = 2 * n),\n    (∑ k : Fin (n - 1), ∏ i : Fin (k + 1), a i) ≤ ∏ i : Fin n, a i := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "4:45: error: Application type mismatch: In the application\n  a i\nthe argument\n  i\nhas type\n  Fin (↑k + 1) : Type\nbut is expected to have type\n  Fin n : Type\n    (∑ k : Fin (n - 1), ∏ i : Fin (k + 1), a i) ≤ ∏ i : Fin n, a i := by sorry"
+  ],
+  "input_tokens": 296,
+  "output_tokens": 123,
+  "model_seconds": 2.65,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2020_4 : ∀ (n : ℕ) (h₂ : 3 ≤ n) (a : Fin n → ℝ) (h₁ : ∀ i, 1 < a i) (h₂' : Monotone a) (h₃ : ∑ i, a i = 2 * n),\n    (∑ k : Fin (n - 1), ∏ i : Fin (k + 1), a i) ≤ ∏ i : Fin n, a i",
+  "flags": []
+}

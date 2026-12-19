@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.5_2",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ntheorem rmo_2015_5_2 :\n    Finset.card (Finset.Ico 100 1000 |>.filter fun n =>\n      let d1 := n / 100\n      let d2 := (n / 10) % 10\n      let d3 := n % 10\n      [d1, d2, d3].count 5 ≥ 1 ∧ [d1, d2, d3].count 3 ≤ 1) = 249 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 663,
+  "output_tokens": 4048,
+  "model_seconds": 84.04,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_5_2 :\n    Finset.card (Finset.Ico 100 1000 |>.filter fun n =>\n      let d1 := n / 100\n      let d2 := (n / 10) % 10\n      let d3 := n % 10\n      [d1, d2, d3].count 5 ≥ 1 ∧ [d1, d2, d3].count 3 ≤ 1) = 249",
+  "flags": []
+}

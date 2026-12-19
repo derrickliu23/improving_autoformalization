@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\n\nnoncomputable section\n\ndef threeDigitNumbers : Finset ℕ := Finset.Icc 100 999\ndef oddDigits : Finset ℕ := {1, 3, 5, 7, 9}\ndef evenDigits : Finset ℕ := {0, 2, 4, 6, 8}\n\ndef O : Finset ℕ := threeDigitNumbers.filter (fun n => ∀ d ∈ Nat.digits 10 n, d ∈ oddDigits)\ndef E : Finset ℕ := threeDigitNumbers.filter (fun n => ∀ d ∈ Nat.digits 10 n, d ∈ evenDigits)\ndef S : Finset ℕ := threeDigitNumbers \\ (O ∪ E)\n\ntheorem rmo_2009_4 : ∑ n in S, n = 370775 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24925,
+  "output_tokens": 3434,
+  "model_seconds": 102.51,
+  "header": "import Mathlib\nopen Finset\n\nnoncomputable section\n\n",
+  "statement": "def threeDigitNumbers : Finset ℕ := Finset.Icc 100 999\ndef oddDigits : Finset ℕ := {1, 3, 5, 7, 9}\ndef evenDigits : Finset ℕ := {0, 2, 4, 6, 8}\n\ndef O : Finset ℕ := threeDigitNumbers.filter (fun n => ∀ d ∈ Nat.digits 10 n, d ∈ oddDigits)\ndef E : Finset ℕ := threeDigitNumbers.filter (fun n => ∀ d ∈ Nat.digits 10 n, d ∈ evenDigits)\ndef S : Finset ℕ := threeDigitNumbers \\ (O ∪ E)\n\ntheorem rmo_2009_4 : ∑ n in S, n = 370775",
+  "flags": [
+    "aux_defs"
+  ]
+}

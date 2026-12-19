@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Polynomial\n\ntheorem inmo_2011_3 (P Q : Polynomial ℤ) (n : ℕ) (r : ℚ)\n    (hPdeg : P.natDegree = n)\n    (hQdeg : Q.natDegree = n)\n    (hprime : Int.Prime (P.leadingCoeff - Q.leadingCoeff))\n    (hcoeff : P.coeff (n-1) = Q.coeff (n-1))\n    (hneq : P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0)\n    (hPr : Polynomial.eval₂ (Int.castRingHom ℚ) r P = 0)\n    (hQr : Polynomial.eval₂ (Int.castRingHom ℚ) r Q = 0) :\n    ∃ (z : ℤ), (z : ℚ) = r := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "7:14: error: unknown constant 'Int.Prime'\n    (hprime : Int.Prime (P.leadingCoeff - Q.leadingCoeff))"
+  ],
+  "input_tokens": 322,
+  "output_tokens": 7857,
+  "model_seconds": 237.85,
+  "header": "import Mathlib\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 (P Q : Polynomial ℤ) (n : ℕ) (r : ℚ)\n    (hPdeg : P.natDegree = n)\n    (hQdeg : Q.natDegree = n)\n    (hprime : Int.Prime (P.leadingCoeff - Q.leadingCoeff))\n    (hcoeff : P.coeff (n-1) = Q.coeff (n-1))\n    (hneq : P.leadingCoeff * Q.coeff 0 - P.coeff 0 * Q.leadingCoeff ≠ 0)\n    (hPr : Polynomial.eval₂ (Int.castRingHom ℚ) r P = 0)\n    (hQr : Polynomial.eval₂ (Int.castRingHom ℚ) r Q = 0) :\n    ∃ (z : ℤ), (z : ℚ) = r",
+  "flags": []
+}

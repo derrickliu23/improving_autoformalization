@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\ndef f (n : ℕ) : ℕ :=\n  let S := (Finset.range (n + 1)).filter (· ≥ 1)\n  let T := (S ×ˢ S) ×ˢ S\n  (T.filter fun ((a, b), c) =>\n    a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c).card\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997 := by sorry",
+  "compiled": true,
+  "rounds": 5,
+  "errors": [],
+  "input_tokens": 152775,
+  "output_tokens": 4373,
+  "model_seconds": 74.4,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def f (n : ℕ) : ℕ :=\n  let S := (Finset.range (n + 1)).filter (· ≥ 1)\n  let T := (S ×ˢ S) ×ˢ S\n  (T.filter fun ((a, b), c) =>\n    a ≤ b ∧ b ≤ c ∧ a + b + c = n ∧ a + b > c).card\n\ntheorem inmo_2000_6 : f 1999 > f 1996 ∧ f 2000 = f 1997",
+  "flags": [
+    "aux_defs"
+  ]
+}

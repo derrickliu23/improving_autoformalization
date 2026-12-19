@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.1_5",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_1_5 (A B C D E : P) (hA : ∠ B A C = π / 2) (hABAC : dist A B = dist A C)\n    (hD : D ∈ line[ℝ, B, C]) (hE : E ∈ line[ℝ, B, C])\n    (hratio : dist B D / dist D E = 3 / 5 ∧ dist D E / dist E C = 5 / 4) :\n    ∠ D A E = π / 4 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19114,
+  "output_tokens": 198,
+  "model_seconds": 3.92,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_1_5 (A B C D E : P) (hA : ∠ B A C = π / 2) (hABAC : dist A B = dist A C)\n    (hD : D ∈ line[ℝ, B, C]) (hE : E ∈ line[ℝ, B, C])\n    (hratio : dist B D / dist D E = 3 / 5 ∧ dist D E / dist E C = 5 / 4) :\n    ∠ D A E = π / 4",
+  "flags": [
+    "aux_defs"
+  ]
+}

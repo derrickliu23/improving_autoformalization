@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2005_4 :\n    Set.ncard {n : ℕ | n ∈ Set.Icc 10000 99999 ∧\n      (∃ L R, (Nat.digits 10 n).reverse = L ++ [1, 5] ++ R) ∧ 15 ∣ n} = 479 := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 73468,
+  "output_tokens": 13587,
+  "model_seconds": 268.12,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2005_4 :\n    Set.ncard {n : ℕ | n ∈ Set.Icc 10000 99999 ∧\n      (∃ L R, (Nat.digits 10 n).reverse = L ++ [1, 5] ++ R) ∧ 15 ∣ n} = 479",
+  "flags": []
+}

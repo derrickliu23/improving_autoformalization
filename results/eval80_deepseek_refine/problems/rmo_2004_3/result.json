@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2004_3",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\ndef lam (m : ℤ) : ℕ → ℤ\n  | 0 => 2\n  | 1 => -m\n  | n+2 => -m * lam m (n+1) + lam m n\n\ntheorem rmo_2004_3 (m : ℤ) (hm : Odd m) : ∀ n : ℕ, Int.gcd (lam m n) (lam m (n+1)) = 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 20506,
+  "output_tokens": 5065,
+  "model_seconds": 143.79,
+  "header": "import Mathlib\n\n",
+  "statement": "def lam (m : ℤ) : ℕ → ℤ\n  | 0 => 2\n  | 1 => -m\n  | n+2 => -m * lam m (n+1) + lam m n\n\ntheorem rmo_2004_3 (m : ℤ) (hm : Odd m) : ∀ n : ℕ, Int.gcd (lam m n) (lam m (n+1)) = 1",
+  "flags": [
+    "aux_defs"
+  ]
+}

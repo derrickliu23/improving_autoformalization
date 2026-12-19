@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2014_1",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2014_1 (A B C D : P)\n    (hD : Wbtw ℝ B D C)\n    (hABBD : dist A B + dist B D = dist A C + dist C D)\n    (hCentroidsCyclic : Cospherical ({B, C,\n      Finset.univ.centroid ℝ ![A, B, D],\n      Finset.univ.centroid ℝ ![A, C, D]} : Set P)) :\n    dist A B = dist A C := by\n  sorry",
+  "compiled": true,
+  "rounds": 4,
+  "errors": [],
+  "input_tokens": 101426,
+  "output_tokens": 1967,
+  "model_seconds": 41.21,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2014_1 (A B C D : P)\n    (hD : Wbtw ℝ B D C)\n    (hABBD : dist A B + dist B D = dist A C + dist C D)\n    (hCentroidsCyclic : Cospherical ({B, C,\n      Finset.univ.centroid ℝ ![A, B, D],\n      Finset.univ.centroid ℝ ![A, C, D]} : Set P)) :\n    dist A B = dist A C",
+  "flags": [
+    "aux_defs"
+  ]
+}

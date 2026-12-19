@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2000_4 (A B C D : P)\n    (h_convex : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n                (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (h_ab_cd : dist A B = dist C D)\n    (h_bc_da : (√3 + 1) * dist B C = dist D A)\n    (h_angle_diff : ∠ C D A - ∠ D A B = π / 6) :\n    ∠ A B C - ∠ B C D = π / 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 38632,
+  "output_tokens": 836,
+  "model_seconds": 12.02,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2000_4 (A B C D : P)\n    (h_convex : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n                (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (h_ab_cd : dist A B = dist C D)\n    (h_bc_da : (√3 + 1) * dist B C = dist D A)\n    (h_angle_diff : ∠ C D A - ∠ D A B = π / 6) :\n    ∠ A B C - ∠ B C D = π / 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

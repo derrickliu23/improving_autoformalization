@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem inmo_2001_3 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h : a * b * c = 1) :\n    (a ^ (b + c) * b ^ (c + a) * c ^ (a + b)) / (a ^ b * c ^ a * b ^ c) ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 17610,
+  "output_tokens": 114,
+  "model_seconds": 2.89,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem inmo_2001_3 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h : a * b * c = 1) :\n    (a ^ (b + c) * b ^ (c + a) * c ^ (a + b)) / (a ^ b * c ^ a * b ^ c) ≤ 1",
+  "flags": []
+}

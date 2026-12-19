@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2013.2_6:\nFor a natural number \\( n \\), let \\( T(n) \\) denote the number of ways we can place \\( n \\) objects of weights 1, 2, \\ldots, n on a balance such that the sum of the weights in each pan is the same. Prove that \n\n\\[\nT(100) > T(99).\n\\]\n",
+  "reply": "```lean\nimport Mathlib\n\ndef T (n : ℕ) : ℕ := \n  let objects : Finset ℕ := Finset.Icc 1 n\n  (Finset.filter (fun (L, R) : Finset ℕ × Finset ℕ => \n    L ∩ R = ∅ ∧ L.sum (fun x => x) = R.sum (fun x => x)) \n    (objects.powerset ×ˢ objects.powerset)).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by sorry\n```",
+  "code": "import Mathlib\n\ndef T (n : ℕ) : ℕ := \n  let objects : Finset ℕ := Finset.Icc 1 n\n  (Finset.filter (fun (L, R) : Finset ℕ × Finset ℕ => \n    L ∩ R = ∅ ∧ L.sum (fun x => x) = R.sum (fun x => x)) \n    (objects.powerset ×ˢ objects.powerset)).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by sorry",
+  "errors": [
+    "5:31: error: unexpected type ascription\n    (Finset.filter (fun (L, R) : Finset ℕ × Finset ℕ =>"
+  ],
+  "input_tokens": 264,
+  "output_tokens": 11264,
+  "stop_reason": "end_turn",
+  "model_seconds": 212.3405257500126,
+  "validate_seconds": 0.017657582997344434,
+  "problem_id": "rmo_2013.2_6"
+}

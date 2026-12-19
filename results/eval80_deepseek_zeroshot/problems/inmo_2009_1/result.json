@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen EuclideanGeometry\nopen Set\n\ntheorem inmo_2009_1 (A B C P : EuclideanSpace ℝ (Fin 2))\n    (h_triangle : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (h_int : P ∈ interior (convexHull ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2)))))\n    (h_angle1 : ∠ B P C = π/2)\n    (h_angle2 : ∠ B A P = ∠ B C P)\n    (h_dist : dist B P = 2 * dist P (midpoint ℝ A C)) :\n    Collinear ℝ ({A, P, midpoint ℝ B C} : Set (EuclideanSpace ℝ (Fin 2))) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 264,
+  "output_tokens": 4987,
+  "model_seconds": 150.05,
+  "header": "import Mathlib\nopen EuclideanGeometry\nopen Set\n\n",
+  "statement": "theorem inmo_2009_1 (A B C P : EuclideanSpace ℝ (Fin 2))\n    (h_triangle : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (h_int : P ∈ interior (convexHull ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2)))))\n    (h_angle1 : ∠ B P C = π/2)\n    (h_angle2 : ∠ B A P = ∠ B C P)\n    (h_dist : dist B P = 2 * dist P (midpoint ℝ A C)) :\n    Collinear ℝ ({A, P, midpoint ℝ B C} : Set (EuclideanSpace ℝ (Fin 2)))",
+  "flags": []
+}

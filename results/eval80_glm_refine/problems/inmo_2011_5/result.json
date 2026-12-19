@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2011_5",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n-- Definition of a convex quadrilateral based on the cheat sheet\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2011_5 (Γ : Sphere P) (A B C D E F G H : P)\n    (hABCD : A ∈ Γ ∧ B ∈ Γ ∧ C ∈ Γ ∧ D ∈ Γ)\n    (hconv : ConvexQuad A B C D)\n    (hE : E ∈ Γ ∧ dist E A = dist E B ∧ (line[ℝ, A, B]).SOppSide E C)\n    (hF : F ∈ Γ ∧ dist F B = dist F C ∧ (line[ℝ, B, C]).SOppSide F D)\n    (hG : G ∈ Γ ∧ dist G C = dist G D ∧ (line[ℝ, C, D]).SOppSide G A)\n    (hH : H ∈ Γ ∧ dist H D = dist H A ∧ (line[ℝ, D, A]).SOppSide H B)\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    ∃ X, X ∈ line[ℝ, A, C] ∧ X ∈ line[ℝ, B, D] ∧ X ∈ line[ℝ, E, G] ∧ X ∈ line[ℝ, F, H] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 19255,
+  "output_tokens": 10766,
+  "model_seconds": 228.32,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\n-- Definition of a convex quadrilateral based on the cheat sheet\ndef ConvexQuad (A B C D : P) : Prop :=\n  (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n  (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C\n\ntheorem inmo_2011_5 (Γ : Sphere P) (A B C D E F G H : P)\n    (hABCD : A ∈ Γ ∧ B ∈ Γ ∧ C ∈ Γ ∧ D ∈ Γ)\n    (hconv : ConvexQuad A B C D)\n    (hE : E ∈ Γ ∧ dist E A = dist E B ∧ (line[ℝ, A, B]).SOppSide E C)\n    (hF : F ∈ Γ ∧ dist F B = dist F C ∧ (line[ℝ, B, C]).SOppSide F D)\n    (hG : G ∈ Γ ∧ dist G C = dist G D ∧ (line[ℝ, C, D]).SOppSide G A)\n    (hH : H ∈ Γ ∧ dist H D = dist H A ∧ (line[ℝ, D, A]).SOppSide H B)\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    ∃ X, X ∈ line[ℝ, A, C] ∧ X ∈ line[ℝ, B, D] ∧ X ∈ line[ℝ, E, G] ∧ X ∈ line[ℝ, F, H]",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2004_6",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem inmo_2004_6 : \n    Odd (Set.ncard { f : Fin 5 → ℕ | \n      (∀ i, 1 ≤ f i) ∧ \n      (∏ i : Fin 5, f i) = 5 * ∑ j : Fin 5, ∏ i in (univ : Finset (Fin 5)).erase j, f i }) := by \n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 47185,
+  "output_tokens": 1744,
+  "model_seconds": 22.61,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem inmo_2004_6 : \n    Odd (Set.ncard { f : Fin 5 → ℕ | \n      (∀ i, 1 ≤ f i) ∧ \n      (∏ i : Fin 5, f i) = 5 * ∑ j : Fin 5, ∏ i in (univ : Finset (Fin 5)).erase j, f i })",
+  "flags": []
+}

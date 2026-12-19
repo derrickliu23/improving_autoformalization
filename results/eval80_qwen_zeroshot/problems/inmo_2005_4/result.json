@@ -1,0 +1,29 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\n/-- A number is non-increasing if its digits (from left to right) do not increase. -/\ndef NonIncreasingDigits (n : Nat) : Prop := by\n  let digits := toDigits 10 n;\n  digits.length = 6 ∧ List.Nonincreasing digits\n\n/-- Convert a natural number to its list of digits in base b, most significant first. -/\ndef toDigits (b : Nat) (n : Nat) : List Nat := by\n  if n < b then [n]\n  else (toDigits b (n / b)) ++ [n % b]\n\n/-- A list is nonincreasing if each element is <= the previous one. -/\ndef List.Nonincreasing (l : List Nat) : Prop := by\n  match l with\n  | [] => True\n  | [_] => True\n  | a :: b :: rest => a ≥ b ∧ (b :: rest).Nonincreasing\n\n/-- The sequence of all 6-digit numbers with non-increasing digits, sorted in increasing order. -/\ndef NonIncreasingSequence : List Nat :=\n  (List.range (10^6) |> List.map id).filter NonIncreasingDigits |>.sort (. ≤ .)\n\ntheorem inmo_2005_4 : NonIncreasingSequence.get? 2004 = some 864110 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "6:3: error: unknown tactic\n    digits.length = 6 ∧ List.Nonincreasing digits",
+    "5:16: error: unknown identifier 'toDigits'\n    let digits := toDigits 10 n;",
+    "4:44: error: unsolved goals\nn : ℕ\n⊢ Prop\n    def NonIncreasingDigits (n : Nat) : Prop := by",
+    "10:15: error: unexpected token '['; expected '?', '_', '{' or tactic\n    if n < b then [n]",
+    "10:11: error: unsolved goals\nb n : ℕ\nh✝ : n < b\n⊢ List ℕ\n    if n < b then [n]",
+    "10:2: error: unsolved goals\nb n : ℕ\nh✝ : ¬n < b\n⊢ List ℕ\n    if n < b then [n]",
+    "16:11: error: unknown tactic\n    | [] => True",
+    "15:2: error: Missing cases:\n(cons _ _)\n    match l with",
+    "16:7: error: unsolved goals\nl : List ℕ\n⊢ Prop\n    | [] => True",
+    "22:2: error: Invalid field `sort`: The environment does not contain `List.sort`\n  List.filter ?m.350 (List.map id (List.range (10 ^ 6)))\nhas type\n  List ℕ\n    (List.range (10^6) |> List.map id).filter NonIncreasingDigits |>.sort (. ≤ .)",
+    "22:44: error: Application type mismatch: In the application\n  List.filter NonIncreasingDigits\nthe argument\n  NonIncreasingDigits\nhas type\n  ℕ → Prop : Type\nbut is expected to have type\n  ℕ → Bool : Type\n    (List.range (10^6) |> List.map id).filter NonIncreasingDigits |>.sort (. ≤ .)"
+  ],
+  "input_tokens": 1418,
+  "output_tokens": 293,
+  "model_seconds": 4.89,
+  "header": "import Mathlib\n\n",
+  "statement": "/-- A number is non-increasing if its digits (from left to right) do not increase. -/\ndef NonIncreasingDigits (n : Nat) : Prop := by\n  let digits := toDigits 10 n;\n  digits.length = 6 ∧ List.Nonincreasing digits\n\n/-- Convert a natural number to its list of digits in base b, most significant first. -/\ndef toDigits (b : Nat) (n : Nat) : List Nat := by\n  if n < b then [n]\n  else (toDigits b (n / b)) ++ [n % b]\n\n/-- A list is nonincreasing if each element is <= the previous one. -/\ndef List.Nonincreasing (l : List Nat) : Prop := by\n  match l with\n  | [] => True\n  | [_] => True\n  | a :: b :: rest => a ≥ b ∧ (b :: rest).Nonincreasing\n\n/-- The sequence of all 6-digit numbers with non-increasing digits, sorted in increasing order. -/\ndef NonIncreasingSequence : List Nat :=\n  (List.range (10^6) |> List.map id).filter NonIncreasingDigits |>.sort (. ≤ .)\n\ntheorem inmo_2005_4 : NonIncreasingSequence.get? 2004 = some 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

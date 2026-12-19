@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_6",
+  "benchmark": "indimathbench",
+  "model": "zai.glm-5",
+  "code": "import Mathlib\n\ninductive Color | red | blue | green\n\n-- A ticket is a sequence of 9 digits. We use Fin 3 to represent the digits {1, 2, 3}\n-- mapping 0 -> 1, 1 -> 2, 2 -> 3. Index 0 corresponds to the first (leftmost) digit.\nabbrev Ticket := Fin 9 → Fin 3\n\n-- Two tickets differ in all nine places if they differ at every index.\ndef differEverywhere (x y : Ticket) : Prop := ∀ i, x i ≠ y i\n\n-- The ticket 122222222: digit 1 at the first position, digit 2 elsewhere.\ndef n1 : Ticket := fun i => if i = 0 then 0 else 1\n\n-- The ticket 222222222: digit 2 at all positions.\ndef n2 : Ticket := fun _ => 1\n\n-- The ticket 123123123: digits cycle 1, 2, 3.\n-- We explicitly construct the Fin 3 element with a proof that the value is valid.\ndef n3 : Ticket := fun i => ⟨i.val % 3, Nat.mod_lt _ (by decide)⟩\n\ntheorem inmo_2003_6 (C : Ticket → Color)\n    (h_valid : ∀ x y, differEverywhere x y → C x ≠ C y)\n    (h_n1 : C n1 = Color.red)\n    (h_n2 : C n2 = Color.green) :\n    C n3 = Color.red := by\n  sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 72908,
+  "output_tokens": 15311,
+  "model_seconds": 327.67,
+  "header": "import Mathlib\n\n",
+  "statement": "inductive Color | red | blue | green\n\n-- A ticket is a sequence of 9 digits. We use Fin 3 to represent the digits {1, 2, 3}\n-- mapping 0 -> 1, 1 -> 2, 2 -> 3. Index 0 corresponds to the first (leftmost) digit.\nabbrev Ticket := Fin 9 → Fin 3\n\n-- Two tickets differ in all nine places if they differ at every index.\ndef differEverywhere (x y : Ticket) : Prop := ∀ i, x i ≠ y i\n\n-- The ticket 122222222: digit 1 at the first position, digit 2 elsewhere.\ndef n1 : Ticket := fun i => if i = 0 then 0 else 1\n\n-- The ticket 222222222: digit 2 at all positions.\ndef n2 : Ticket := fun _ => 1\n\n-- The ticket 123123123: digits cycle 1, 2, 3.\n-- We explicitly construct the Fin 3 element with a proof that the value is valid.\ndef n3 : Ticket := fun i => ⟨i.val % 3, Nat.mod_lt _ (by decide)⟩\n\ntheorem inmo_2003_6 (C : Ticket → Color)\n    (h_valid : ∀ x y, differEverywhere x y → C x ≠ C y)\n    (h_n1 : C n1 = Color.red)\n    (h_n2 : C n2 = Color.green) :\n    C n3 = Color.red",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C P₀ M N : P) (hABC : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hP1 : (line[ℝ, A, B]).SSameSide P₀ C)\n    (hP2 : (line[ℝ, B, C]).SSameSide P₀ A)\n    (hP3 : (line[ℝ, C, A]).SSameSide P₀ B)\n    (h1 : ∠ B P₀ C = π / 2) (h2 : ∠ B A P₀ = ∠ B C P₀)\n    (hM : M = midpoint ℝ A C) (hN : N = midpoint ℝ B C) (h3 : dist B P₀ = 2 * dist P₀ M) :\n    Collinear ℝ ({A, P₀, N} : Set P) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 40117,
+  "output_tokens": 7563,
+  "model_seconds": 225.18,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C P₀ M N : P) (hABC : ¬ Collinear ℝ ({A, B, C} : Set P))\n    (hP1 : (line[ℝ, A, B]).SSameSide P₀ C)\n    (hP2 : (line[ℝ, B, C]).SSameSide P₀ A)\n    (hP3 : (line[ℝ, C, A]).SSameSide P₀ B)\n    (h1 : ∠ B P₀ C = π / 2) (h2 : ∠ B A P₀ = ∠ B C P₀)\n    (hM : M = midpoint ℝ A C) (hN : N = midpoint ℝ B C) (h3 : dist B P₀ = 2 * dist P₀ M) :\n    Collinear ℝ ({A, P₀, N} : Set P)",
+  "flags": [
+    "aux_defs"
+  ]
+}

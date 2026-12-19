@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2024_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Set\n\ndef IsCardinal (S : Set ℕ) : Prop :=\n  S.Finite ∧ Set.ncard S ∈ S ∧ ∀ x ∈ S, 1 ≤ x\n\ndef IsGood (f : ℕ → ℕ) : Prop :=\n  (∀ n, 1 ≤ n → 1 ≤ f n) ∧ (∀ S, IsCardinal S → IsCardinal (f '' S))\n\ntheorem inmo_2024_4 : {k | ∃ (f : ℕ → ℕ), IsGood f ∧ f 2024 = k} = ({1, 2, 2024} : Set ℕ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1037,
+  "output_tokens": 5099,
+  "model_seconds": 103.11,
+  "header": "import Mathlib\nopen Set\n\n",
+  "statement": "def IsCardinal (S : Set ℕ) : Prop :=\n  S.Finite ∧ Set.ncard S ∈ S ∧ ∀ x ∈ S, 1 ≤ x\n\ndef IsGood (f : ℕ → ℕ) : Prop :=\n  (∀ n, 1 ≤ n → 1 ≤ f n) ∧ (∀ S, IsCardinal S → IsCardinal (f '' S))\n\ntheorem inmo_2024_4 : {k | ∃ (f : ℕ → ℕ), IsGood f ∧ f 2024 = k} = ({1, 2, 2024} : Set ℕ)",
+  "flags": [
+    "aux_defs"
+  ]
+}

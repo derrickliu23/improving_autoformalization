@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "deepseek.v3.2",
+  "code": "import Mathlib\nopen Finset\n\ntheorem rmo_2001_4 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ)\n    (h_row : ∀ i, (univ : Finset (Fin n)).image (A i) = Icc 1 n)\n    (h_symm : ∀ i j, A i j = A j i) (hn : Odd n) :\n    (univ : Finset (Fin n)).image (fun i => A i i) = Icc 1 n := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24212,
+  "output_tokens": 7200,
+  "model_seconds": 224.94,
+  "header": "import Mathlib\nopen Finset\n\n",
+  "statement": "theorem rmo_2001_4 (n : ℕ) (A : Matrix (Fin n) (Fin n) ℕ)\n    (h_row : ∀ i, (univ : Finset (Fin n)).image (A i) = Icc 1 n)\n    (h_symm : ∀ i j, A i j = A j i) (hn : Odd n) :\n    (univ : Finset (Fin n)).image (fun i => A i i) = Icc 1 n",
+  "flags": []
+}

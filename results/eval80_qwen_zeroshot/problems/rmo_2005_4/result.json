@@ -1,0 +1,19 @@
+{
+  "problem_id": "rmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ndef containsBlock15 (n : Nat) : Bool :=\n  let s := toString n\n  String.contains s \"15\"\n\ndef isFiveDigit (n : Nat) : Bool :=\n  10000 ≤ n ∧ n ≤ 99999\n\ndef divisibleBy15 (n : Nat) : Bool :=\n  n % 15 = 0\n\ndef isSolution (n : Nat) : Bool :=\n  isFiveDigit n ∧ containsBlock15 n ∧ divisibleBy15 n\n\ntheorem rmo_2005_4 : Nat.card {n : Nat | isSolution n} = 479 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:20: error: Application type mismatch: In the application\n  s.contains \"15\"\nthe argument\n  \"15\"\nhas type\n  String : Type\nbut is expected to have type\n  Char : Type\n    String.contains s \"15\""
+  ],
+  "input_tokens": 1171,
+  "output_tokens": 151,
+  "model_seconds": 2.45,
+  "header": "import Mathlib\n\n",
+  "statement": "def containsBlock15 (n : Nat) : Bool :=\n  let s := toString n\n  String.contains s \"15\"\n\ndef isFiveDigit (n : Nat) : Bool :=\n  10000 ≤ n ∧ n ≤ 99999\n\ndef divisibleBy15 (n : Nat) : Bool :=\n  n % 15 = 0\n\ndef isSolution (n : Nat) : Bool :=\n  isFiveDigit n ∧ containsBlock15 n ∧ divisibleBy15 n\n\ntheorem rmo_2005_4 : Nat.card {n : Nat | isSolution n} = 479",
+  "flags": [
+    "aux_defs"
+  ]
+}

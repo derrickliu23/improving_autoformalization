@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "code": "import Mathlib\n\ndef RatSet := Set.range (Rat.cast : ℚ → ℝ)\n\ntheorem inmo_2008_3 (A : Set ℝ)\n    (h4 : ∃ w x y z : ℝ, w ∈ A ∧ x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ w ≠ x ∧ w ≠ y ∧ w ≠ z ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z)\n    (hqr : ∀ a b c : ℝ, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c → a ^ 2 + b * c ∈ RatSet) :\n    ∃ M : ℕ, 0 < M ∧ ∀ a ∈ A, a * Real.sqrt M ∈ RatSet := by sorry",
+  "compiled": true,
+  "rounds": 2,
+  "errors": [],
+  "input_tokens": 61024,
+  "output_tokens": 4594,
+  "model_seconds": 84.22,
+  "header": "import Mathlib\n\n",
+  "statement": "def RatSet := Set.range (Rat.cast : ℚ → ℝ)\n\ntheorem inmo_2008_3 (A : Set ℝ)\n    (h4 : ∃ w x y z : ℝ, w ∈ A ∧ x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ w ≠ x ∧ w ≠ y ∧ w ≠ z ∧ x ≠ y ∧ x ≠ z ∧ y ≠ z)\n    (hqr : ∀ a b c : ℝ, a ∈ A → b ∈ A → c ∈ A → a ≠ b → a ≠ c → b ≠ c → a ^ 2 + b * c ∈ RatSet) :\n    ∃ M : ℕ, 0 < M ∧ ∀ a ∈ A, a * Real.sqrt M ∈ RatSet",
+  "flags": [
+    "aux_defs"
+  ]
+}
