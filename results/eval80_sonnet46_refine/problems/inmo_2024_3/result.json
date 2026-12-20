@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2024_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2024_3 (p : ℕ) (hp : Nat.Prime p) (hodd : p % 2 = 1)\n    (a b c : ℤ)\n    (h1 : (p : ℤ) ∣ a ^ 2023 + b ^ 2023)\n    (h2 : (p : ℤ) ∣ b ^ 2024 + c ^ 2024)\n    (h3 : (p : ℤ) ∣ c ^ 2025 + a ^ 2025) :\n    (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b ∧ (p : ℤ) ∣ c := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25539,
+  "output_tokens": 337,
+  "model_seconds": 2.4,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2024_3 (p : ℕ) (hp : Nat.Prime p) (hodd : p % 2 = 1)\n    (a b c : ℤ)\n    (h1 : (p : ℤ) ∣ a ^ 2023 + b ^ 2023)\n    (h2 : (p : ℤ) ∣ b ^ 2024 + c ^ 2024)\n    (h3 : (p : ℤ) ∣ c ^ 2025 + a ^ 2025) :\n    (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b ∧ (p : ℤ) ∣ c",
+  "flags": []
+}

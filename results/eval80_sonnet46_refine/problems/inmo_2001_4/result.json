@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2001_4 :\n    (∀ (f : Fin 9 → ℤ), ∃ (i j k l : Fin 9),\n      i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧\n      (20 : ℤ) ∣ (f i + f j - f k - f l)) ∧\n    (∃ (g : Fin 8 → ℤ), ∀ (i j k l : Fin 8),\n      i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →\n      ¬ (20 : ℤ) ∣ (g i + g j - g k - g l)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25493,
+  "output_tokens": 5325,
+  "model_seconds": 38.59,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_4 :\n    (∀ (f : Fin 9 → ℤ), ∃ (i j k l : Fin 9),\n      i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧\n      (20 : ℤ) ∣ (f i + f j - f k - f l)) ∧\n    (∃ (g : Fin 8 → ℤ), ∀ (i j k l : Fin 8),\n      i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →\n      ¬ (20 : ℤ) ∣ (g i + g j - g k - g l))",
+  "flags": []
+}

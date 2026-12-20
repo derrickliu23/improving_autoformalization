@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2016_1_6 (a : ℕ → ℕ)\n    (hap : ∃ a0 d : ℕ, 0 < a0 ∧ 0 < d ∧ ∀ n : ℕ, a n = a0 + n * d) :\n    ∃ f : ℕ → ℕ, StrictMono f ∧\n    ∃ r : ℚ, 1 < r ∧ ∀ n : ℕ, (a (f n) : ℚ) = (a (f 0) : ℚ) * r ^ n := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 262,
+  "output_tokens": 3538,
+  "model_seconds": 25.04,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2016_1_6 (a : ℕ → ℕ)\n    (hap : ∃ a0 d : ℕ, 0 < a0 ∧ 0 < d ∧ ∀ n : ℕ, a n = a0 + n * d) :\n    ∃ f : ℕ → ℕ, StrictMono f ∧\n    ∃ r : ℚ, 1 < r ∧ ∀ n : ℕ, (a (f n) : ℚ) = (a (f 0) : ℚ) * r ^ n",
+  "flags": []
+}

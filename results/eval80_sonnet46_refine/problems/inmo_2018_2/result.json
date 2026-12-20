@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2018_2",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\n/-- The number of ways to tile a 1×n board with 1×1 red tiles, 1×1 green tiles,\n    and 1×2 blue dominoes. Satisfies t(0)=1, t(1)=2, t(n+2) = 2*t(n+1) + t(n). -/\ndef tilingCount : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | (n + 2) => 2 * tilingCount (n + 1) + tilingCount n\n\ntheorem inmo_2018_2 : ∀ n : ℕ, tilingCount n ∣ tilingCount (2 * n + 1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 29499,
+  "output_tokens": 1065,
+  "model_seconds": 6.83,
+  "header": "import Mathlib\n\n",
+  "statement": "/-- The number of ways to tile a 1×n board with 1×1 red tiles, 1×1 green tiles,\n    and 1×2 blue dominoes. Satisfies t(0)=1, t(1)=2, t(n+2) = 2*t(n+1) + t(n). -/\ndef tilingCount : ℕ → ℕ\n  | 0 => 1\n  | 1 => 2\n  | (n + 2) => 2 * tilingCount (n + 1) + tilingCount n\n\ntheorem inmo_2018_2 : ∀ n : ℕ, tilingCount n ∣ tilingCount (2 * n + 1)",
+  "flags": [
+    "aux_defs"
+  ]
+}

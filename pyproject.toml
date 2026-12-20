@@ -15,6 +15,7 @@ dependencies = [
     "scikit-learn", # precision/recall/F1 for metric validation
     "apted",        # tree edit distance for GTED
     "boto3",        # Amazon Bedrock client
+    "anthropic",    # Anthropic API client (claude-* models)
     "rich",
     "tqdm",
 ]

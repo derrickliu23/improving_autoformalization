@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ndef inmo_2010_6_seq : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | (n + 2) => 2 * inmo_2010_6_seq (n + 1) + inmo_2010_6_seq n\n\ntheorem inmo_2010_6 :\n    (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m →\n      (2 * inmo_2010_6_seq m) ∣\n        (inmo_2010_6_seq (m + j) + (-1 : ℤ) ^ j * inmo_2010_6_seq (m - j))) ∧\n    (∀ n k : ℕ, (2 : ℕ) ^ k ∣ n → (2 : ℤ) ^ k ∣ inmo_2010_6_seq n) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25625,
+  "output_tokens": 2705,
+  "model_seconds": 15.6,
+  "header": "import Mathlib\n\n",
+  "statement": "def inmo_2010_6_seq : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | (n + 2) => 2 * inmo_2010_6_seq (n + 1) + inmo_2010_6_seq n\n\ntheorem inmo_2010_6 :\n    (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m →\n      (2 * inmo_2010_6_seq m) ∣\n        (inmo_2010_6_seq (m + j) + (-1 : ℤ) ^ j * inmo_2010_6_seq (m - j))) ∧\n    (∀ n k : ℕ, (2 : ℕ) ^ k ∣ n → (2 : ℤ) ^ k ∣ inmo_2010_6_seq n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

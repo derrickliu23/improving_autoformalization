@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Finset\n\n-- A horizontal stromino: row i, columns j, j+1, j+2 (j ∈ {0,1,2})\ndef hStromino (i : Fin 5) (j : Fin 3) : Finset (Fin 5 × Fin 5) :=\n  {(i, ⟨j.val, by omega⟩), (i, ⟨j.val + 1, by omega⟩), (i, ⟨j.val + 2, by omega⟩)}\n\n-- A vertical stromino: rows i, i+1, i+2 (i ∈ {0,1,2}), column j\ndef vStromino (i : Fin 3) (j : Fin 5) : Finset (Fin 5 × Fin 5) :=\n  {(⟨i.val, by omega⟩, j), (⟨i.val + 1, by omega⟩, j), (⟨i.val + 2, by omega⟩, j)}\n\n-- A valid stromino is either horizontal or vertical\ndef IsStromino (s : Finset (Fin 5 × Fin 5)) : Prop :=\n  (∃ i : Fin 5, ∃ j : Fin 3, s = hStromino i j) ∨\n  (∃ i : Fin 3, ∃ j : Fin 5, s = vStromino i j)\n\n-- The 5×5 board cannot be covered by 16 strominos with each square covered 1 or 2 times\ntheorem inmo_2020_6 : ¬ ∃ (place : Fin 16 → Finset (Fin 5 × Fin 5)),\n    (∀ k, IsStromino (place k)) ∧\n    (∀ c : Fin 5 × Fin 5,\n      (univ.filter (fun k : Fin 16 => c ∈ place k)).card = 1 ∨\n      (univ.filter (fun k : Fin 16 => c ∈ place k)).card = 2) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 29487,
+  "output_tokens": 15273,
+  "model_seconds": 103.5,
+  "header": "import Mathlib\n\nopen Finset\n\n-- A horizontal stromino: row i, columns j, j+1, j+2 (j ∈ {0,1,2})\n",
+  "statement": "def hStromino (i : Fin 5) (j : Fin 3) : Finset (Fin 5 × Fin 5) :=\n  {(i, ⟨j.val, by omega⟩), (i, ⟨j.val + 1, by omega⟩), (i, ⟨j.val + 2, by omega⟩)}\n\n-- A vertical stromino: rows i, i+1, i+2 (i ∈ {0,1,2}), column j\ndef vStromino (i : Fin 3) (j : Fin 5) : Finset (Fin 5 × Fin 5) :=\n  {(⟨i.val, by omega⟩, j), (⟨i.val + 1, by omega⟩, j), (⟨i.val + 2, by omega⟩, j)}\n\n-- A valid stromino is either horizontal or vertical\ndef IsStromino (s : Finset (Fin 5 × Fin 5)) : Prop :=\n  (∃ i : Fin 5, ∃ j : Fin 3, s = hStromino i j) ∨\n  (∃ i : Fin 3, ∃ j : Fin 5, s = vStromino i j)\n\n-- The 5×5 board cannot be covered by 16 strominos with each square covered 1 or 2 times\ntheorem inmo_2020_6 : ¬ ∃ (place : Fin 16 → Finset (Fin 5 × Fin 5)),\n    (∀ k, IsStromino (place k)) ∧\n    (∀ c : Fin 5 × Fin 5,\n      (univ.filter (fun k : Fin 16 => c ∈ place k)).card = 1 ∨\n      (univ.filter (fun k : Fin 16 => c ∈ place k)).card = 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

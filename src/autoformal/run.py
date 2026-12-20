@@ -9,7 +9,9 @@ With several `--model` ids the models run one after another, each in its own run
 (`<run-dir>/<model>`), sharing one Lean process.
 
 Lean: `--lean-env` picks the Lean + Mathlib to compile in (see autoformal.lean.environments).
-Auth: set AWS_BEARER_TOKEN_BEDROCK (a Bedrock API key) or use normal AWS credentials. `--context-dir DIR`
+Auth: set AWS_BEARER_TOKEN_BEDROCK (a Bedrock API key) or use normal AWS credentials. Model ids starting with
+`claude-` (e.g. `claude-sonnet-4-6`) go to the Anthropic API instead (`--provider` to override): set
+ANTHROPIC_API_KEY or run `ant auth login`; there `--reasoning-effort` turns on adaptive thinking at that effort. `--context-dir DIR`
 supplies per-category documentation from `DIR/<category>.md` (category lowercased, non-alphanumerics as
 `_`, e.g. `number_theory.md`); without it the model gets no documentation (the paper's zero-shot
 setting). `--max-rounds 0` turns compiler feedback off.
@@ -29,7 +31,7 @@ from autoformal.benchmarks import BENCHMARKS, load_benchmark
 from autoformal.benchmarks.problem import split_lean_file
 from autoformal.context import context_category
 from autoformal.lean import DEFAULT_ENV, ENVIRONMENTS, LeanValidator, repl_config
-from autoformal.models import BedrockModel
+from autoformal.models import BedrockModel, ClaudeModel
 from autoformal.prompting import formalize
 from autoformal.prompting.indimath import MAX_ROUNDS
 from autoformal.runlog import RunLogger, default_run_dir, slug
@@ -40,12 +42,18 @@ def main() -> None:
     ap.add_argument("--benchmark", choices=BENCHMARKS, default="indimathbench")
     ap.add_argument("--split", default=None)
     ap.add_argument("--model", nargs="+", required=True, dest="models", metavar="MODEL",
-                    help="Bedrock model id(s) or inference profile id(s); several are run one after another")
+                    help="Bedrock model id(s) or inference profile id(s), or Anthropic ids (claude-...); several are run one after another")
+    ap.add_argument("--provider", choices=["auto", "bedrock", "anthropic"], default="auto",
+                    help="auto: Anthropic API for ids starting with claude-, Bedrock otherwise")
     ap.add_argument("--region", default=None)
     ap.add_argument("--max-tokens", type=int, default=8192)
     ap.add_argument("--temperature", type=float, default=None)
     ap.add_argument("--reasoning-effort", default=None, help="sent as reasoning_effort to models that take it (DeepSeek V3.2: high/none)")
     ap.add_argument("--max-rounds", type=int, default=MAX_ROUNDS)
+    ap.add_argument("--budget-usd", type=float, default=None,
+                    help="stop the run (before starting another problem) once its estimated cost reaches this; needs --price")
+    ap.add_argument("--price", type=float, nargs=2, default=None, metavar=("IN", "OUT"),
+                    help="USD per million input and output tokens, for --budget-usd")
     ap.add_argument("--lean-env", choices=list(ENVIRONMENTS), default=DEFAULT_ENV, help="Lean + Mathlib to compile in")
     ap.add_argument("--context-dir", type=Path, default=None)
     ap.add_argument("--limit", type=int, default=None, help="only the first N problems")
@@ -56,6 +64,8 @@ def main() -> None:
                          "<run-dir>/<model> (and the default is results/<benchmark>_<timestamp>/<model>)")
     args = ap.parse_args()
     args.solution_ids = []
+    if args.budget_usd is not None and not args.price:
+        ap.error("--budget-usd needs --price IN OUT")
 
     console = logging.StreamHandler()
     console.setFormatter(logging.Formatter("%(message)s"))
@@ -96,11 +106,15 @@ def run_model(args: argparse.Namespace, model_id: str, run_dir: Path, problems: 
         log.write_config({**settings, "model": model_id, "run_dir": str(run_dir)})
         print(f"\n=== {model_id} -> {run_dir}")
         done = log.done_ids()
-        model = BedrockModel(model_id, region=args.region, max_tokens=args.max_tokens, temperature=args.temperature,
-                             reasoning_effort=args.reasoning_effort)
+        model = make_model(args, model_id)
         for p in problems:
             if p.id in done:
                 continue
+            if args.budget_usd is not None:
+                spent = run_cost(log.dir / "results.jsonl", args.price)
+                if spent >= args.budget_usd:
+                    print(f"budget reached: ~${spent:.2f} of ${args.budget_usd:.2f}; stopping before {p.id}")
+                    break
             ctx = None
             if args.context_dir and p.category:
                 f = args.context_dir / f"{slug(context_category(p.category).lower())}.md"
@@ -124,6 +138,29 @@ def run_model(args: argparse.Namespace, model_id: str, run_dir: Path, problems: 
         print(json.dumps(log.summary()))
     finally:
         log.close()
+
+
+
+
+def run_cost(results: Path, price: list[float]) -> float:
+    """Estimated USD spent by the finished problems in a run's results.jsonl (problems in progress not counted)."""
+    if not results.exists():
+        return 0.0
+    rows = [json.loads(l) for l in results.read_text().splitlines() if l.strip()]
+    tokens_in = sum(r.get("input_tokens") or 0 for r in rows)
+    tokens_out = sum(r.get("output_tokens") or 0 for r in rows)
+    return (tokens_in * price[0] + tokens_out * price[1]) / 1e6
+
+
+def make_model(args: argparse.Namespace, model_id: str):
+    provider = args.provider
+    if provider == "auto":
+        provider = "anthropic" if model_id.startswith("claude-") else "bedrock"
+    if provider == "anthropic":
+        return ClaudeModel(model_id, max_tokens=args.max_tokens, temperature=args.temperature,
+                           reasoning_effort=args.reasoning_effort)
+    return BedrockModel(model_id, region=args.region, max_tokens=args.max_tokens, temperature=args.temperature,
+                        reasoning_effort=args.reasoning_effort)
 
 
 if __name__ == "__main__":

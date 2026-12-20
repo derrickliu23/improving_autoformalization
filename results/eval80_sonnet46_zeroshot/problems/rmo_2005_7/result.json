@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2005_7",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2005_7 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (habc : a + b + c = 1) :\n    let λ := min (a ^ 3 + a ^ 2 * b * c) (min (b ^ 3 + a * b ^ 2 * c) (c ^ 3 + a * b * c ^ 2))\n    1 - 16 * λ ≥ 0 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "5:7: error: unexpected token 'λ'; expected '(', ':=', '[', 'rec', '{', '|', '⦃' or term\n    let λ := min (a ^ 3 + a ^ 2 * b * c) (min (b ^ 3 + a * b ^ 2 * c) (c ^ 3 + a * b * c ^ 2))"
+  ],
+  "input_tokens": 280,
+  "output_tokens": 1384,
+  "model_seconds": 7.53,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2005_7 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (habc : a + b + c = 1) :\n    let λ := min (a ^ 3 + a ^ 2 * b * c) (min (b ^ 3 + a * b ^ 2 * c) (c ^ 3 + a * b * c ^ 2))\n    1 - 16 * λ ≥ 0",
+  "flags": []
+}

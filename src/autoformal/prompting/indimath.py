@@ -79,6 +79,7 @@ Focus on:
 Make sure the lean code is formatted in ```lean <code> ``` in the <answer> block properly."""
 
 MAX_ROUNDS = 6  # "up to six iterations"
+EMPTY_REPLY = "(no answer: the reply contained no text)"
 
 _PLACEHOLDER = "[Your corrected Lean code here]"  # from the refinement prompt
 _ANSWER = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)
@@ -190,8 +191,11 @@ def formalize(
         if not errors or rounds >= max_rounds:
             break
         rounds += 1
+        # A thinking model can spend its whole output budget reasoning and return no text; APIs reject an
+        # empty assistant message, so stand in a note (the error fed back already says no code was found).
+        reply = completion.text if completion.text.strip() else EMPTY_REPLY
         messages += [
-            Message("assistant", completion.text),
+            Message("assistant", reply),
             Message("user", REFINEMENT_PROMPT.format(lean_error="\n".join(errors))),
         ]
 

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.5_8",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2015_5_8 (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)\n    (hqa : a < b + c + d) (hqb : b < a + c + d) (hqc : c < a + b + d) (hqd : d < a + b + c)\n    (h1 : a ∣ b + c + d) (h2 : b ∣ a + c + d) (h3 : c ∣ a + b + d) (h4 : d ∣ a + b + c) :\n    a = b ∨ a = c ∨ a = d ∨ b = c ∨ b = d ∨ c = d := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25483,
+  "output_tokens": 2733,
+  "model_seconds": 18.54,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_5_8 (a b c d : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)\n    (hqa : a < b + c + d) (hqb : b < a + c + d) (hqc : c < a + b + d) (hqd : d < a + b + c)\n    (h1 : a ∣ b + c + d) (h2 : b ∣ a + c + d) (h3 : c ∣ a + b + d) (h4 : d ∣ a + b + c) :\n    a = b ∨ a = c ∨ a = d ∨ b = c ∨ b = d ∨ c = d",
+  "flags": []
+}

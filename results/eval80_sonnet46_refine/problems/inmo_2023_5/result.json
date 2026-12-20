@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2023_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 (n : ℕ) (hn : 1 ≤ n) (points : Fin n → P)\n    (hpoints : Function.Injective points) :\n    Set.ncard {k : ℤ | ∃ i j : Fin n, i ≠ j ∧\n      k = ⌊Real.log (dist (points i) (points j)) / Real.log 2⌋} < 2 * n := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24979,
+  "output_tokens": 12393,
+  "model_seconds": 88.64,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2023_5 (n : ℕ) (hn : 1 ≤ n) (points : Fin n → P)\n    (hpoints : Function.Injective points) :\n    Set.ncard {k : ℤ | ∃ i j : Fin n, i ≠ j ∧\n      k = ⌊Real.log (dist (points i) (points j)) / Real.log 2⌋} < 2 * n",
+  "flags": [
+    "aux_defs"
+  ]
+}

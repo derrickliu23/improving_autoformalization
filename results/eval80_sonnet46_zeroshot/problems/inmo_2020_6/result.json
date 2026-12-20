@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2020_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ndef IsValidStromino (s : Finset (Fin 5 × Fin 5)) : Prop :=\n  (∃ (r : Fin 5) (c : Fin 3),\n    s = {(r, (⟨c.val, by omega⟩ : Fin 5)),\n         (r, (⟨c.val + 1, by omega⟩ : Fin 5)),\n         (r, (⟨c.val + 2, by omega⟩ : Fin 5))}) ∨\n  (∃ (r : Fin 3) (c : Fin 5),\n    s = {((⟨r.val, by omega⟩ : Fin 5), c),\n         ((⟨r.val + 1, by omega⟩ : Fin 5), c),\n         ((⟨r.val + 2, by omega⟩ : Fin 5), c)})\n\ntheorem inmo_2020_6 :\n    ¬∃ (strominos : Fin 16 → Finset (Fin 5 × Fin 5)),\n      (∀ k, IsValidStromino (strominos k)) ∧\n      (∀ cell : Fin 5 × Fin 5,\n        1 ≤ (Finset.univ.filter (fun k : Fin 16 => cell ∈ strominos k)).card ∧\n        (Finset.univ.filter (fun k : Fin 16 => cell ∈ strominos k)).card ≤ 2) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 295,
+  "output_tokens": 12331,
+  "model_seconds": 76.64,
+  "header": "import Mathlib\n\n",
+  "statement": "def IsValidStromino (s : Finset (Fin 5 × Fin 5)) : Prop :=\n  (∃ (r : Fin 5) (c : Fin 3),\n    s = {(r, (⟨c.val, by omega⟩ : Fin 5)),\n         (r, (⟨c.val + 1, by omega⟩ : Fin 5)),\n         (r, (⟨c.val + 2, by omega⟩ : Fin 5))}) ∨\n  (∃ (r : Fin 3) (c : Fin 5),\n    s = {((⟨r.val, by omega⟩ : Fin 5), c),\n         ((⟨r.val + 1, by omega⟩ : Fin 5), c),\n         ((⟨r.val + 2, by omega⟩ : Fin 5), c)})\n\ntheorem inmo_2020_6 :\n    ¬∃ (strominos : Fin 16 → Finset (Fin 5 × Fin 5)),\n      (∀ k, IsValidStromino (strominos k)) ∧\n      (∀ cell : Fin 5 × Fin 5,\n        1 ≤ (Finset.univ.filter (fun k : Fin 16 => cell ∈ strominos k)).card ∧\n        (Finset.univ.filter (fun k : Fin 16 => cell ∈ strominos k)).card ≤ 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

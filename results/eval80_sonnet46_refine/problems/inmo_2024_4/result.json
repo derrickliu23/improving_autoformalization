@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2024_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Finset\n\n-- A finite set S of positive integers is cardinal if it contains its own cardinality\ndef IsCardinalFinset (S : Finset ℕ) : Prop :=\n  (∀ x ∈ S, 0 < x) ∧ S.card ∈ S\n\ntheorem inmo_2024_4 :\n    {v : ℕ | ∃ f : ℕ → ℕ,\n      (∀ n : ℕ, 0 < n → 0 < f n) ∧\n      (∀ S : Finset ℕ, IsCardinalFinset S → IsCardinalFinset (S.image f)) ∧\n      f 2024 = v} = ({1, 2, 2024} : Set ℕ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 30492,
+  "output_tokens": 3507,
+  "model_seconds": 23.53,
+  "header": "import Mathlib\n\nopen Finset\n\n-- A finite set S of positive integers is cardinal if it contains its own cardinality\n",
+  "statement": "def IsCardinalFinset (S : Finset ℕ) : Prop :=\n  (∀ x ∈ S, 0 < x) ∧ S.card ∈ S\n\ntheorem inmo_2024_4 :\n    {v : ℕ | ∃ f : ℕ → ℕ,\n      (∀ n : ℕ, 0 < n → 0 < f n) ∧\n      (∀ S : Finset ℕ, IsCardinalFinset S → IsCardinalFinset (S.image f)) ∧\n      f 2024 = v} = ({1, 2, 2024} : Set ℕ)",
+  "flags": [
+    "aux_defs"
+  ]
+}

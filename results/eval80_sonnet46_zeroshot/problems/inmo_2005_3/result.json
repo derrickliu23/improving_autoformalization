@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2005_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Complex\n\ntheorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)\n    (hneq : ¬(p = q ∧ q = r)) (α : ℂ)\n    (hcommon : ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) ∨\n               ((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) ∨\n               ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0)) :\n    -- (a) α is real and negative\n    (α.im = 0 ∧ α.re < 0) ∧\n    -- (b) the third equation has non-real roots (discriminant < 0)\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) → p ^ 2 < r * q) ∧\n    (((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) → q ^ 2 < 4 * p * r) ∧\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) → r ^ 2 < p * q) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 295,
+  "output_tokens": 13646,
+  "model_seconds": 72.96,
+  "header": "import Mathlib\n\nopen Complex\n\n",
+  "statement": "theorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)\n    (hneq : ¬(p = q ∧ q = r)) (α : ℂ)\n    (hcommon : ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) ∨\n               ((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) ∨\n               ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0)) :\n    -- (a) α is real and negative\n    (α.im = 0 ∧ α.re < 0) ∧\n    -- (b) the third equation has non-real roots (discriminant < 0)\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) → p ^ 2 < r * q) ∧\n    (((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) → q ^ 2 < 4 * p * r) ∧\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) → r ^ 2 < p * q)",
+  "flags": []
+}

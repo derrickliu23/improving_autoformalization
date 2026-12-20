@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2016.1_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2016_1_5 [Fact (Module.finrank ℝ V = 2)] (A B C G X Y : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hG : G = Finset.univ.centroid ℝ ![A, B, C])\n    (hXcirc : Cospherical ({X, A, G, B} : Set P))\n    (hX_line : X ∈ line[ℝ, B, C])\n    (hXB : X ≠ B)\n    (hYcirc : Cospherical ({Y, A, G, C} : Set P))\n    (hY_line : Y ∈ line[ℝ, B, C])\n    (hYC : Y ≠ C) :\n    G = Finset.univ.centroid ℝ ![A, X, Y] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25011,
+  "output_tokens": 6966,
+  "model_seconds": 44.1,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2016_1_5 [Fact (Module.finrank ℝ V = 2)] (A B C G X Y : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hG : G = Finset.univ.centroid ℝ ![A, B, C])\n    (hXcirc : Cospherical ({X, A, G, B} : Set P))\n    (hX_line : X ∈ line[ℝ, B, C])\n    (hXB : X ≠ B)\n    (hYcirc : Cospherical ({Y, A, G, C} : Set P))\n    (hY_line : Y ∈ line[ℝ, B, C])\n    (hYC : Y ≠ C) :\n    G = Finset.univ.centroid ℝ ![A, X, Y]",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2015.3_2:\nLet P(x) = x^2 + ax + b be a quadratic polynomial where a and b are real numbers. Suppose (P(−1)^2, P(0)^2, P(1)^2) is an arithmetic progression of integers. Prove that a and b are integers.\n",
+  "reply": "Looking at this problem, I need to formalize the statement that if P(x) = x² + ax + b has the property that (P(-1)², P(0)², P(1)²) is an arithmetic progression of integers, then a and b are integers.\n\nComputing the values:\n- P(-1) = 1 - a + b\n- P(0) = b  \n- P(1) = 1 + a + b\n\nThe AP condition means 2·P(0)² = P(-1)² + P(1)², and all three squares must be integers.\n\n```lean\nimport Mathlib\n\ntheorem rmo_2015_3_2 (a b : ℝ)\n    (hP_neg1 : ∃ n : ℤ, (1 - a + b) ^ 2 = (n : ℝ))\n    (hP0 : ∃ n : ℤ, b ^ 2 = (n : ℝ))\n    (hP1 : ∃ n : ℤ, (1 + a + b) ^ 2 = (n : ℝ))\n    (hap : 2 * b ^ 2 = (1 - a + b) ^ 2 + (1 + a + b) ^ 2) :\n    (∃ n : ℤ, (n : ℝ) = a) ∧ (∃ n : ℤ, (n : ℝ) = b) := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem rmo_2015_3_2 (a b : ℝ)\n    (hP_neg1 : ∃ n : ℤ, (1 - a + b) ^ 2 = (n : ℝ))\n    (hP0 : ∃ n : ℤ, b ^ 2 = (n : ℝ))\n    (hP1 : ∃ n : ℤ, (1 + a + b) ^ 2 = (n : ℝ))\n    (hap : 2 * b ^ 2 = (1 - a + b) ^ 2 + (1 + a + b) ^ 2) :\n    (∃ n : ℤ, (n : ℝ) = a) ∧ (∃ n : ℤ, (n : ℝ) = b) := by sorry",
+  "errors": [],
+  "input_tokens": 274,
+  "output_tokens": 3484,
+  "stop_reason": "end_turn",
+  "model_seconds": 20.743970667012036,
+  "validate_seconds": 0.04653079202398658,
+  "problem_id": "rmo_2015.3_2"
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2000_4 (A B C D : P)\n    (hconv : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n             (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (h1 : dist A B = dist C D)\n    (h2 : (Real.sqrt 3 + 1) * dist B C = dist D A)\n    (h3 : ∠ C D A - ∠ D A B = π / 6) :\n    ∠ A B C - ∠ B C D = π / 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24979,
+  "output_tokens": 3305,
+  "model_seconds": 21.64,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2000_4 (A B C D : P)\n    (hconv : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n             (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    (h1 : dist A B = dist C D)\n    (h2 : (Real.sqrt 3 + 1) * dist B C = dist D A)\n    (h3 : ∠ C D A - ∠ D A B = π / 6) :\n    ∠ A B C - ∠ B C D = π / 2",
+  "flags": [
+    "aux_defs"
+  ]
+}

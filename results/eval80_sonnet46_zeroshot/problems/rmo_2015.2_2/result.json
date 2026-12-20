@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.2_2",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2015_2_2 (a b s t : ℝ) (hst : s ≠ t)\n    (hs : s ^ 2 + a * s + b = t) (ht : t ^ 2 + a * t + b = s) :\n    (b - s * t) ^ 2 + a * (b - s * t) + (b - s * t) = 0 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 306,
+  "output_tokens": 1081,
+  "model_seconds": 6.42,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_2_2 (a b s t : ℝ) (hst : s ≠ t)\n    (hs : s ^ 2 + a * s + b = t) (ht : t ^ 2 + a * t + b = s) :\n    (b - s * t) ^ 2 + a * (b - s * t) + (b - s * t) = 0",
+  "flags": []
+}

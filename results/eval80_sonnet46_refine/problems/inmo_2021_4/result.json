@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2021_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\n-- Two card values are consecutive (differ by 1)\ndef Consec (a b : Fin 52) : Bool :=\n  a.val + 1 == b.val || b.val + 1 == a.val\n\n-- Strategy tree: DetStrategy q = tree asking at most q questions, then guessing\ninductive DetStrategy : ℕ → Type where\n  | guess : Fin 52 × Fin 52 → DetStrategy 0\n  | ask : {q : ℕ} → Fin 52 × Fin 52 → (Bool → DetStrategy q) → DetStrategy (q + 1)\n\n-- Run strategy s (with q questions available) against arrangement σ\n-- σ i = card value at position i\ndef runStrategy : (q : ℕ) → DetStrategy q → (Fin 52 → Fin 52) → Fin 52 × Fin 52\n  | 0, .guess p, _ => p\n  | (q + 1), .ask pair cont, σ =>\n      runStrategy q (cont (Consec (σ pair.1) (σ pair.2))) σ\n\n-- Strategy wins if for every valid arrangement (permutation), the final guessed\n-- positions have consecutive card values\ndef DetectorWins (q : ℕ) (s : DetStrategy q) : Prop :=\n  ∀ σ : Equiv.Perm (Fin 52),\n    let p := runStrategy q s σ\n    (σ p.1).val + 1 = (σ p.2).val ∨ (σ p.2).val + 1 = (σ p.1).val\n\n-- Main theorem: Detective can guarantee a win if and only if\n-- she is allowed to ask at least 50 questions\ntheorem inmo_2021_4 : ∀ q : ℕ, (∃ s : DetStrategy q, DetectorWins q s) ↔ 50 ≤ q := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 59204,
+  "output_tokens": 51920,
+  "model_seconds": 374.89,
+  "header": "import Mathlib\n\n-- Two card values are consecutive (differ by 1)\n",
+  "statement": "def Consec (a b : Fin 52) : Bool :=\n  a.val + 1 == b.val || b.val + 1 == a.val\n\n-- Strategy tree: DetStrategy q = tree asking at most q questions, then guessing\ninductive DetStrategy : ℕ → Type where\n  | guess : Fin 52 × Fin 52 → DetStrategy 0\n  | ask : {q : ℕ} → Fin 52 × Fin 52 → (Bool → DetStrategy q) → DetStrategy (q + 1)\n\n-- Run strategy s (with q questions available) against arrangement σ\n-- σ i = card value at position i\ndef runStrategy : (q : ℕ) → DetStrategy q → (Fin 52 → Fin 52) → Fin 52 × Fin 52\n  | 0, .guess p, _ => p\n  | (q + 1), .ask pair cont, σ =>\n      runStrategy q (cont (Consec (σ pair.1) (σ pair.2))) σ\n\n-- Strategy wins if for every valid arrangement (permutation), the final guessed\n-- positions have consecutive card values\ndef DetectorWins (q : ℕ) (s : DetStrategy q) : Prop :=\n  ∀ σ : Equiv.Perm (Fin 52),\n    let p := runStrategy q s σ\n    (σ p.1).val + 1 = (σ p.2).val ∨ (σ p.2).val + 1 = (σ p.1).val\n\n-- Main theorem: Detective can guarantee a win if and only if\n-- she is allowed to ask at least 50 questions\ntheorem inmo_2021_4 : ∀ q : ℕ, (∃ s : DetStrategy q, DetectorWins q s) ↔ 50 ≤ q",
+  "flags": [
+    "aux_defs"
+  ]
+}

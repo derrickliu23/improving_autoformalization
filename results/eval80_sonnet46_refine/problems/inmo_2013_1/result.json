@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2013_1",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2013_1\n    (Γ₁ Γ₂ : Sphere P)\n    (hr₁ : 0 < Γ₁.radius) (hr₂ : 0 < Γ₂.radius)\n    (R : P) (hR : Γ₁.IsExtTangentAt Γ₂ R)\n    (pt_P : P) (hP_ne : Γ₁.center ≠ pt_P)\n    (hl₁ : Γ₂.IsTangentAt pt_P line[ℝ, Γ₁.center, pt_P])\n    (pt_Q : P) (hQ_ne : Γ₂.center ≠ pt_Q)\n    (hl₂ : Γ₁.IsTangentAt pt_Q line[ℝ, Γ₂.center, pt_Q])\n    (hnotpar : ¬ (line[ℝ, Γ₁.center, pt_P] ∥ line[ℝ, Γ₂.center, pt_Q]))\n    (K : P) (hK₁ : K ∈ line[ℝ, Γ₁.center, pt_P]) (hK₂ : K ∈ line[ℝ, Γ₂.center, pt_Q])\n    (hKPQ : dist K pt_P = dist K pt_Q) :\n    dist pt_P pt_Q = dist pt_Q R ∧ dist pt_Q R = dist R pt_P := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25053,
+  "output_tokens": 8889,
+  "model_seconds": 51.89,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2013_1\n    (Γ₁ Γ₂ : Sphere P)\n    (hr₁ : 0 < Γ₁.radius) (hr₂ : 0 < Γ₂.radius)\n    (R : P) (hR : Γ₁.IsExtTangentAt Γ₂ R)\n    (pt_P : P) (hP_ne : Γ₁.center ≠ pt_P)\n    (hl₁ : Γ₂.IsTangentAt pt_P line[ℝ, Γ₁.center, pt_P])\n    (pt_Q : P) (hQ_ne : Γ₂.center ≠ pt_Q)\n    (hl₂ : Γ₁.IsTangentAt pt_Q line[ℝ, Γ₂.center, pt_Q])\n    (hnotpar : ¬ (line[ℝ, Γ₁.center, pt_P] ∥ line[ℝ, Γ₂.center, pt_Q]))\n    (K : P) (hK₁ : K ∈ line[ℝ, Γ₁.center, pt_P]) (hK₂ : K ∈ line[ℝ, Γ₂.center, pt_Q])\n    (hKPQ : dist K pt_P = dist K pt_Q) :\n    dist pt_P pt_Q = dist pt_Q R ∧ dist pt_Q R = dist R pt_P",
+  "flags": [
+    "aux_defs"
+  ]
+}

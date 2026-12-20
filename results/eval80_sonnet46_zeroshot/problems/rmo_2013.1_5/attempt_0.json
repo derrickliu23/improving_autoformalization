@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2013.1_5:\nLet ABC be a triangle with ∠A = 90° and AB = AC. Let D and E be points on the segment BC such that BD : DE : EC = 3 : 5 : 4. Prove that ∠DAE = 45°.\n",
+  "reply": "Looking at this problem, I need to formalize a statement about an isosceles right triangle where specific points on the hypotenuse create a 45° angle at the right-angle vertex.\n\n**Key observations:**\n- Triangle ABC with ∠A = 90°, AB = AC\n- D, E on BC with BD:DE:EC = 3:5:4 (total 12 parts), so BD = 3/12 = 1/4 of BC and BE = 8/12 = 2/3 of BC\n- D = B + (1/4)(C − B) and E = B + (2/3)(C − B)\n- Need to show ∠DAE = π/4\n\n```lean\nimport Mathlib\n\nopen EuclideanGeometry Real\n\ntheorem rmo_2013_1_5 (A B C : EuclideanSpace ℝ (Fin 2))\n    (hAB : dist A B = dist A C)\n    (hangle : angle B A C = π / 2)\n    (hBC : B ≠ C) :\n    let D := B + (1 / 4 : ℝ) • (C - B)\n    let E := B + (2 / 3 : ℝ) • (C - B)\n    angle D A E = π / 4 := by sorry\n```",
+  "code": "import Mathlib\n\nopen EuclideanGeometry Real\n\ntheorem rmo_2013_1_5 (A B C : EuclideanSpace ℝ (Fin 2))\n    (hAB : dist A B = dist A C)\n    (hangle : angle B A C = π / 2)\n    (hBC : B ≠ C) :\n    let D := B + (1 / 4 : ℝ) • (C - B)\n    let E := B + (2 / 3 : ℝ) • (C - B)\n    angle D A E = π / 4 := by sorry",
+  "errors": [],
+  "input_tokens": 267,
+  "output_tokens": 3086,
+  "stop_reason": "end_turn",
+  "model_seconds": 20.209503542166203,
+  "validate_seconds": 0.07939633284695446,
+  "problem_id": "rmo_2013.1_5"
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2016_1_6 (a : ℕ → ℕ)\n    (ha_pos : ∀ n, 0 < a n)\n    (ha_ap : ∃ d : ℕ, 0 < d ∧ ∀ n, a (n + 1) = a n + d) :\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧\n      ∃ r : ℚ, 1 < r ∧ ∀ k : ℕ, (a (φ (k + 1)) : ℚ) = r * (a (φ k) : ℚ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 29454,
+  "output_tokens": 7396,
+  "model_seconds": 50.38,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2016_1_6 (a : ℕ → ℕ)\n    (ha_pos : ∀ n, 0 < a n)\n    (ha_ap : ∃ d : ℕ, 0 < d ∧ ∀ n, a (n + 1) = a n + d) :\n    ∃ φ : ℕ → ℕ, StrictMono φ ∧\n      ∃ r : ℚ, 1 < r ∧ ∀ k : ℕ, (a (φ (k + 1)) : ℚ) = r * (a (φ k) : ℚ)",
+  "flags": []
+}

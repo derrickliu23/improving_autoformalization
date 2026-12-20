@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry Real\n\ntheorem inmo_2000_4 (P Q R S : EuclideanSpace ℝ (Fin 2))\n    (hPQ_RS : dist P Q = dist R S)\n    (hQR_SP : (Real.sqrt 3 + 1) * dist Q R = dist S P)\n    (hangle_diff : angle R S P - angle S P Q = Real.pi / 6)\n    : angle P Q R - angle Q R S = Real.pi / 2 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 270,
+  "output_tokens": 10212,
+  "model_seconds": 66.98,
+  "header": "import Mathlib\n\nopen EuclideanGeometry Real\n\n",
+  "statement": "theorem inmo_2000_4 (P Q R S : EuclideanSpace ℝ (Fin 2))\n    (hPQ_RS : dist P Q = dist R S)\n    (hQR_SP : (Real.sqrt 3 + 1) * dist Q R = dist S P)\n    (hangle_diff : angle R S P - angle S P Q = Real.pi / 6)\n    : angle P Q R - angle Q R S = Real.pi / 2",
+  "flags": []
+}

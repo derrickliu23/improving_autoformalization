@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ninductive TicketColor where\n  | red : TicketColor\n  | blue : TicketColor\n  | green : TicketColor\n\ntheorem inmo_2003_6 :\n    ∀ c : (Fin 9 → Fin 3) → TicketColor,\n    (∀ a b : Fin 9 → Fin 3, (∀ i : Fin 9, a i ≠ b i) → c a ≠ c b) →\n    c (![0, 1, 1, 1, 1, 1, 1, 1, 1] : Fin 9 → Fin 3) = TicketColor.red →\n    c (![1, 1, 1, 1, 1, 1, 1, 1, 1] : Fin 9 → Fin 3) = TicketColor.green →\n    c (![0, 1, 2, 0, 1, 2, 0, 1, 2] : Fin 9 → Fin 3) = TicketColor.red := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 29985,
+  "output_tokens": 5234,
+  "model_seconds": 33.54,
+  "header": "import Mathlib\n\n",
+  "statement": "inductive TicketColor where\n  | red : TicketColor\n  | blue : TicketColor\n  | green : TicketColor\n\ntheorem inmo_2003_6 :\n    ∀ c : (Fin 9 → Fin 3) → TicketColor,\n    (∀ a b : Fin 9 → Fin 3, (∀ i : Fin 9, a i ≠ b i) → c a ≠ c b) →\n    c (![0, 1, 1, 1, 1, 1, 1, 1, 1] : Fin 9 → Fin 3) = TicketColor.red →\n    c (![1, 1, 1, 1, 1, 1, 1, 1, 1] : Fin 9 → Fin 3) = TicketColor.green →\n    c (![0, 1, 2, 0, 1, 2, 0, 1, 2] : Fin 9 → Fin 3) = TicketColor.red",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2009_4 :\n    ∑ n ∈ Finset.filter (fun n : ℕ =>\n      (n / 100 % 2 = 1 ∨ n / 10 % 10 % 2 = 1 ∨ n % 10 % 2 = 1) ∧\n      (n / 100 % 2 = 0 ∨ n / 10 % 10 % 2 = 0 ∨ n % 10 % 2 = 0))\n      (Finset.Icc 100 999), n = 370775 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1141,
+  "output_tokens": 1496,
+  "model_seconds": 8.64,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2009_4 :\n    ∑ n ∈ Finset.filter (fun n : ℕ =>\n      (n / 100 % 2 = 1 ∨ n / 10 % 10 % 2 = 1 ∨ n % 10 % 2 = 1) ∧\n      (n / 100 % 2 = 0 ∨ n / 10 % 10 % 2 = 0 ∨ n % 10 % 2 = 0))\n      (Finset.Icc 100 999), n = 370775",
+  "flags": []
+}

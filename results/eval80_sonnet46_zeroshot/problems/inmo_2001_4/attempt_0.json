@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2001_4:\nGiven any nine integers show that it is possible to choose, from among them, four integers \\( a, b, c, d \\) such that \\( a + b - c - d \\) is divisible by 20. Further show that such a selection is not possible if we start with eight integers instead of nine.\n",
+  "reply": "Looking at this problem, I need to formalize two parts:\n1. For any 9 integers, there exist 4 distinct ones (by index) where $a + b - c - d$ is divisible by 20.\n2. There exist 8 integers where no such 4 distinct ones can be found.\n\nThe key interpretation is that we select four integers at distinct positions (indices), and the condition $a + b - c - d \\equiv 0 \\pmod{20}$ must hold. For the trivial case to be excluded, all four indices must be distinct.\n\n```lean\nimport Mathlib\n\ntheorem inmo_2001_4 :\n    (∀ (f : Fin 9 → ℤ), ∃ i j k l : Fin 9,\n      i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧\n      (20 : ℤ) ∣ (f i + f j - f k - f l)) ∧\n    (∃ (f : Fin 8 → ℤ), ∀ i j k l : Fin 8,\n      i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →\n      ¬(20 : ℤ) ∣ (f i + f j - f k - f l)) := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem inmo_2001_4 :\n    (∀ (f : Fin 9 → ℤ), ∃ i j k l : Fin 9,\n      i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l ∧\n      (20 : ℤ) ∣ (f i + f j - f k - f l)) ∧\n    (∃ (f : Fin 8 → ℤ), ∀ i j k l : Fin 8,\n      i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →\n      ¬(20 : ℤ) ∣ (f i + f j - f k - f l)) := by sorry",
+  "errors": [],
+  "input_tokens": 272,
+  "output_tokens": 3095,
+  "stop_reason": "end_turn",
+  "model_seconds": 20.861977957887575,
+  "validate_seconds": 0.029820958152413368,
+  "problem_id": "inmo_2001_4"
+}

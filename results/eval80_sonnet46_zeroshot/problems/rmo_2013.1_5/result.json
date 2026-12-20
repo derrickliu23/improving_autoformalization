@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.1_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry Real\n\ntheorem rmo_2013_1_5 (A B C : EuclideanSpace ℝ (Fin 2))\n    (hAB : dist A B = dist A C)\n    (hangle : angle B A C = π / 2)\n    (hBC : B ≠ C) :\n    let D := B + (1 / 4 : ℝ) • (C - B)\n    let E := B + (2 / 3 : ℝ) • (C - B)\n    angle D A E = π / 4 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 267,
+  "output_tokens": 3086,
+  "model_seconds": 20.21,
+  "header": "import Mathlib\n\nopen EuclideanGeometry Real\n\n",
+  "statement": "theorem rmo_2013_1_5 (A B C : EuclideanSpace ℝ (Fin 2))\n    (hAB : dist A B = dist A C)\n    (hangle : angle B A C = π / 2)\n    (hBC : B ≠ C) :\n    let D := B + (1 / 4 : ℝ) • (C - B)\n    let E := B + (2 / 3 : ℝ) • (C - B)\n    angle D A E = π / 4",
+  "flags": []
+}

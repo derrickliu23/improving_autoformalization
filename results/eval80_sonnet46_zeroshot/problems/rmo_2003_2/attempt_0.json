@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2003_2:\nIf n is an integer greater than 7, prove that \\( \\binom{n}{7} - \\left[ \\frac{n}{7} \\right] \\) is divisible by 7.\n",
+  "reply": "Looking at this problem, I need to formalize: for integer $n > 7$, the expression $\\binom{n}{7} - \\lfloor n/7 \\rfloor$ is divisible by 7.\n\nI'll use natural numbers since $n > 7$ implies $n \\geq 8 > 0$. For $n \\geq 7$, we have $\\binom{n}{7} \\geq n \\geq n/7$, so natural number subtraction correctly represents the difference. The floor function $\\lfloor n/7 \\rfloor$ corresponds to natural number division `n / 7`.\n\n```lean\nimport Mathlib\n\ntheorem rmo_2003_2 (n : ℕ) (hn : n > 7) : 7 ∣ Nat.choose n 7 - n / 7 := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem rmo_2003_2 (n : ℕ) (hn : n > 7) : 7 ∣ Nat.choose n 7 - n / 7 := by sorry",
+  "errors": [],
+  "input_tokens": 250,
+  "output_tokens": 2470,
+  "stop_reason": "end_turn",
+  "model_seconds": 15.762970959069207,
+  "validate_seconds": 0.016696207923814654,
+  "problem_id": "rmo_2003_2"
+}

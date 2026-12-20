@@ -1,0 +1,19 @@
+{
+  "problem_id": "inmo_2021_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\n-- Two positions have consecutive values under arrangement arr\ndef cardConsecutive (arr : Equiv.Perm (Fin 52)) (i j : Fin 52) : Prop :=\n  (arr i).val + 1 = (arr j).val ∨ (arr j).val + 1 = (arr i).val\n\n-- An adaptive query strategy: either make a final guess, or ask about a pair\n-- and branch based on the yes/no answer\ninductive DetectiveStrategy : Type where\n  | guess : Fin 52 → Fin 52 → DetectiveStrategy\n  | ask   : Fin 52 → Fin 52 → DetectiveStrategy → DetectiveStrategy → DetectiveStrategy\n\n-- Maximum number of questions asked along any branch\ndef strategyDepth : DetectiveStrategy → ℕ\n  | .guess _ _       => 0\n  | .ask _ _ s₁ s₂  => 1 + max (strategyDepth s₁) (strategyDepth s₂)\n\n-- The final guess produced by the strategy given a concrete arrangement\nnoncomputable def strategyPlay (arr : Equiv.Perm (Fin 52)) :\n    DetectiveStrategy → Fin 52 × Fin 52\n  | .guess i j      => (i, j)\n  | .ask i j s₁ s₂ =>\n      if cardConsecutive arr i j then strategyPlay arr s₁ else strategyPlay arr s₂\n\n-- A strategy guarantees a win if the final guess is always a consecutive pair\ndef isWinningStrategy (s : DetectiveStrategy) : Prop :=\n  ∀ arr : Equiv.Perm (Fin 52),\n    cardConsecutive arr (strategyPlay arr s).1 (strategyPlay arr s).2\n\n-- The Detective can guarantee a win with at most n questions\n-- if and only if n ≥ 50\ntheorem inmo_2021_4 (n : ℕ) :\n    (∃ s : DetectiveStrategy, strategyDepth s ≤ n ∧ isWinningStrategy s) ↔ 50 ≤ n := by\n  sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "23:6: error: failed to synthesize\n  Decidable (cardConsecutive arr i j)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n    if cardConsecutive arr i j then strategyPlay arr s₁ else strategyPlay arr s₂"
+  ],
+  "input_tokens": 322,
+  "output_tokens": 11611,
+  "model_seconds": 84.91,
+  "header": "import Mathlib\n\n-- Two positions have consecutive values under arrangement arr\n",
+  "statement": "def cardConsecutive (arr : Equiv.Perm (Fin 52)) (i j : Fin 52) : Prop :=\n  (arr i).val + 1 = (arr j).val ∨ (arr j).val + 1 = (arr i).val\n\n-- An adaptive query strategy: either make a final guess, or ask about a pair\n-- and branch based on the yes/no answer\ninductive DetectiveStrategy : Type where\n  | guess : Fin 52 → Fin 52 → DetectiveStrategy\n  | ask   : Fin 52 → Fin 52 → DetectiveStrategy → DetectiveStrategy → DetectiveStrategy\n\n-- Maximum number of questions asked along any branch\ndef strategyDepth : DetectiveStrategy → ℕ\n  | .guess _ _       => 0\n  | .ask _ _ s₁ s₂  => 1 + max (strategyDepth s₁) (strategyDepth s₂)\n\n-- The final guess produced by the strategy given a concrete arrangement\nnoncomputable def strategyPlay (arr : Equiv.Perm (Fin 52)) :\n    DetectiveStrategy → Fin 52 × Fin 52\n  | .guess i j      => (i, j)\n  | .ask i j s₁ s₂ =>\n      if cardConsecutive arr i j then strategyPlay arr s₁ else strategyPlay arr s₂\n\n-- A strategy guarantees a win if the final guess is always a consecutive pair\ndef isWinningStrategy (s : DetectiveStrategy) : Prop :=\n  ∀ arr : Equiv.Perm (Fin 52),\n    cardConsecutive arr (strategyPlay arr s).1 (strategyPlay arr s).2\n\n-- The Detective can guarantee a win with at most n questions\n-- if and only if n ≥ 50\ntheorem inmo_2021_4 (n : ℕ) :\n    (∃ s : DetectiveStrategy, strategyDepth s ≤ n ∧ isWinningStrategy s) ↔ 50 ≤ n",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -54,7 +54,13 @@ class BedrockModel:
             "messages": [{"role": m.role, "content": [{"text": m.content}]} for m in messages],
             "inferenceConfig": inference,
         }
-        if self.reasoning_effort:
+        if self.reasoning_effort and self.reasoning_effort != "none" and "anthropic.claude" in self.model_id:
+            # Claude takes adaptive thinking plus an effort level, not DeepSeek/GLM's `reasoning_effort`.
+            kwargs["additionalModelRequestFields"] = {
+                "thinking": {"type": "adaptive"},
+                "output_config": {"effort": self.reasoning_effort},
+            }
+        elif self.reasoning_effort:
             kwargs["additionalModelRequestFields"] = {"reasoning_effort": self.reasoning_effort}
         if system:
             kwargs["system"] = [{"text": system}]

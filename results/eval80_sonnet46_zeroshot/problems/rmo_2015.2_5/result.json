@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2015.2_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ntheorem rmo_2015_2_5\n    (A B C D E O₁ O₂ : EuclideanSpace ℝ (Fin 2))\n    (r₁ r₂ : ℝ)\n    -- A and B lie on Γ (center O₁, radius r₁)\n    (hAΓ : dist A O₁ = r₁)\n    (hBΓ : dist B O₁ = r₁)\n    -- A and B lie on Σ (center O₂, radius r₂)\n    (hAΣ : dist A O₂ = r₂)\n    (hBΣ : dist B O₂ = r₂)\n    -- A and B are distinct\n    (hAB : A ≠ B)\n    -- Center of Σ lies on Γ\n    (hO₂Γ : dist O₂ O₁ = r₁)\n    -- C lies on Γ\n    (hCΓ : dist C O₁ = r₁)\n    -- D lies on Σ\n    (hDΣ : dist D O₂ = r₂)\n    -- C, B, D are collinear\n    (hCBD : Collinear ℝ ({C, B, D} : Set (EuclideanSpace ℝ (Fin 2))))\n    -- E lies on Σ\n    (hEΣ : dist E O₂ = r₂)\n    -- DE is parallel to AC\n    (hpar : ∃ k : ℝ, E - D = k • (C - A))\n    : dist A E = dist A B := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "12:7: error: unexpected token 'Σ'; expected ')'\n    (hAΣ : dist A O₂ = r₂)"
+  ],
+  "input_tokens": 350,
+  "output_tokens": 3934,
+  "model_seconds": 23.6,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem rmo_2015_2_5\n    (A B C D E O₁ O₂ : EuclideanSpace ℝ (Fin 2))\n    (r₁ r₂ : ℝ)\n    -- A and B lie on Γ (center O₁, radius r₁)\n    (hAΓ : dist A O₁ = r₁)\n    (hBΓ : dist B O₁ = r₁)\n    -- A and B lie on Σ (center O₂, radius r₂)\n    (hAΣ : dist A O₂ = r₂)\n    (hBΣ : dist B O₂ = r₂)\n    -- A and B are distinct\n    (hAB : A ≠ B)\n    -- Center of Σ lies on Γ\n    (hO₂Γ : dist O₂ O₁ = r₁)\n    -- C lies on Γ\n    (hCΓ : dist C O₁ = r₁)\n    -- D lies on Σ\n    (hDΣ : dist D O₂ = r₂)\n    -- C, B, D are collinear\n    (hCBD : Collinear ℝ ({C, B, D} : Set (EuclideanSpace ℝ (Fin 2))))\n    -- E lies on Σ\n    (hEΣ : dist E O₂ = r₂)\n    -- DE is parallel to AC\n    (hpar : ∃ k : ℝ, E - D = k • (C - A))\n    : dist A E = dist A B",
+  "flags": []
+}

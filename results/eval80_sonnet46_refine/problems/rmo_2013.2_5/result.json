@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.2_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2013_2_5 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ)\n    (ha_pos : ∀ i, 0 < a i)\n    (hpolygon : ∀ i : Fin n, a i < (∑ j : Fin n, a j) - a i) :\n    ∑ i : Fin n, (a i / ((∑ j : Fin n, a j) - a i)) < 2 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25055,
+  "output_tokens": 2493,
+  "model_seconds": 15.14,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_2_5 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ)\n    (ha_pos : ∀ i, 0 < a i)\n    (hpolygon : ∀ i : Fin n, a i < (∑ j : Fin n, a j) - a i) :\n    ∑ i : Fin n, (a i / ((∑ j : Fin n, a j) - a i)) < 2",
+  "flags": []
+}

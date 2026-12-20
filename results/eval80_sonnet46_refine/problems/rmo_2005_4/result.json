@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Finset\n\nopen Classical in\ntheorem rmo_2005_4 :\n    #{n ∈ Finset.Icc 10000 99999 |\n      15 ∣ n ∧ List.IsInfix [5, 1] (Nat.digits 10 n)} = 479 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 30377,
+  "output_tokens": 8456,
+  "model_seconds": 61.03,
+  "header": "import Mathlib\n\nopen Finset\n\nopen Classical in\n",
+  "statement": "theorem rmo_2005_4 :\n    #{n ∈ Finset.Icc 10000 99999 |\n      15 ∣ n ∧ List.IsInfix [5, 1] (Nat.digits 10 n)} = 479",
+  "flags": []
+}

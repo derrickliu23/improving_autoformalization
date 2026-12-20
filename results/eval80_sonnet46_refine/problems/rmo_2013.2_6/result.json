@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.2_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Finset\n\ndef T (n : ℕ) : ℕ :=\n  #{S ∈ (Icc 1 n).powerset | ∑ k ∈ S, k = n * (n + 1) / 4}\n\ntheorem rmo_2013_2_6 : T 99 < T 100 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 29481,
+  "output_tokens": 4456,
+  "model_seconds": 30.9,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def T (n : ℕ) : ℕ :=\n  #{S ∈ (Icc 1 n).powerset | ∑ k ∈ S, k = n * (n + 1) / 4}\n\ntheorem rmo_2013_2_6 : T 99 < T 100",
+  "flags": [
+    "aux_defs"
+  ]
+}

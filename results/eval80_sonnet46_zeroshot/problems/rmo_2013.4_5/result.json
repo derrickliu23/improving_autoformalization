@@ -1,0 +1,14 @@
+{
+  "problem_id": "rmo_2013.4_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": null,
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "no ```lean code block found in the reply"
+  ],
+  "input_tokens": 285,
+  "output_tokens": 32000,
+  "model_seconds": 200.55
+}

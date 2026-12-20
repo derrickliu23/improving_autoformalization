@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C Q M N : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hQ_int1 : (line[ℝ, A, B]).SSameSide Q C)\n    (hQ_int2 : (line[ℝ, B, C]).SSameSide Q A)\n    (hQ_int3 : (line[ℝ, C, A]).SSameSide Q B)\n    (hBQC : ∠ B Q C = π / 2)\n    (hangle : ∠ B A Q = ∠ B C Q)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (hBQ : dist B Q = 2 * dist Q M) :\n    Collinear ℝ ({A, Q, N} : Set P) := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 50672,
+  "output_tokens": 3393,
+  "model_seconds": 19.66,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2009_1 (A B C Q M N : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hQ_int1 : (line[ℝ, A, B]).SSameSide Q C)\n    (hQ_int2 : (line[ℝ, B, C]).SSameSide Q A)\n    (hQ_int3 : (line[ℝ, C, A]).SSameSide Q B)\n    (hBQC : ∠ B Q C = π / 2)\n    (hangle : ∠ B A Q = ∠ B C Q)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (hBQ : dist B Q = 2 * dist Q M) :\n    Collinear ℝ ({A, Q, N} : Set P)",
+  "flags": [
+    "aux_defs"
+  ]
+}

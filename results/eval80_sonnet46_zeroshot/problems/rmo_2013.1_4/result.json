@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.1_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2013_1_4 :\n  Set.ncard {a : Fin 10 → ℤ |\n    |a 0| ≤ 1 ∧\n    (∑ i : Fin 10, (a i) ^ 2) -\n    (∑ i : Fin 10, a i * a ⟨(i.val + 1) % 10, Nat.mod_lt _ (by norm_num)⟩) = 2} = 3780 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 692,
+  "output_tokens": 4108,
+  "model_seconds": 24.88,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_1_4 :\n  Set.ncard {a : Fin 10 → ℤ |\n    |a 0| ≤ 1 ∧\n    (∑ i : Fin 10, (a i) ^ 2) -\n    (∑ i : Fin 10, a i * a ⟨(i.val + 1) % 10, Nat.mod_lt _ (by norm_num)⟩) = 2} = 3780",
+  "flags": []
+}

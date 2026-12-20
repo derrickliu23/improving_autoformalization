@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2012_2:\nLet \\( p_1 < p_2 < p_3 < p_4 \\) and \\( q_1 < q_2 < q_3 < q_4 \\) be two sets of prime numbers such that \\( p_4 - p_1 = 8 \\) and \\( q_4 - q_1 = 8 \\). Suppose \\( p_1 > 5 \\) and \\( q_1 > 5 \\). Prove that 30 divides \\( p_1 - q_1 \\).\n",
+  "reply": "```lean\nimport Mathlib\n\ntheorem inmo_2012_2 (p1 p2 p3 p4 q1 q2 q3 q4 : ℕ)\n    (hp1 : Nat.Prime p1) (hp2 : Nat.Prime p2) (hp3 : Nat.Prime p3) (hp4 : Nat.Prime p4)\n    (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hq4 : Nat.Prime q4)\n    (hpord : p1 < p2 ∧ p2 < p3 ∧ p3 < p4)\n    (hqord : q1 < q2 ∧ q2 < q3 ∧ q3 < q4)\n    (hpdiff : p1 + 8 = p4)\n    (hqdiff : q1 + 8 = q4)\n    (hp1gt : 5 < p1)\n    (hq1gt : 5 < q1) :\n    (30 : ℤ) ∣ (p1 : ℤ) - (q1 : ℤ) := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem inmo_2012_2 (p1 p2 p3 p4 q1 q2 q3 q4 : ℕ)\n    (hp1 : Nat.Prime p1) (hp2 : Nat.Prime p2) (hp3 : Nat.Prime p3) (hp4 : Nat.Prime p4)\n    (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hq4 : Nat.Prime q4)\n    (hpord : p1 < p2 ∧ p2 < p3 ∧ p3 < p4)\n    (hqord : q1 < q2 ∧ q2 < q3 ∧ q3 < q4)\n    (hpdiff : p1 + 8 = p4)\n    (hqdiff : q1 + 8 = q4)\n    (hp1gt : 5 < p1)\n    (hq1gt : 5 < q1) :\n    (30 : ℤ) ∣ (p1 : ℤ) - (q1 : ℤ) := by sorry",
+  "errors": [],
+  "input_tokens": 343,
+  "output_tokens": 1417,
+  "stop_reason": "end_turn",
+  "model_seconds": 7.321794291958213,
+  "validate_seconds": 0.025206832913681865,
+  "problem_id": "inmo_2012_2"
+}

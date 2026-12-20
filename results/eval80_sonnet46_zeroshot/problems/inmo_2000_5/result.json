@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2000_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2000_5 (a b c : ℝ) (ha : 1 ≥ a) (hab : a ≥ b) (hbc : b ≥ c) (hc : c ≥ 0)\n    (z : ℂ) (hroot : z ^ 3 + (a : ℂ) * z ^ 2 + (b : ℂ) * z + (c : ℂ) = 0) :\n    Complex.abs z ≤ 1 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 286,
+  "output_tokens": 1139,
+  "model_seconds": 6.9,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2000_5 (a b c : ℝ) (ha : 1 ≥ a) (hab : a ≥ b) (hbc : b ≥ c) (hc : c ≥ 0)\n    (z : ℂ) (hroot : z ^ 3 + (a : ℂ) * z ^ 2 + (b : ℂ) * z + (c : ℂ) = 0) :\n    Complex.abs z ≤ 1",
+  "flags": []
+}

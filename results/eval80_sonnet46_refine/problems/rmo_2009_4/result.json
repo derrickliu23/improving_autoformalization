@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2009_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Finset\n\ntheorem rmo_2009_4 :\n    ∑ n ∈ (Icc 100 999 : Finset ℕ).filter (fun n =>\n      (∃ d ∈ Nat.digits 10 n, d % 2 = 1) ∧ (∃ d ∈ Nat.digits 10 n, d % 2 = 0)), n = 370775 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 30333,
+  "output_tokens": 2965,
+  "model_seconds": 19.51,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "theorem rmo_2009_4 :\n    ∑ n ∈ (Icc 100 999 : Finset ℕ).filter (fun n =>\n      (∃ d ∈ Nat.digits 10 n, d % 2 = 1) ∧ (∃ d ∈ Nat.digits 10 n, d % 2 = 0)), n = 370775",
+  "flags": []
+}

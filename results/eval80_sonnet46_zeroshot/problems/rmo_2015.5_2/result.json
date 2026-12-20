@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.5_2",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2015_5_2 :\n    (Finset.filter (fun n : ℕ =>\n      (n / 100 = 5 ∨ (n / 10) % 10 = 5 ∨ n % 10 = 5) ∧\n      ((if n / 100 = 3 then 1 else 0) +\n       (if (n / 10) % 10 = 3 then 1 else 0) +\n       (if n % 10 = 3 then 1 else 0) ≤ 1))\n      (Finset.Icc 100 999)).card = 249 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 736,
+  "output_tokens": 1287,
+  "model_seconds": 8.14,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_5_2 :\n    (Finset.filter (fun n : ℕ =>\n      (n / 100 = 5 ∨ (n / 10) % 10 = 5 ∨ n % 10 = 5) ∧\n      ((if n / 100 = 3 then 1 else 0) +\n       (if (n / 10) % 10 = 3 then 1 else 0) +\n       (if n % 10 = 3 then 1 else 0) ≤ 1))\n      (Finset.Icc 100 999)).card = 249",
+  "flags": []
+}

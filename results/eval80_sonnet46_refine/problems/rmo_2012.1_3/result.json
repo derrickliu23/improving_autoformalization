@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2012.1_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2012_1_3 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1) :\n    a ^ a * b ^ b + b ^ a * a ^ b ≤ 1 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 22788,
+  "output_tokens": 630,
+  "model_seconds": 4.94,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem rmo_2012_1_3 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1) :\n    a ^ a * b ^ b + b ^ a * a ^ b ≤ 1",
+  "flags": []
+}

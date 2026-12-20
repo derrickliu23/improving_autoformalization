@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2009_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2009_6 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h : a ^ 3 + b ^ 3 = c ^ 3) :\n    a ^ 2 + b ^ 2 - c ^ 2 > 6 * (c - a) * (c - b) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 271,
+  "output_tokens": 416,
+  "model_seconds": 2.64,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2009_6 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (h : a ^ 3 + b ^ 3 = c ^ 3) :\n    a ^ 2 + b ^ 2 - c ^ 2 > 6 * (c - a) * (c - b)",
+  "flags": []
+}

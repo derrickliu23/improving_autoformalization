@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2010_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ndef pellSeq : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | (n + 2) => 2 * pellSeq (n + 1) + pellSeq n\n\ntheorem inmo_2010_6 :\n    (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m →\n      (2 * pellSeq m) ∣ (pellSeq (m + j) + (-1 : ℤ) ^ j * pellSeq (m - j))) ∧\n    (∀ n k : ℕ, (2 : ℤ) ^ k ∣ (n : ℤ) → (2 : ℤ) ^ k ∣ pellSeq n) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 404,
+  "output_tokens": 2131,
+  "model_seconds": 12.6,
+  "header": "import Mathlib\n\n",
+  "statement": "def pellSeq : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | (n + 2) => 2 * pellSeq (n + 1) + pellSeq n\n\ntheorem inmo_2010_6 :\n    (∀ m : ℕ, 0 < m → ∀ j : ℕ, j ≤ m →\n      (2 * pellSeq m) ∣ (pellSeq (m + j) + (-1 : ℤ) ^ j * pellSeq (m - j))) ∧\n    (∀ n k : ℕ, (2 : ℤ) ^ k ∣ (n : ℤ) → (2 : ℤ) ^ k ∣ pellSeq n)",
+  "flags": [
+    "aux_defs"
+  ]
+}

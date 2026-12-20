@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2003_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2003_5 (A B C A₁ B₁ C₁ : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hA₁B₁C₁ : AffineIndependent ℝ ![A₁, B₁, C₁])\n    (hBC : dist B₁ C₁ = dist B C + dist C A / 2)\n    (hCA : dist C₁ A₁ = dist C A + dist A B / 2)\n    (hAB : dist A₁ B₁ = dist A B + dist B C / 2) :\n    1 / 2 * dist B₁ C₁ * dist C₁ A₁ * Real.sin (∠ B₁ C₁ A₁) ≥\n    9 / 4 * (1 / 2 * dist B C * dist C A * Real.sin (∠ B C A)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25024,
+  "output_tokens": 13531,
+  "model_seconds": 75.74,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2003_5 (A B C A₁ B₁ C₁ : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hA₁B₁C₁ : AffineIndependent ℝ ![A₁, B₁, C₁])\n    (hBC : dist B₁ C₁ = dist B C + dist C A / 2)\n    (hCA : dist C₁ A₁ = dist C A + dist A B / 2)\n    (hAB : dist A₁ B₁ = dist A B + dist B C / 2) :\n    1 / 2 * dist B₁ C₁ * dist C₁ A₁ * Real.sin (∠ B₁ C₁ A₁) ≥\n    9 / 4 * (1 / 2 * dist B C * dist C A * Real.sin (∠ B C A))",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2011_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2011_3 (n : ℕ) (hn : 1 ≤ n)\n    (P Q : Polynomial ℤ)\n    (hPdeg : P.natDegree = n)\n    (hQdeg : Q.natDegree = n)\n    (hprime : Prime (P.coeff n - Q.coeff n))\n    (hcoeff : P.coeff (n - 1) = Q.coeff (n - 1))\n    (hnonzero : P.coeff n * Q.coeff 0 - P.coeff 0 * Q.coeff n ≠ 0)\n    (r : ℚ)\n    (hP : aeval r P = 0)\n    (hQ : aeval r Q = 0) :\n    ∃ z : ℤ, (z : ℚ) = r := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 366,
+  "output_tokens": 18793,
+  "model_seconds": 115.96,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2011_3 (n : ℕ) (hn : 1 ≤ n)\n    (P Q : Polynomial ℤ)\n    (hPdeg : P.natDegree = n)\n    (hQdeg : Q.natDegree = n)\n    (hprime : Prime (P.coeff n - Q.coeff n))\n    (hcoeff : P.coeff (n - 1) = Q.coeff (n - 1))\n    (hnonzero : P.coeff n * Q.coeff 0 - P.coeff 0 * Q.coeff n ≠ 0)\n    (r : ℚ)\n    (hP : aeval r P = 0)\n    (hQ : aeval r Q = 0) :\n    ∃ z : ℤ, (z : ℚ) = r",
+  "flags": []
+}

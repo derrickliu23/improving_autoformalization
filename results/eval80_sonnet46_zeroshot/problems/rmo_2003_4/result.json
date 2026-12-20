@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2003_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2003_4 :\n    (Finset.filter (fun xyz : ℕ × ℕ × ℕ =>\n      xyz.1 ≤ xyz.2.1 ∧ xyz.2.1 ≤ xyz.2.2 ∧ xyz.1 + xyz.2.1 + xyz.2.2 ≤ 100)\n      (Finset.range 101 ×ˢ (Finset.range 101 ×ˢ Finset.range 101))).card = 30787 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1382,
+  "output_tokens": 919,
+  "model_seconds": 6.22,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2003_4 :\n    (Finset.filter (fun xyz : ℕ × ℕ × ℕ =>\n      xyz.1 ≤ xyz.2.1 ∧ xyz.2.1 ≤ xyz.2.2 ∧ xyz.1 + xyz.2.1 + xyz.2.2 ≤ 100)\n      (Finset.range 101 ×ˢ (Finset.range 101 ×ˢ Finset.range 101))).card = 30787",
+  "flags": []
+}

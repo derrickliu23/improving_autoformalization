@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ndef hasNonIncreasingDigits6 (n : ℕ) : Prop :=\n  100000 ≤ n ∧ n ≤ 999999 ∧\n  n / 100000 ≥ (n / 10000) % 10 ∧\n  (n / 10000) % 10 ≥ (n / 1000) % 10 ∧\n  (n / 1000) % 10 ≥ (n / 100) % 10 ∧\n  (n / 100) % 10 ≥ (n / 10) % 10 ∧\n  (n / 10) % 10 ≥ n % 10\n\ninstance : DecidablePred hasNonIncreasingDigits6 := fun n => by\n  unfold hasNonIncreasingDigits6\n  infer_instance\n\ntheorem inmo_2005_4 :\n    (Finset.filter (fun n => hasNonIncreasingDigits6 n) (Finset.range 864110)).card = 2004 ∧\n    hasNonIncreasingDigits6 864110 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 1104,
+  "output_tokens": 5747,
+  "model_seconds": 31.69,
+  "header": "import Mathlib\n\n",
+  "statement": "def hasNonIncreasingDigits6 (n : ℕ) : Prop :=\n  100000 ≤ n ∧ n ≤ 999999 ∧\n  n / 100000 ≥ (n / 10000) % 10 ∧\n  (n / 10000) % 10 ≥ (n / 1000) % 10 ∧\n  (n / 1000) % 10 ≥ (n / 100) % 10 ∧\n  (n / 100) % 10 ≥ (n / 10) % 10 ∧\n  (n / 10) % 10 ≥ n % 10\n\ninstance : DecidablePred hasNonIncreasingDigits6 := fun n => by\n  unfold hasNonIncreasingDigits6\n  infer_instance\n\ntheorem inmo_2005_4 :\n    (Finset.filter (fun n => hasNonIncreasingDigits6 n) (Finset.range 864110)).card = 2004 ∧\n    hasNonIncreasingDigits6 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

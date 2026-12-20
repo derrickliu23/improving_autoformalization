@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2019_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2019_6\n    (f : ℝ → ℝ → ℝ)\n    (hpos : ∀ x y : ℝ, x ≠ 0 → y ≠ 0 → 0 < f x y)\n    (h1 : ∀ x y z : ℝ, x ≠ 0 → y ≠ 0 → z ≠ 0 → f (x * y) z = f x z * f y z)\n    (h2 : ∀ x y z : ℝ, x ≠ 0 → y ≠ 0 → z ≠ 0 → f x (y * z) = f x y * f x z)\n    (h3 : ∀ x : ℝ, x ≠ 0 → x ≠ 1 → f x (1 - x) = 1) :\n    (∀ x : ℝ, x ≠ 0 → f x x = 1 ∧ f x (-x) = 1) ∧\n    (∀ x y : ℝ, x ≠ 0 → y ≠ 0 → f x y * f y x = 1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 461,
+  "output_tokens": 2089,
+  "model_seconds": 12.92,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2019_6\n    (f : ℝ → ℝ → ℝ)\n    (hpos : ∀ x y : ℝ, x ≠ 0 → y ≠ 0 → 0 < f x y)\n    (h1 : ∀ x y z : ℝ, x ≠ 0 → y ≠ 0 → z ≠ 0 → f (x * y) z = f x z * f y z)\n    (h2 : ∀ x y z : ℝ, x ≠ 0 → y ≠ 0 → z ≠ 0 → f x (y * z) = f x y * f x z)\n    (h3 : ∀ x : ℝ, x ≠ 0 → x ≠ 1 → f x (1 - x) = 1) :\n    (∀ x : ℝ, x ≠ 0 → f x x = 1 ∧ f x (-x) = 1) ∧\n    (∀ x y : ℝ, x ≠ 0 → y ≠ 0 → f x y * f y x = 1)",
+  "flags": []
+}

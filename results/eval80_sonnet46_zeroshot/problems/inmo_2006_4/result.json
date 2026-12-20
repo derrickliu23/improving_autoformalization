@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2006_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2006_4 (S : Finset (Fin 9 × Fin 9)) (hS : S.card = 46) :\n    ∃ i : Fin 8, ∃ j : Fin 8,\n    3 ≤ (({(i.castSucc, j.castSucc), (i.succ, j.castSucc),\n           (i.castSucc, j.succ), (i.succ, j.succ)} : Finset (Fin 9 × Fin 9)) ∩ S).card := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 257,
+  "output_tokens": 2620,
+  "model_seconds": 17.14,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2006_4 (S : Finset (Fin 9 × Fin 9)) (hS : S.card = 46) :\n    ∃ i : Fin 8, ∃ j : Fin 8,\n    3 ≤ (({(i.castSucc, j.castSucc), (i.succ, j.castSucc),\n           (i.castSucc, j.succ), (i.succ, j.succ)} : Finset (Fin 9 × Fin 9)) ∩ S).card",
+  "flags": []
+}

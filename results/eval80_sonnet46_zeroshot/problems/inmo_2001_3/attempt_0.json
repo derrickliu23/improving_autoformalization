@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2001_3:\nIf \\( a, b, c \\) are positive real numbers such that \\( abc = 1 \\), prove that \\( \\frac{a^{b+c} b^{c+a} c^{a+b}}{a^b c^a b^c} \\leq 1 \\).\n",
+  "reply": "Looking at this problem, I need to formalize: for positive reals $a, b, c$ with $abc = 1$, the expression $\\frac{a^{b+c} b^{c+a} c^{a+b}}{a^b c^a b^c} \\leq 1$.\n\nNote that with real-valued exponents for positive reals, this uses `Real.rpow` (accessed via the `^` operator in Lean/Mathlib for `ℝ`-to-`ℝ` powers).\n\n```lean\nimport Mathlib\n\nopen Real\n\ntheorem inmo_2001_3 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (habc : a * b * c = 1) :\n    a ^ (b + c) * b ^ (c + a) * c ^ (a + b) / (a ^ b * c ^ a * b ^ c) ≤ 1 := by sorry\n```",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem inmo_2001_3 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (habc : a * b * c = 1) :\n    a ^ (b + c) * b ^ (c + a) * c ^ (a + b) / (a ^ b * c ^ a * b ^ c) ≤ 1 := by sorry",
+  "errors": [],
+  "input_tokens": 277,
+  "output_tokens": 2000,
+  "stop_reason": "end_turn",
+  "model_seconds": 11.780304791871458,
+  "validate_seconds": 0.02535204100422561,
+  "problem_id": "inmo_2001_3"
+}

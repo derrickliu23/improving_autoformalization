@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2008_4 (f : ℤ × ℤ → Fin 3)\n    (hred : f (0, 0) = 0)\n    (hblue : f (0, 1) = 1)\n    (hgreen : ∃ p : ℤ × ℤ, f p = 2) :\n    ∃ A B C : ℤ × ℤ,\n      f A ≠ f B ∧ f B ≠ f C ∧ f A ≠ f C ∧\n      (((B.1 - A.1) * (C.1 - A.1) + (B.2 - A.2) * (C.2 - A.2) = 0 ∧ B ≠ A ∧ C ≠ A ∧ B ≠ C) ∨\n       ((A.1 - B.1) * (C.1 - B.1) + (A.2 - B.2) * (C.2 - B.2) = 0 ∧ A ≠ B ∧ C ≠ B ∧ A ≠ C) ∨\n       ((A.1 - C.1) * (B.1 - C.1) + (A.2 - C.2) * (B.2 - C.2) = 0 ∧ A ≠ C ∧ B ≠ C ∧ A ≠ B)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 291,
+  "output_tokens": 3224,
+  "model_seconds": 19.21,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2008_4 (f : ℤ × ℤ → Fin 3)\n    (hred : f (0, 0) = 0)\n    (hblue : f (0, 1) = 1)\n    (hgreen : ∃ p : ℤ × ℤ, f p = 2) :\n    ∃ A B C : ℤ × ℤ,\n      f A ≠ f B ∧ f B ≠ f C ∧ f A ≠ f C ∧\n      (((B.1 - A.1) * (C.1 - A.1) + (B.2 - A.2) * (C.2 - A.2) = 0 ∧ B ≠ A ∧ C ≠ A ∧ B ≠ C) ∨\n       ((A.1 - B.1) * (C.1 - B.1) + (A.2 - B.2) * (C.2 - B.2) = 0 ∧ A ≠ B ∧ C ≠ B ∧ A ≠ C) ∨\n       ((A.1 - C.1) * (B.1 - C.1) + (A.2 - C.2) * (B.2 - C.2) = 0 ∧ A ≠ C ∧ B ≠ C ∧ A ≠ B))",
+  "flags": []
+}

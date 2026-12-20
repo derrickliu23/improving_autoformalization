@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2005_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Finset\n\ndef sixDigitNonIncreasing : Finset ℕ :=\n  (Icc 100000 999999).filter (fun n => (Nat.digits 10 n).Sorted (· ≤ ·))\n\ntheorem inmo_2005_4 :\n    (sixDigitNonIncreasing.sort (· ≤ ·)).get? 2004 = some 864110 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 30296,
+  "output_tokens": 11220,
+  "model_seconds": 76.72,
+  "header": "import Mathlib\n\nopen Finset\n\n",
+  "statement": "def sixDigitNonIncreasing : Finset ℕ :=\n  (Icc 100000 999999).filter (fun n => (Nat.digits 10 n).Sorted (· ≤ ·))\n\ntheorem inmo_2005_4 :\n    (sixDigitNonIncreasing.sort (· ≤ ·)).get? 2004 = some 864110",
+  "flags": [
+    "aux_defs"
+  ]
+}

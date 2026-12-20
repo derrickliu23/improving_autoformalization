@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2020_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2020_4 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ)\n    (hlt : 1 < a ⟨0, by omega⟩)\n    (hmono : Monotone a)\n    (hsum : ∑ i : Fin n, a i = 2 * (n : ℝ)) :\n    ∑ k : Fin (n - 1), ∏ i : Fin (k.val + 1), a ⟨i.val, by\n      have hk := k.isLt; have hi := i.isLt; omega⟩ ≤\n    ∏ i : Fin n, a i := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 372,
+  "output_tokens": 6002,
+  "model_seconds": 36.16,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2020_4 (n : ℕ) (hn : n ≥ 3) (a : Fin n → ℝ)\n    (hlt : 1 < a ⟨0, by omega⟩)\n    (hmono : Monotone a)\n    (hsum : ∑ i : Fin n, a i = 2 * (n : ℝ)) :\n    ∑ k : Fin (n - 1), ∏ i : Fin (k.val + 1), a ⟨i.val, by\n      have hk := k.isLt; have hi := i.isLt; omega⟩ ≤\n    ∏ i : Fin n, a i",
+  "flags": []
+}

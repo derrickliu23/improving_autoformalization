@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2016.1_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ntheorem rmo_2016_1_5\n    (A B C G X Y : EuclideanSpace ℝ (Fin 2))\n    (hABC : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hG : (3 : ℝ) • G = A + B + C)\n    (hXBC : Collinear ℝ ({X, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hXcircle : Cospherical ({A, G, B, X} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hXneB : X ≠ B)\n    (hYBC : Collinear ℝ ({Y, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hYcircle : Cospherical ({A, G, C, Y} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hYneC : Y ≠ C)\n    : (3 : ℝ) • G = A + X + Y := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 302,
+  "output_tokens": 11725,
+  "model_seconds": 71.92,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem rmo_2016_1_5\n    (A B C G X Y : EuclideanSpace ℝ (Fin 2))\n    (hABC : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hG : (3 : ℝ) • G = A + B + C)\n    (hXBC : Collinear ℝ ({X, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hXcircle : Cospherical ({A, G, B, X} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hXneB : X ≠ B)\n    (hYBC : Collinear ℝ ({Y, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hYcircle : Cospherical ({A, G, C, Y} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hYneC : Y ≠ C)\n    : (3 : ℝ) • G = A + X + Y",
+  "flags": []
+}

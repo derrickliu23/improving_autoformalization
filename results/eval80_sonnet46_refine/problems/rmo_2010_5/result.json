@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2010_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2010_5 (A B C E F M : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hA : ∠ B A C = π / 3)\n    (hE : Sbtw ℝ A E C)\n    (hBisB : ∠ A B E = ∠ E B C)\n    (hF : Sbtw ℝ A F B)\n    (hBisC : ∠ A C F = ∠ F C B)\n    (hMmid : midpoint ℝ A M ∈ line[ℝ, E, F])\n    (hMperp : inner ℝ (M -ᵥ A) (F -ᵥ E) = 0) :\n    Wbtw ℝ B M C := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24979,
+  "output_tokens": 3678,
+  "model_seconds": 24.18,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2010_5 (A B C E F M : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hA : ∠ B A C = π / 3)\n    (hE : Sbtw ℝ A E C)\n    (hBisB : ∠ A B E = ∠ E B C)\n    (hF : Sbtw ℝ A F B)\n    (hBisC : ∠ A C F = ∠ F C B)\n    (hMmid : midpoint ℝ A M ∈ line[ℝ, E, F])\n    (hMperp : inner ℝ (M -ᵥ A) (F -ᵥ E) = 0) :\n    Wbtw ℝ B M C",
+  "flags": [
+    "aux_defs"
+  ]
+}

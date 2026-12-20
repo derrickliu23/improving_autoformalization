@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2008_3 (A : Set ℝ)\n    (hcard : ∃ a b c d : ℝ, a ∈ A ∧ b ∈ A ∧ c ∈ A ∧ d ∈ A ∧\n      a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)\n    (hrational : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n      ∃ q : ℚ, a ^ 2 + b * c = (q : ℝ)) :\n    ∃ M : ℕ, 0 < M ∧ ∀ a ∈ A, ∃ q : ℚ, a * Real.sqrt M = (q : ℝ) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25494,
+  "output_tokens": 2986,
+  "model_seconds": 18.8,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2008_3 (A : Set ℝ)\n    (hcard : ∃ a b c d : ℝ, a ∈ A ∧ b ∈ A ∧ c ∈ A ∧ d ∈ A ∧\n      a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)\n    (hrational : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c →\n      ∃ q : ℚ, a ^ 2 + b * c = (q : ℝ)) :\n    ∃ M : ℕ, 0 < M ∧ ∀ a ∈ A, ∃ q : ℚ, a * Real.sqrt M = (q : ℝ)",
+  "flags": []
+}

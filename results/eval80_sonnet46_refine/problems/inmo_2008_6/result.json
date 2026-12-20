@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2008_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Polynomial\n\ntheorem inmo_2008_6 (P : ℤ[X]) :\n    (∃ Q : ℤ[X], ∃ S : ℤ[X], P * Q = S.comp (X ^ 2)) ∧\n    (∃ R : ℤ[X], ∃ T : ℤ[X], P * R = T.comp (X ^ 3)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 22807,
+  "output_tokens": 1010,
+  "model_seconds": 7.37,
+  "header": "import Mathlib\n\nopen Polynomial\n\n",
+  "statement": "theorem inmo_2008_6 (P : ℤ[X]) :\n    (∃ Q : ℤ[X], ∃ S : ℤ[X], P * Q = S.comp (X ^ 2)) ∧\n    (∃ R : ℤ[X], ∃ T : ℤ[X], P * R = T.comp (X ^ 3))",
+  "flags": []
+}

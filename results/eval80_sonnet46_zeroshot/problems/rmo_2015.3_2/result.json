@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2015.3_2",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2015_3_2 (a b : ℝ)\n    (hP_neg1 : ∃ n : ℤ, (1 - a + b) ^ 2 = (n : ℝ))\n    (hP0 : ∃ n : ℤ, b ^ 2 = (n : ℝ))\n    (hP1 : ∃ n : ℤ, (1 + a + b) ^ 2 = (n : ℝ))\n    (hap : 2 * b ^ 2 = (1 - a + b) ^ 2 + (1 + a + b) ^ 2) :\n    (∃ n : ℤ, (n : ℝ) = a) ∧ (∃ n : ℤ, (n : ℝ) = b) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 274,
+  "output_tokens": 3484,
+  "model_seconds": 20.74,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2015_3_2 (a b : ℝ)\n    (hP_neg1 : ∃ n : ℤ, (1 - a + b) ^ 2 = (n : ℝ))\n    (hP0 : ∃ n : ℤ, b ^ 2 = (n : ℝ))\n    (hP1 : ∃ n : ℤ, (1 + a + b) ^ 2 = (n : ℝ))\n    (hap : 2 * b ^ 2 = (1 - a + b) ^ 2 + (1 + a + b) ^ 2) :\n    (∃ n : ℤ, (n : ℝ) = a) ∧ (∃ n : ℤ, (n : ℝ) = b)",
+  "flags": []
+}

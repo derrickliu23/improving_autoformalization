@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2013.2_6:\nFor a natural number \\( n \\), let \\( T(n) \\) denote the number of ways we can place \\( n \\) objects of weights 1, 2, \\ldots, n on a balance such that the sum of the weights in each pan is the same. Prove that \n\n\\[\nT(100) > T(99).\n\\]\n",
+  "reply": "Looking at this problem, I need to formalize T(n) as the number of ways to partition {1, 2, ..., n} into two groups with equal sums. For such a partition to exist, the total sum n(n+1)/2 must be even (so n ≡ 0 or 3 mod 4). Both n=100 (100·101/2 = 5050, each pan = 2525) and n=99 (99·100/2 = 4950, each pan = 2475) satisfy this condition.\n\nI define T(n) as the number of subsets S ⊆ {1,...,n} with sum equal to n(n+1)/4. Each such subset determines a valid balance placement (S on one pan, its complement on the other).\n\n```lean\nimport Mathlib\n\ndef T (n : ℕ) : ℕ :=\n  ((Finset.Icc 1 n).powerset.filter (fun s => s.sum id = n * (n + 1) / 4)).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by sorry\n```",
+  "code": "import Mathlib\n\ndef T (n : ℕ) : ℕ :=\n  ((Finset.Icc 1 n).powerset.filter (fun s => s.sum id = n * (n + 1) / 4)).card\n\ntheorem rmo_2013_2_6 : T 100 > T 99 := by sorry",
+  "errors": [],
+  "input_tokens": 289,
+  "output_tokens": 2014,
+  "stop_reason": "end_turn",
+  "model_seconds": 15.239794125081971,
+  "validate_seconds": 0.04801954096183181,
+  "problem_id": "rmo_2013.2_6"
+}

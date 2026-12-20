@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2011_2",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2011_2 (σ : Equiv.Perm (Fin 2011)) :\n    ∃ j k : Fin 2011, j < k ∧ |(σ j : ℤ) - (j : ℤ)| = |(σ k : ℤ) - (k : ℤ)| := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 323,
+  "output_tokens": 1477,
+  "model_seconds": 10.77,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2011_2 (σ : Equiv.Perm (Fin 2011)) :\n    ∃ j k : Fin 2011, j < k ∧ |(σ j : ℤ) - (j : ℤ)| = |(σ k : ℤ) - (k : ℤ)|",
+  "flags": []
+}

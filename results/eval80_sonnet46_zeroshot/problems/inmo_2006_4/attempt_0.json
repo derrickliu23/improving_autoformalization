@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem inmo_2006_4:\nSome 46 squares are randomly chosen from a 9 x 9 chess board and are coloured red. Show that there exists a 2 x 2 block of 4 squares of which at least three are coloured red.\n",
+  "reply": "Looking at this problem, I need to formalize: given 46 red squares on a 9×9 board, there exists a 2×2 block with at least 3 red squares.\n\nI'll represent the board as `Fin 9 × Fin 9`, the red squares as a `Finset` of cardinality 46, and a 2×2 block at position `(i, j)` (for `i j : Fin 8`) as the four squares `(i, j)`, `(i+1, j)`, `(i, j+1)`, `(i+1, j+1)` — using `Fin.castSucc` and `Fin.succ` to embed `Fin 8` into `Fin 9`.\n\n```lean\nimport Mathlib\n\ntheorem inmo_2006_4 (S : Finset (Fin 9 × Fin 9)) (hS : S.card = 46) :\n    ∃ i : Fin 8, ∃ j : Fin 8,\n    3 ≤ (({(i.castSucc, j.castSucc), (i.succ, j.castSucc),\n           (i.castSucc, j.succ), (i.succ, j.succ)} : Finset (Fin 9 × Fin 9)) ∩ S).card := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem inmo_2006_4 (S : Finset (Fin 9 × Fin 9)) (hS : S.card = 46) :\n    ∃ i : Fin 8, ∃ j : Fin 8,\n    3 ≤ (({(i.castSucc, j.castSucc), (i.succ, j.castSucc),\n           (i.castSucc, j.succ), (i.succ, j.succ)} : Finset (Fin 9 × Fin 9)) ∩ S).card := by sorry",
+  "errors": [],
+  "input_tokens": 257,
+  "output_tokens": 2620,
+  "stop_reason": "end_turn",
+  "model_seconds": 17.14116383390501,
+  "validate_seconds": 0.025181208038702607,
+  "problem_id": "inmo_2006_4"
+}

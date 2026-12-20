@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.2_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable def largestPrimeLe (n : ℕ) : ℕ := sSup {p : ℕ | p.Prime ∧ p ≤ n}\n\nnoncomputable def nextPrimeGt (n : ℕ) : ℕ := sInf {p : ℕ | p.Prime ∧ largestPrimeLe n < p}\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (hn1 : Nat.Prime (n + 1)) :\n    ∑ k ∈ Finset.Icc 2 n, (1 : ℚ) / ((largestPrimeLe k : ℚ) * (nextPrimeGt k : ℚ)) =\n    ((n : ℚ) - 1) / (2 * (n : ℚ) + 2) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 419,
+  "output_tokens": 5319,
+  "model_seconds": 31.03,
+  "header": "import Mathlib\n\n",
+  "statement": "noncomputable def largestPrimeLe (n : ℕ) : ℕ := sSup {p : ℕ | p.Prime ∧ p ≤ n}\n\nnoncomputable def nextPrimeGt (n : ℕ) : ℕ := sInf {p : ℕ | p.Prime ∧ largestPrimeLe n < p}\n\ntheorem rmo_2014_2_4 (n : ℕ) (hn : 1 < n) (hn1 : Nat.Prime (n + 1)) :\n    ∑ k ∈ Finset.Icc 2 n, (1 : ℚ) / ((largestPrimeLe k : ℚ) * (nextPrimeGt k : ℚ)) =\n    ((n : ℚ) - 1) / (2 * (n : ℚ) + 2)",
+  "flags": [
+    "aux_defs"
+  ]
+}

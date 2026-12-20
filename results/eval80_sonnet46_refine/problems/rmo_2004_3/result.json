@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2004_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ndef rmo_2004_3_lambda (m : ℤ) : ℕ → ℤ\n  | 0 => 2\n  | 1 => -m\n  | (n + 2) => -m * rmo_2004_3_lambda m (n + 1) + rmo_2004_3_lambda m n\n\ntheorem rmo_2004_3 (m : ℤ) (hm : Odd m) (α β : ℂ)\n    (hsum : α + β = -(m : ℂ)) (hprod : α * β = -1) :\n    (∀ n : ℕ, α ^ n + β ^ n = ((rmo_2004_3_lambda m n : ℤ) : ℂ)) ∧\n    (∀ n : ℕ, Int.gcd (rmo_2004_3_lambda m n) (rmo_2004_3_lambda m (n + 1)) = 1) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25533,
+  "output_tokens": 20955,
+  "model_seconds": 121.11,
+  "header": "import Mathlib\n\n",
+  "statement": "def rmo_2004_3_lambda (m : ℤ) : ℕ → ℤ\n  | 0 => 2\n  | 1 => -m\n  | (n + 2) => -m * rmo_2004_3_lambda m (n + 1) + rmo_2004_3_lambda m n\n\ntheorem rmo_2004_3 (m : ℤ) (hm : Odd m) (α β : ℂ)\n    (hsum : α + β = -(m : ℂ)) (hprod : α * β = -1) :\n    (∀ n : ℕ, α ^ n + β ^ n = ((rmo_2004_3_lambda m n : ℤ) : ℂ)) ∧\n    (∀ n : ℕ, Int.gcd (rmo_2004_3_lambda m n) (rmo_2004_3_lambda m (n + 1)) = 1)",
+  "flags": [
+    "aux_defs"
+  ]
+}

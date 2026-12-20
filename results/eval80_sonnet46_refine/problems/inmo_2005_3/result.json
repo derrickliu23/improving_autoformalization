@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2005_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)\n    (hneq : ¬(p = q ∧ q = r))\n    (α : ℂ)\n    (hcommon : ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) ∨\n               ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) ∨\n               ((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0)) :\n    -- Part (a): α is real and negative\n    α.im = 0 ∧ α.re < 0 ∧\n    -- Part (b): the third equation has non-real roots (discriminant < 0)\n    -- Case eq1 and eq2 share root → eq3 (rx²+2px+q) has disc = 4p²-4rq < 0\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) →\n      4 * p ^ 2 - 4 * r * q < (0 : ℝ)) ∧\n    -- Case eq1 and eq3 share root → eq2 (qx²+2rx+p) has disc = 4r²-4qp < 0\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) →\n      4 * r ^ 2 - 4 * q * p < (0 : ℝ)) ∧\n    -- Case eq2 and eq3 share root → eq1 (px²+qx+r) has disc = q²-4pr < 0\n    (((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) →\n      q ^ 2 - 4 * p * r < (0 : ℝ)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 22821,
+  "output_tokens": 20431,
+  "model_seconds": 112.38,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2005_3 (p q r : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)\n    (hneq : ¬(p = q ∧ q = r))\n    (α : ℂ)\n    (hcommon : ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) ∨\n               ((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) ∨\n               ((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n                (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0)) :\n    -- Part (a): α is real and negative\n    α.im = 0 ∧ α.re < 0 ∧\n    -- Part (b): the third equation has non-real roots (discriminant < 0)\n    -- Case eq1 and eq2 share root → eq3 (rx²+2px+q) has disc = 4p²-4rq < 0\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0) →\n      4 * p ^ 2 - 4 * r * q < (0 : ℝ)) ∧\n    -- Case eq1 and eq3 share root → eq2 (qx²+2rx+p) has disc = 4r²-4qp < 0\n    (((p : ℂ) * α ^ 2 + (q : ℂ) * α + (r : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) →\n      4 * r ^ 2 - 4 * q * p < (0 : ℝ)) ∧\n    -- Case eq2 and eq3 share root → eq1 (px²+qx+r) has disc = q²-4pr < 0\n    (((q : ℂ) * α ^ 2 + 2 * (r : ℂ) * α + (p : ℂ) = 0 ∧\n      (r : ℂ) * α ^ 2 + 2 * (p : ℂ) * α + (q : ℂ) = 0) →\n      q ^ 2 - 4 * p * r < (0 : ℝ))",
+  "flags": []
+}

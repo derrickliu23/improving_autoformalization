@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2013_1",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2013_1\n    (O₁ O₂ R P Q K : EuclideanSpace ℝ (Fin 2)) (r₁ r₂ : ℝ)\n    (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)\n    (hext : dist O₁ O₂ = r₁ + r₂)\n    (hR₁ : dist O₁ R = r₁)\n    (hR₂ : dist O₂ R = r₂)\n    (hP : dist O₂ P = r₂)\n    (htan₁ : ⟪P - O₂, P - O₁⟫_ℝ = 0)\n    (hQ : dist O₁ Q = r₁)\n    (htan₂ : ⟪Q - O₁, Q - O₂⟫_ℝ = 0)\n    (hK₁ : ∃ t : ℝ, K = O₁ + t • (P - O₁))\n    (hK₂ : ∃ s : ℝ, K = O₂ + s • (Q - O₂))\n    (hnotpar : ¬∃ c : ℝ, P - O₁ = c • (Q - O₂))\n    (hKPQ : dist K P = dist K Q) :\n    dist P Q = dist Q R ∧ dist Q R = dist R P := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "10:28: error: expected token\n    (htan₁ : ⟪P - O₂, P - O₁⟫_ℝ = 0)"
+  ],
+  "input_tokens": 344,
+  "output_tokens": 15240,
+  "model_seconds": 85.31,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2013_1\n    (O₁ O₂ R P Q K : EuclideanSpace ℝ (Fin 2)) (r₁ r₂ : ℝ)\n    (hr₁ : 0 < r₁) (hr₂ : 0 < r₂)\n    (hext : dist O₁ O₂ = r₁ + r₂)\n    (hR₁ : dist O₁ R = r₁)\n    (hR₂ : dist O₂ R = r₂)\n    (hP : dist O₂ P = r₂)\n    (htan₁ : ⟪P - O₂, P - O₁⟫_ℝ = 0)\n    (hQ : dist O₁ Q = r₁)\n    (htan₂ : ⟪Q - O₁, Q - O₂⟫_ℝ = 0)\n    (hK₁ : ∃ t : ℝ, K = O₁ + t • (P - O₁))\n    (hK₂ : ∃ s : ℝ, K = O₂ + s • (Q - O₂))\n    (hnotpar : ¬∃ c : ℝ, P - O₁ = c • (Q - O₂))\n    (hKPQ : dist K P = dist K Q) :\n    dist P Q = dist Q R ∧ dist Q R = dist R P",
+  "flags": []
+}

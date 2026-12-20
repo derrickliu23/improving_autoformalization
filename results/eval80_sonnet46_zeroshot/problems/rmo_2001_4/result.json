@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2001_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2001_4 (n : ℕ) (hn : Odd n)\n    (a : Fin n → Fin n → Fin n)\n    (hrow : ∀ i : Fin n, Function.Bijective (a i))\n    (hsym : ∀ i j : Fin n, a i j = a j i) :\n    Function.Bijective (fun i : Fin n => a i i) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 314,
+  "output_tokens": 2353,
+  "model_seconds": 18.19,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2001_4 (n : ℕ) (hn : Odd n)\n    (a : Fin n → Fin n → Fin n)\n    (hrow : ∀ i : Fin n, Function.Bijective (a i))\n    (hsym : ∀ i j : Fin n, a i j = a j i) :\n    Function.Bijective (fun i : Fin n => a i i)",
+  "flags": []
+}

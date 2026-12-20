@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem inmo_2001_3 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (habc : a * b * c = 1) :\n    a ^ (b + c) * b ^ (c + a) * c ^ (a + b) / (a ^ b * c ^ a * b ^ c) ≤ 1 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 277,
+  "output_tokens": 2000,
+  "model_seconds": 11.78,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem inmo_2001_3 (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)\n    (habc : a * b * c = 1) :\n    a ^ (b + c) * b ^ (c + a) * c ^ (a + b) / (a ^ b * c ^ a * b ^ c) ≤ 1",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2002_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2002_4 (a b : Fin 5 → ℕ)\n    (ha_strict : StrictMono a)\n    (hb_strict : StrictAnti b)\n    (h_partition : Finset.image a Finset.univ ∪ Finset.image b Finset.univ = Finset.Icc 1 10)\n    (h_disjoint : Disjoint (Finset.image a Finset.univ) (Finset.image b Finset.univ)) :\n    (∀ j : Fin 5, 6 ≤ max (a j) (b j)) ∧\n    (∑ j : Fin 5, |(a j : ℤ) - (b j : ℤ)| = 25) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 397,
+  "output_tokens": 2506,
+  "model_seconds": 15.02,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2002_4 (a b : Fin 5 → ℕ)\n    (ha_strict : StrictMono a)\n    (hb_strict : StrictAnti b)\n    (h_partition : Finset.image a Finset.univ ∪ Finset.image b Finset.univ = Finset.Icc 1 10)\n    (h_disjoint : Disjoint (Finset.image a Finset.univ) (Finset.image b Finset.univ)) :\n    (∀ j : Fin 5, 6 ≤ max (a j) (b j)) ∧\n    (∑ j : Fin 5, |(a j : ℤ) - (b j : ℤ)| = 25)",
+  "flags": []
+}

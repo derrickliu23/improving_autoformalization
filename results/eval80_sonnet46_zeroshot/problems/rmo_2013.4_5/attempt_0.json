@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2013.4_5:\nIn a triangle ABC, let H denote its orthocentre. Let P be the reflection of A with respect to BC. The circumcircle of triangle ABP intersects the line BH again at Q, and the circumcircle of triangle ACP intersects the line CH again at R. Prove that H is the incenter of triangle PQR.\n",
+  "reply": "",
+  "code": null,
+  "errors": [
+    "no ```lean code block found in the reply"
+  ],
+  "input_tokens": 285,
+  "output_tokens": 32000,
+  "stop_reason": "max_tokens",
+  "model_seconds": 200.54922833293676,
+  "validate_seconds": 3.316695801913738e-05,
+  "problem_id": "rmo_2013.4_5"
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2014.4_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry Real\n\ntheorem rmo_2014_4_5\n    (A B C : EuclideanSpace ℝ (Fin 2))\n    (hND : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hAcuteA : angle B A C < π / 2)\n    (hAcuteB : angle A B C < π / 2)\n    (hAcuteC : angle A C B < π / 2)\n    (I : EuclideanSpace ℝ (Fin 2))\n    (hI : I = (dist B C / (dist B C + dist C A + dist A B)) • A +\n              (dist C A / (dist B C + dist C A + dist A B)) • B +\n              (dist A B / (dist B C + dist C A + dist A B)) • C)\n    (D : EuclideanSpace ℝ (Fin 2))\n    (hD_seg : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ D = (1 - t) • B + t • C)\n    (hD : dist B D = (dist B C + dist A B - dist C A) / 2)\n    (E : EuclideanSpace ℝ (Fin 2))\n    (hE_seg : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ E = (1 - t) • A + t • B)\n    (hE : dist B E = (dist A B + dist B D - dist A D) / 2)\n    (F : EuclideanSpace ℝ (Fin 2))\n    (hF_seg : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ F = (1 - t) • C + t • D)\n    (hF : dist C F = (dist A C + dist C D - dist A D) / 2)\n    : ∃ (O : EuclideanSpace ℝ (Fin 2)) (r : ℝ),\n        dist O B = r ∧ dist O E = r ∧ dist O I = r ∧ dist O F = r := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 324,
+  "output_tokens": 20883,
+  "model_seconds": 123.18,
+  "header": "import Mathlib\n\nopen EuclideanGeometry Real\n\n",
+  "statement": "theorem rmo_2014_4_5\n    (A B C : EuclideanSpace ℝ (Fin 2))\n    (hND : ¬ Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hAcuteA : angle B A C < π / 2)\n    (hAcuteB : angle A B C < π / 2)\n    (hAcuteC : angle A C B < π / 2)\n    (I : EuclideanSpace ℝ (Fin 2))\n    (hI : I = (dist B C / (dist B C + dist C A + dist A B)) • A +\n              (dist C A / (dist B C + dist C A + dist A B)) • B +\n              (dist A B / (dist B C + dist C A + dist A B)) • C)\n    (D : EuclideanSpace ℝ (Fin 2))\n    (hD_seg : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ D = (1 - t) • B + t • C)\n    (hD : dist B D = (dist B C + dist A B - dist C A) / 2)\n    (E : EuclideanSpace ℝ (Fin 2))\n    (hE_seg : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ E = (1 - t) • A + t • B)\n    (hE : dist B E = (dist A B + dist B D - dist A D) / 2)\n    (F : EuclideanSpace ℝ (Fin 2))\n    (hF_seg : ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ F = (1 - t) • C + t • D)\n    (hF : dist C F = (dist A C + dist C D - dist A D) / 2)\n    : ∃ (O : EuclideanSpace ℝ (Fin 2)) (r : ℝ),\n        dist O B = r ∧ dist O E = r ∧ dist O I = r ∧ dist O F = r",
+  "flags": []
+}

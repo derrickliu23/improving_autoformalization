@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2007_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen Real\n\ntheorem rmo_2007_6 :\n  ((5 : ℝ) < Real.sqrt 5 + (5 : ℝ) ^ ((1 : ℝ) / 3) + (5 : ℝ) ^ ((1 : ℝ) / 4)) ∧\n  (Real.sqrt 8 + (8 : ℝ) ^ ((1 : ℝ) / 3) + (8 : ℝ) ^ ((1 : ℝ) / 4) < (8 : ℝ)) ∧\n  (∀ n : ℕ, 9 ≤ n →\n    Real.sqrt (n : ℝ) + (n : ℝ) ^ ((1 : ℝ) / 3) + (n : ℝ) ^ ((1 : ℝ) / 4) < (n : ℝ)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 289,
+  "output_tokens": 3032,
+  "model_seconds": 16.67,
+  "header": "import Mathlib\n\nopen Real\n\n",
+  "statement": "theorem rmo_2007_6 :\n  ((5 : ℝ) < Real.sqrt 5 + (5 : ℝ) ^ ((1 : ℝ) / 3) + (5 : ℝ) ^ ((1 : ℝ) / 4)) ∧\n  (Real.sqrt 8 + (8 : ℝ) ^ ((1 : ℝ) / 3) + (8 : ℝ) ^ ((1 : ℝ) / 4) < (8 : ℝ)) ∧\n  (∀ n : ℕ, 9 ≤ n →\n    Real.sqrt (n : ℝ) + (n : ℝ) ^ ((1 : ℝ) / 3) + (n : ℝ) ^ ((1 : ℝ) / 4) < (n : ℝ))",
+  "flags": []
+}

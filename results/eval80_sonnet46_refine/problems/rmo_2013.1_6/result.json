@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.1_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ a b : ℤ, a + b = -m ∧ a * b = -n)\n    (h2 : ∃ c d : ℤ, c + d = m ∧ c * d = n) :\n    (6 : ℤ) ∣ n := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25478,
+  "output_tokens": 1878,
+  "model_seconds": 12.35,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ a b : ℤ, a + b = -m ∧ a * b = -n)\n    (h2 : ∃ c d : ℤ, c + d = m ∧ c * d = n) :\n    (6 : ℤ) ∣ n",
+  "flags": []
+}

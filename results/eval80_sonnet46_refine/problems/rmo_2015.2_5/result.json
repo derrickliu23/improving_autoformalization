@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2015.2_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2015_2_5\n    (Γ Ω : Sphere P)\n    (A B C D E : P)\n    (hAΓ : A ∈ Γ) (hAΩ : A ∈ Ω)\n    (hBΓ : B ∈ Γ) (hBΩ : B ∈ Ω)\n    (hAB : A ≠ B)\n    (hcenter : Ω.center ∈ Γ)\n    (hCΓ : C ∈ Γ)\n    (hDΩ : D ∈ Ω)\n    (hCBD : Collinear ℝ ({C, B, D} : Set P))\n    (hEΩ : E ∈ Ω)\n    (hAC : A ≠ C)\n    (hDE : D ≠ E)\n    (hpar : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B := by\n  sorry",
+  "compiled": true,
+  "rounds": 1,
+  "errors": [],
+  "input_tokens": 50818,
+  "output_tokens": 3993,
+  "model_seconds": 25.76,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2015_2_5\n    (Γ Ω : Sphere P)\n    (A B C D E : P)\n    (hAΓ : A ∈ Γ) (hAΩ : A ∈ Ω)\n    (hBΓ : B ∈ Γ) (hBΩ : B ∈ Ω)\n    (hAB : A ≠ B)\n    (hcenter : Ω.center ∈ Γ)\n    (hCΓ : C ∈ Γ)\n    (hDΩ : D ∈ Ω)\n    (hCBD : Collinear ℝ ({C, B, D} : Set P))\n    (hEΩ : E ∈ Ω)\n    (hAC : A ≠ C)\n    (hDE : D ≠ E)\n    (hpar : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    dist A E = dist A B",
+  "flags": [
+    "aux_defs"
+  ]
+}

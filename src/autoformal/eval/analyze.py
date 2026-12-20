@@ -235,7 +235,7 @@ def plot_beq_by_group(runs, groups, path):
         for x, v in zip(xs, vals):
             ax.text(x, v + 0.25, str(v), ha="center", va="bottom", fontsize=8, color=INK)
     ax.set_xticks(np.arange(len(names)))
-    ax.set_xticklabels([f"{g.replace(' & ', ' &\n')}\n(n={len(groups[g])})" for g in names], fontsize=9, color=INK)
+    ax.set_xticklabels([g.replace(" & ", " &\n") + f"\n(n={len(groups[g])})" for g in names], fontsize=9, color=INK)
     ax.set_ylabel("problems with BEq+ true", color=INK)
     ax.set_title("BEq+ successes by problem group", loc="left", color=INK, fontsize=12)
     ax.legend(handles=[Patch(facecolor=_run_look(r.label)["color"], alpha=_run_look(r.label)["alpha"],

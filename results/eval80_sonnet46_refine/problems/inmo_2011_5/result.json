@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2011_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2011_5\n    [Fact (Module.finrank ℝ V = 2)]\n    (A B C D E F G H : P) (Γ : Sphere P)\n    (hA : A ∈ Γ) (hB : B ∈ Γ) (hC : C ∈ Γ) (hD : D ∈ Γ)\n    -- ABCD is a convex cyclic quadrilateral (diagonals separate opposite vertices)\n    (hBD : (line[ℝ, A, C]).SOppSide B D)\n    (hAC : (line[ℝ, B, D]).SOppSide A C)\n    -- E is the midpoint of arc AB not containing C\n    (hE : E ∈ Γ) (hEeq : dist E A = dist E B) (hEopp : (line[ℝ, A, B]).SOppSide E C)\n    -- F is the midpoint of arc BC not containing A\n    (hF : F ∈ Γ) (hFeq : dist F B = dist F C) (hFopp : (line[ℝ, B, C]).SOppSide F A)\n    -- G is the midpoint of arc CD not containing A\n    (hG : G ∈ Γ) (hGeq : dist G C = dist G D) (hGopp : (line[ℝ, C, D]).SOppSide G A)\n    -- H is the midpoint of arc DA not containing B\n    (hH : H ∈ Γ) (hHeq : dist H D = dist H A) (hHopp : (line[ℝ, D, A]).SOppSide H B)\n    -- The product condition AC · BD = EG · FH\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    -- The four lines AC, BD, EG, FH are concurrent\n    ∃ X : P, X ∈ line[ℝ, A, C] ∧ X ∈ line[ℝ, B, D] ∧ X ∈ line[ℝ, E, G] ∧ X ∈ line[ℝ, F, H] := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24996,
+  "output_tokens": 21995,
+  "model_seconds": 145.89,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2011_5\n    [Fact (Module.finrank ℝ V = 2)]\n    (A B C D E F G H : P) (Γ : Sphere P)\n    (hA : A ∈ Γ) (hB : B ∈ Γ) (hC : C ∈ Γ) (hD : D ∈ Γ)\n    -- ABCD is a convex cyclic quadrilateral (diagonals separate opposite vertices)\n    (hBD : (line[ℝ, A, C]).SOppSide B D)\n    (hAC : (line[ℝ, B, D]).SOppSide A C)\n    -- E is the midpoint of arc AB not containing C\n    (hE : E ∈ Γ) (hEeq : dist E A = dist E B) (hEopp : (line[ℝ, A, B]).SOppSide E C)\n    -- F is the midpoint of arc BC not containing A\n    (hF : F ∈ Γ) (hFeq : dist F B = dist F C) (hFopp : (line[ℝ, B, C]).SOppSide F A)\n    -- G is the midpoint of arc CD not containing A\n    (hG : G ∈ Γ) (hGeq : dist G C = dist G D) (hGopp : (line[ℝ, C, D]).SOppSide G A)\n    -- H is the midpoint of arc DA not containing B\n    (hH : H ∈ Γ) (hHeq : dist H D = dist H A) (hHopp : (line[ℝ, D, A]).SOppSide H B)\n    -- The product condition AC · BD = EG · FH\n    (hprod : dist A C * dist B D = dist E G * dist F H) :\n    -- The four lines AC, BD, EG, FH are concurrent\n    ∃ X : P, X ∈ line[ℝ, A, C] ∧ X ∈ line[ℝ, B, D] ∧ X ∈ line[ℝ, E, G] ∧ X ∈ line[ℝ, F, H]",
+  "flags": [
+    "aux_defs"
+  ]
+}

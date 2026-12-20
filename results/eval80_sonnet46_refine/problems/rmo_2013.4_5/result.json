@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2013.4_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_4_5 (A B C H P' Q R : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P))\n    -- P' is the reflection of A with respect to line BC\n    (hP'_mid : midpoint ℝ A P' ∈ line[ℝ, B, C])\n    (hP'_perp : inner ℝ (P' -ᵥ A) (C -ᵥ B) = 0)\n    -- Γ₁ is the circumcircle of triangle ABP'\n    (Γ₁ : Sphere P)\n    (hΓ₁A : A ∈ Γ₁) (hΓ₁B : B ∈ Γ₁) (hΓ₁P' : P' ∈ Γ₁)\n    -- Q is the second intersection of Γ₁ with line BH\n    (hQΓ₁ : Q ∈ Γ₁) (hQBH : Q ∈ line[ℝ, B, H]) (hQneB : Q ≠ B)\n    -- Γ₂ is the circumcircle of triangle ACP'\n    (Γ₂ : Sphere P)\n    (hΓ₂A : A ∈ Γ₂) (hΓ₂C : C ∈ Γ₂) (hΓ₂P' : P' ∈ Γ₂)\n    -- R is the second intersection of Γ₂ with line CH\n    (hRΓ₂ : R ∈ Γ₂) (hRCH : R ∈ line[ℝ, C, H]) (hRneC : R ≠ C)\n    -- P'QR is a non-degenerate triangle\n    (hPQR : AffineIndependent ℝ ![P', Q, R]) :\n    H = (⟨![P', Q, R], hPQR⟩ : Affine.Triangle ℝ P).incenter := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24994,
+  "output_tokens": 9836,
+  "model_seconds": 72.41,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2013_4_5 (A B C H P' Q R : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hH : H = Affine.Triangle.orthocenter (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P))\n    -- P' is the reflection of A with respect to line BC\n    (hP'_mid : midpoint ℝ A P' ∈ line[ℝ, B, C])\n    (hP'_perp : inner ℝ (P' -ᵥ A) (C -ᵥ B) = 0)\n    -- Γ₁ is the circumcircle of triangle ABP'\n    (Γ₁ : Sphere P)\n    (hΓ₁A : A ∈ Γ₁) (hΓ₁B : B ∈ Γ₁) (hΓ₁P' : P' ∈ Γ₁)\n    -- Q is the second intersection of Γ₁ with line BH\n    (hQΓ₁ : Q ∈ Γ₁) (hQBH : Q ∈ line[ℝ, B, H]) (hQneB : Q ≠ B)\n    -- Γ₂ is the circumcircle of triangle ACP'\n    (Γ₂ : Sphere P)\n    (hΓ₂A : A ∈ Γ₂) (hΓ₂C : C ∈ Γ₂) (hΓ₂P' : P' ∈ Γ₂)\n    -- R is the second intersection of Γ₂ with line CH\n    (hRΓ₂ : R ∈ Γ₂) (hRCH : R ∈ line[ℝ, C, H]) (hRneC : R ≠ C)\n    -- P'QR is a non-degenerate triangle\n    (hPQR : AffineIndependent ℝ ![P', Q, R]) :\n    H = (⟨![P', Q, R], hPQR⟩ : Affine.Triangle ℝ P).incenter",
+  "flags": [
+    "aux_defs"
+  ]
+}

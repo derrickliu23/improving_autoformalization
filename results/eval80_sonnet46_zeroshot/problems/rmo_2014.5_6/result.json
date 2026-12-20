@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.5_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\nnoncomputable def triangleIncenter (P Q R : EuclideanSpace ℝ (Fin 2)) :\n    EuclideanSpace ℝ (Fin 2) :=\n  let a := dist Q R\n  let b := dist P R\n  let c := dist P Q\n  (a / (a + b + c)) • P + (b / (a + b + c)) • Q + (c / (a + b + c)) • R\n\ntheorem rmo_2014_5_6\n    (A B C : EuclideanSpace ℝ (Fin 2))\n    (hABC : ¬Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hA : angle B A C < Real.pi / 2)\n    (hB : angle A B C < Real.pi / 2)\n    (hC : angle A C B < Real.pi / 2)\n    (D E F : EuclideanSpace ℝ (Fin 2))\n    (hD : D ∈ segment ℝ B C)\n    (hE : E ∈ segment ℝ C A)\n    (hF : F ∈ segment ℝ A B)\n    (hAE : dist A E = dist A F)\n    (hBD : dist B D = dist B F)\n    (hCD : dist C D = dist C E) :\n    ∃ P : EuclideanSpace ℝ (Fin 2),\n      P ∈ affineSpan ℝ ({triangleIncenter A F E, D} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      P ∈ affineSpan ℝ ({triangleIncenter B D F, E} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      P ∈ affineSpan ℝ ({triangleIncenter C E D, F} : Set (EuclideanSpace ℝ (Fin 2))) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 292,
+  "output_tokens": 16538,
+  "model_seconds": 97.33,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "noncomputable def triangleIncenter (P Q R : EuclideanSpace ℝ (Fin 2)) :\n    EuclideanSpace ℝ (Fin 2) :=\n  let a := dist Q R\n  let b := dist P R\n  let c := dist P Q\n  (a / (a + b + c)) • P + (b / (a + b + c)) • Q + (c / (a + b + c)) • R\n\ntheorem rmo_2014_5_6\n    (A B C : EuclideanSpace ℝ (Fin 2))\n    (hABC : ¬Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hA : angle B A C < Real.pi / 2)\n    (hB : angle A B C < Real.pi / 2)\n    (hC : angle A C B < Real.pi / 2)\n    (D E F : EuclideanSpace ℝ (Fin 2))\n    (hD : D ∈ segment ℝ B C)\n    (hE : E ∈ segment ℝ C A)\n    (hF : F ∈ segment ℝ A B)\n    (hAE : dist A E = dist A F)\n    (hBD : dist B D = dist B F)\n    (hCD : dist C D = dist C E) :\n    ∃ P : EuclideanSpace ℝ (Fin 2),\n      P ∈ affineSpan ℝ ({triangleIncenter A F E, D} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      P ∈ affineSpan ℝ ({triangleIncenter B D F, E} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      P ∈ affineSpan ℝ ({triangleIncenter C E D, F} : Set (EuclideanSpace ℝ (Fin 2)))",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2011_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ntheorem inmo_2011_5\n    (O : EuclideanSpace ℝ (Fin 2)) (r : ℝ) (hr : 0 < r)\n    (A B C D E F G H : EuclideanSpace ℝ (Fin 2))\n    -- ABCD, EFGH all lie on circle Γ with center O, radius r\n    (hA : dist A O = r) (hB : dist B O = r) (hC : dist C O = r) (hD : dist D O = r)\n    (hE : dist E O = r) (hF : dist F O = r) (hG : dist G O = r) (hH : dist H O = r)\n    -- E, F, G, H are midpoints of arcs AB, BC, CD, DA respectively\n    (hE_arc : dist E A = dist E B)\n    (hF_arc : dist F B = dist F C)\n    (hG_arc : dist G C = dist G D)\n    (hH_arc : dist H D = dist H A)\n    -- Hypothesis: AC · BD = EG · FH\n    (h_cond : dist A C * dist B D = dist E G * dist F H) :\n    -- Conclusion: lines AC, BD, EG, FH are concurrent\n    ∃ P : EuclideanSpace ℝ (Fin 2),\n      Collinear ℝ ({A, P, C} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      Collinear ℝ ({B, P, D} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      Collinear ℝ ({E, P, G} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      Collinear ℝ ({F, P, H} : Set (EuclideanSpace ℝ (Fin 2))) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 287,
+  "output_tokens": 7752,
+  "model_seconds": 51.97,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2011_5\n    (O : EuclideanSpace ℝ (Fin 2)) (r : ℝ) (hr : 0 < r)\n    (A B C D E F G H : EuclideanSpace ℝ (Fin 2))\n    -- ABCD, EFGH all lie on circle Γ with center O, radius r\n    (hA : dist A O = r) (hB : dist B O = r) (hC : dist C O = r) (hD : dist D O = r)\n    (hE : dist E O = r) (hF : dist F O = r) (hG : dist G O = r) (hH : dist H O = r)\n    -- E, F, G, H are midpoints of arcs AB, BC, CD, DA respectively\n    (hE_arc : dist E A = dist E B)\n    (hF_arc : dist F B = dist F C)\n    (hG_arc : dist G C = dist G D)\n    (hH_arc : dist H D = dist H A)\n    -- Hypothesis: AC · BD = EG · FH\n    (h_cond : dist A C * dist B D = dist E G * dist F H) :\n    -- Conclusion: lines AC, BD, EG, FH are concurrent\n    ∃ P : EuclideanSpace ℝ (Fin 2),\n      Collinear ℝ ({A, P, C} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      Collinear ℝ ({B, P, D} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      Collinear ℝ ({E, P, G} : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      Collinear ℝ ({F, P, H} : Set (EuclideanSpace ℝ (Fin 2)))",
+  "flags": []
+}

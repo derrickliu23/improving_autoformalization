@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2014_1",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2014_1 (A B C D : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hD : Sbtw ℝ B D C)\n    (hcond : dist A B + dist B D = dist A C + dist C D)\n    (G₁ G₂ : P)\n    (hG₁ : G₁ = Finset.univ.centroid ℝ ![A, B, D])\n    (hG₂ : G₂ = Finset.univ.centroid ℝ ![A, C, D])\n    (hcyc : Concyclic ({B, C, G₁, G₂} : Set P)) :\n    dist A B = dist A C := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24969,
+  "output_tokens": 6564,
+  "model_seconds": 40.94,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2014_1 (A B C D : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    (hD : Sbtw ℝ B D C)\n    (hcond : dist A B + dist B D = dist A C + dist C D)\n    (G₁ G₂ : P)\n    (hG₁ : G₁ = Finset.univ.centroid ℝ ![A, B, D])\n    (hG₂ : G₂ = Finset.univ.centroid ℝ ![A, C, D])\n    (hcyc : Concyclic ({B, C, G₁, G₂} : Set P)) :\n    dist A B = dist A C",
+  "flags": [
+    "aux_defs"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry\n\ntheorem inmo_2021_5\n    (A B C D E : EuclideanSpace ℝ (Fin 2))\n    (h_ABD : ∠ A B D = Real.pi / 6)\n    (h_BCA : ∠ B C A = 5 * Real.pi / 12)\n    (h_ACD : ∠ A C D = 5 * Real.pi / 36)\n    (h_CD_CB : dist C D = dist C B)\n    (h_E_circ : ∃ O : EuclideanSpace ℝ (Fin 2),\n                dist O D = dist O A ∧ dist O A = dist O C ∧ dist O C = dist O E)\n    (h_col : Collinear ℝ ({C, B, E} : Set (EuclideanSpace ℝ (Fin 2))))\n    (h_E_ne_C : E ≠ C)\n    : dist C E = dist B D := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 273,
+  "output_tokens": 10258,
+  "model_seconds": 65.58,
+  "header": "import Mathlib\n\nopen EuclideanGeometry\n\n",
+  "statement": "theorem inmo_2021_5\n    (A B C D E : EuclideanSpace ℝ (Fin 2))\n    (h_ABD : ∠ A B D = Real.pi / 6)\n    (h_BCA : ∠ B C A = 5 * Real.pi / 12)\n    (h_ACD : ∠ A C D = 5 * Real.pi / 36)\n    (h_CD_CB : dist C D = dist C B)\n    (h_E_circ : ∃ O : EuclideanSpace ℝ (Fin 2),\n                dist O D = dist O A ∧ dist O A = dist O C ∧ dist O C = dist O E)\n    (h_col : Collinear ℝ ({C, B, E} : Set (EuclideanSpace ℝ (Fin 2))))\n    (h_E_ne_C : E ≠ C)\n    : dist C E = dist B D",
+  "flags": []
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2001_2",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2001_2 :\n    Set.Infinite {p : ℤ × ℤ × ℤ |\n      p.1 ^ 2 + p.2.1 ^ 2 + p.2.2 ^ 2 =\n        (p.1 - p.2.1) * (p.2.1 - p.2.2) * (p.2.2 - p.1)} := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 256,
+  "output_tokens": 1244,
+  "model_seconds": 7.64,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2001_2 :\n    Set.Infinite {p : ℤ × ℤ × ℤ |\n      p.1 ^ 2 + p.2.1 ^ 2 + p.2.2 ^ 2 =\n        (p.1 - p.2.1) * (p.2.1 - p.2.2) * (p.2.2 - p.1)}",
+  "flags": []
+}

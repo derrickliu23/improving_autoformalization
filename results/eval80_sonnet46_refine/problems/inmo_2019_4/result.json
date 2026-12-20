@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2019_4",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2019_4 (n M : ℕ) (hn : 0 < n) (hM : 0 < M) (h : n ^ (n - 1) < M) :\n    ∃ p : Fin n → ℕ,\n      Function.Injective p ∧\n      (∀ i : Fin n, Nat.Prime (p i)) ∧\n      (∀ i : Fin n, p i ∣ M + (i.val + 1)) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25525,
+  "output_tokens": 1330,
+  "model_seconds": 9.37,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2019_4 (n M : ℕ) (hn : 0 < n) (hM : 0 < M) (h : n ^ (n - 1) < M) :\n    ∃ p : Fin n → ℕ,\n      Function.Injective p ∧\n      (∀ i : Fin n, Nat.Prime (p i)) ∧\n      (∀ i : Fin n, p i ∣ M + (i.val + 1))",
+  "flags": []
+}

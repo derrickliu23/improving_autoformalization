@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2013.1_6:\nSuppose that m and n are integers such that both the quadratic equations x² + mx − n = 0 and x² − mx + n = 0 have integer roots. Prove that n is divisible by 6.\n",
+  "reply": "Looking at this problem, I need to formalize: if both x² + mx - n = 0 and x² - mx + n = 0 have integer roots, then 6 ∣ n.\n\nFor x² + mx - n = 0 with integer roots a, b: by Vieta's formulas, a + b = -m and a·b = -n.\nFor x² - mx + n = 0 with integer roots c, d: by Vieta's formulas, c + d = m and c·d = n.\n\n```lean\nimport Mathlib\n\ntheorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ a b : ℤ, a + b = -m ∧ a * b = -n)\n    (h2 : ∃ c d : ℤ, c + d = m ∧ c * d = n) :\n    (6 : ℤ) ∣ n := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem rmo_2013_1_6 (m n : ℤ)\n    (h1 : ∃ a b : ℤ, a + b = -m ∧ a * b = -n)\n    (h2 : ∃ c d : ℤ, c + d = m ∧ c * d = n) :\n    (6 : ℤ) ∣ n := by sorry",
+  "errors": [],
+  "input_tokens": 257,
+  "output_tokens": 738,
+  "stop_reason": "end_turn",
+  "model_seconds": 4.1627640831284225,
+  "validate_seconds": 0.02328049996867776,
+  "problem_id": "rmo_2013.1_6"
+}

@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2004_6",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2004_6 :\n    Odd (Nat.card {t : ℕ × ℕ × ℕ × ℕ × ℕ |\n      0 < t.1 ∧ 0 < t.2.1 ∧ 0 < t.2.2.1 ∧ 0 < t.2.2.2.1 ∧ 0 < t.2.2.2.2 ∧\n      t.1 * t.2.1 * t.2.2.1 * t.2.2.2.1 * t.2.2.2.2 =\n        5 * (t.2.1 * t.2.2.1 * t.2.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.2.1 * t.2.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.1 * t.2.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.1 * t.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.1 * t.2.2.1 * t.2.2.2.1)}) := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 29452,
+  "output_tokens": 4842,
+  "model_seconds": 26.03,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2004_6 :\n    Odd (Nat.card {t : ℕ × ℕ × ℕ × ℕ × ℕ |\n      0 < t.1 ∧ 0 < t.2.1 ∧ 0 < t.2.2.1 ∧ 0 < t.2.2.2.1 ∧ 0 < t.2.2.2.2 ∧\n      t.1 * t.2.1 * t.2.2.1 * t.2.2.2.1 * t.2.2.2.2 =\n        5 * (t.2.1 * t.2.2.1 * t.2.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.2.1 * t.2.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.1 * t.2.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.1 * t.2.2.1 * t.2.2.2.2 +\n             t.1 * t.2.1 * t.2.2.1 * t.2.2.2.1)})",
+  "flags": []
+}

@@ -1,0 +1,13 @@
+{
+  "index": 0,
+  "prompt": "You are an expert at writing Lean code. Your task is to convert a natural-language informal question into a Lean 4 formalized statement only (no proofs). Work entirely from first principles and axioms -- do **not** assume or derive the proof.\n\nWrite exactly one `theorem` for the problem, named after the problem id (replace any character that is not valid in a Lean name with `_`); if the problem has several parts, state all of them in that one theorem (for example through conjunction). Helper definitions may come before the theorem. The file is compiled as is, so start it with `import Mathlib` (and any `open` lines you need, but no other imports), and end each theorem with `:= by sorry` after its complete statement.\n\n**Output format** (and nothing else):\n```lean\n...\n```\n---\nProblem rmo_2001_4:\nConsider an n × n array of numbers: Suppose each row consists of the n numbers 1, 2, 3, ..., n in some order and a_ij = a_ji for i = 1, 2, ..., n and j = 1, 2, ..., n. If n is odd, prove that the numbers a_11, a_22, a_33, ..., a_nn are 1, 2, 3, ..., n in some order.\n",
+  "reply": "Looking at this problem, I need to formalize an n×n symmetric array where each row is a permutation of {1,...,n} (represented as Fin n), and prove that when n is odd, the diagonal entries also form a permutation.\n\nThe key mathematical idea: for any value k, it appears n times in the matrix (once per row). By symmetry, off-diagonal appearances come in pairs, so the number of diagonal appearances of k has the same parity as n. Since n is odd, k appears an odd (hence ≥ 1) number of times on the diagonal. Since there are n values and n diagonal positions, and each value appears at least once, each appears exactly once.\n\n```lean\nimport Mathlib\n\ntheorem rmo_2001_4 (n : ℕ) (hn : Odd n)\n    (a : Fin n → Fin n → Fin n)\n    (hrow : ∀ i : Fin n, Function.Bijective (a i))\n    (hsym : ∀ i j : Fin n, a i j = a j i) :\n    Function.Bijective (fun i : Fin n => a i i) := by sorry\n```",
+  "code": "import Mathlib\n\ntheorem rmo_2001_4 (n : ℕ) (hn : Odd n)\n    (a : Fin n → Fin n → Fin n)\n    (hrow : ∀ i : Fin n, Function.Bijective (a i))\n    (hsym : ∀ i j : Fin n, a i j = a j i) :\n    Function.Bijective (fun i : Fin n => a i i) := by sorry",
+  "errors": [],
+  "input_tokens": 314,
+  "output_tokens": 2353,
+  "stop_reason": "end_turn",
+  "model_seconds": 18.192968833027408,
+  "validate_seconds": 0.015723458025604486,
+  "problem_id": "rmo_2001_4"
+}

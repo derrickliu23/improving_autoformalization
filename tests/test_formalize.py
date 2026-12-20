@@ -241,3 +241,13 @@ def test_initial_prompt_asks_for_one_theorem_per_problem_named_after_the_id():
     assert "start it with `import Mathlib`" in seen[0] and "no other imports" in seen[0]
     assert "end each theorem with `:= by sorry` after its complete statement" in seen[0]
     assert seen[0].count("Problem rmo_1:") == 1
+
+
+def test_empty_reply_is_not_sent_back_as_an_empty_message():
+    from autoformal.prompting.indimath import EMPTY_REPLY
+
+    model, v = MockModel(["", GOOD]), FakeValidator()
+    r = formalize("p", "q", model, v)
+    assert r.compiled and r.rounds == 1
+    second_call_messages = model.calls[1][0]
+    assert second_call_messages[1].role == "assistant" and second_call_messages[1].content == EMPTY_REPLY

@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2004_1",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem inmo_2004_1 (A B C D : EuclideanSpace ℝ (Fin 2))\n    (K L M N : EuclideanSpace ℝ (Fin 2))\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (Q : EuclideanSpace ℝ (Fin 2))\n    -- (a) BD bisects KM at Q: Q is midpoint of KM and lies on line BD\n    (hQmid : Q = midpoint ℝ K M)\n    (hQBD : ∃ t : ℝ, Q = (1 - t) • B + t • D)\n    -- (b) QA = QB = QC = QD\n    (hQA : dist Q A = dist Q B)\n    (hQB : dist Q B = dist Q C)\n    (hQC : dist Q C = dist Q D)\n    -- (c) LK/LM = CD/CB (stated multiplicatively to avoid division)\n    (hLMne : dist L M ≠ 0)\n    (hCBne : dist C B ≠ 0)\n    (hRatio : dist L K * dist C B = dist L M * dist C D)\n    -- ABCD is convex: diagonals AC and BD intersect in their interiors\n    (hConvex : ∃ s t : ℝ, 0 < s ∧ s < 1 ∧ 0 < t ∧ t < 1 ∧\n              (1 - s) • A + s • C = (1 - t) • B + t • D) :\n    -- ABCD is a square: all sides equal and right angle at B\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n    ⟪A - B, C - B⟫_ℝ = 0 := by sorry",
+  "compiled": false,
+  "rounds": 0,
+  "errors": [
+    "26:17: error: expected token\n    ⟪A - B, C - B⟫_ℝ = 0 := by sorry"
+  ],
+  "input_tokens": 291,
+  "output_tokens": 27723,
+  "model_seconds": 179.2,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem inmo_2004_1 (A B C D : EuclideanSpace ℝ (Fin 2))\n    (K L M N : EuclideanSpace ℝ (Fin 2))\n    (hK : K = midpoint ℝ A B)\n    (hL : L = midpoint ℝ B C)\n    (hM : M = midpoint ℝ C D)\n    (hN : N = midpoint ℝ D A)\n    (Q : EuclideanSpace ℝ (Fin 2))\n    -- (a) BD bisects KM at Q: Q is midpoint of KM and lies on line BD\n    (hQmid : Q = midpoint ℝ K M)\n    (hQBD : ∃ t : ℝ, Q = (1 - t) • B + t • D)\n    -- (b) QA = QB = QC = QD\n    (hQA : dist Q A = dist Q B)\n    (hQB : dist Q B = dist Q C)\n    (hQC : dist Q C = dist Q D)\n    -- (c) LK/LM = CD/CB (stated multiplicatively to avoid division)\n    (hLMne : dist L M ≠ 0)\n    (hCBne : dist C B ≠ 0)\n    (hRatio : dist L K * dist C B = dist L M * dist C D)\n    -- ABCD is convex: diagonals AC and BD intersect in their interiors\n    (hConvex : ∃ s t : ℝ, 0 < s ∧ s < 1 ∧ 0 < t ∧ t < 1 ∧\n              (1 - s) • A + s • C = (1 - t) • B + t • D) :\n    -- ABCD is a square: all sides equal and right angle at B\n    dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A ∧\n    ⟪A - B, C - B⟫_ℝ = 0",
+  "flags": []
+}

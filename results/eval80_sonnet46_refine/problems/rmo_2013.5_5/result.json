@@ -1,0 +1,15 @@
+{
+  "problem_id": "rmo_2013.5_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\ntheorem rmo_2013_5_5 (a1 b1 c1 : ℕ) :\n    let a2 := Nat.gcd b1 c1\n    let b2 := Nat.gcd c1 a1\n    let c2 := Nat.gcd a1 b1\n    let _a3 := Nat.lcm b2 c2\n    let b3 := Nat.lcm c2 a2\n    let c3 := Nat.lcm a2 b2\n    Nat.gcd b3 c3 = a2 := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25611,
+  "output_tokens": 851,
+  "model_seconds": 4.94,
+  "header": "import Mathlib\n\n",
+  "statement": "theorem rmo_2013_5_5 (a1 b1 c1 : ℕ) :\n    let a2 := Nat.gcd b1 c1\n    let b2 := Nat.gcd c1 a1\n    let c2 := Nat.gcd a1 b1\n    let _a3 := Nat.lcm b2 c2\n    let b3 := Nat.lcm c2 a2\n    let c3 := Nat.lcm a2 b2\n    Nat.gcd b3 c3 = a2",
+  "flags": []
+}

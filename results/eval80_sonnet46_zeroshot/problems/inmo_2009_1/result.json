@@ -1,0 +1,15 @@
+{
+  "problem_id": "inmo_2009_1",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nopen EuclideanGeometry Real\n\ntheorem inmo_2009_1\n    (A B C P M N : EuclideanSpace ℝ (Fin 2))\n    (hTriangle : ¬Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hInterior : P ∈ interior (convexHull ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2)))))\n    (hBPC : angle B P C = π / 2)\n    (hAngle : angle B A P = angle B C P)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (hBP2PM : dist B P = 2 * dist P M) :\n    Collinear ℝ ({A, P, N} : Set (EuclideanSpace ℝ (Fin 2))) := by sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 302,
+  "output_tokens": 2744,
+  "model_seconds": 17.65,
+  "header": "import Mathlib\n\nopen EuclideanGeometry Real\n\n",
+  "statement": "theorem inmo_2009_1\n    (A B C P M N : EuclideanSpace ℝ (Fin 2))\n    (hTriangle : ¬Collinear ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2))))\n    (hInterior : P ∈ interior (convexHull ℝ ({A, B, C} : Set (EuclideanSpace ℝ (Fin 2)))))\n    (hBPC : angle B P C = π / 2)\n    (hAngle : angle B A P = angle B C P)\n    (hM : M = midpoint ℝ A C)\n    (hN : N = midpoint ℝ B C)\n    (hBP2PM : dist B P = 2 * dist P M) :\n    Collinear ℝ ({A, P, N} : Set (EuclideanSpace ℝ (Fin 2)))",
+  "flags": []
+}

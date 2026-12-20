@@ -1,0 +1,17 @@
+{
+  "problem_id": "rmo_2014.5_3",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2014_5_3 (A B C O X Y D E : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    -- Acute-angled triangle\n    (hAcuteA : ∠ B A C < π / 2)\n    (hAcuteB : ∠ A B C < π / 2)\n    (hAcuteC : ∠ A C B < π / 2)\n    -- ∠ABC is the largest angle\n    (hMaxB1 : ∠ B A C ≤ ∠ A B C)\n    (hMaxB2 : ∠ A C B ≤ ∠ A B C)\n    -- O is the circumcenter of ABC\n    (hO : O = (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P).circumcenter)\n    -- X lies on line AC and on the perpendicular bisector of BC\n    (hXonAC : X ∈ line[ℝ, A, C])\n    (hXeqdist : dist X B = dist X C)\n    -- Y lies on line AC and on the perpendicular bisector of AB\n    (hYonAC : Y ∈ line[ℝ, A, C])\n    (hYeqdist : dist Y A = dist Y B)\n    -- D is strictly between A and B, and XD is the internal bisector of ∠AXB\n    (hDonAB : Sbtw ℝ A D B)\n    (hDbisect : ∠ A X D = ∠ D X B)\n    -- E is strictly between B and C, and YE is the internal bisector of ∠BYC\n    (hEonBC : Sbtw ℝ B E C)\n    (hEbisect : ∠ B Y E = ∠ E Y C)\n    -- DE is parallel to AC\n    (hDEparAC : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    -- BO is perpendicular to AC\n    inner ℝ (O -ᵥ B) (C -ᵥ A) = 0 := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 25007,
+  "output_tokens": 6383,
+  "model_seconds": 36.88,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem rmo_2014_5_3 (A B C O X Y D E : P)\n    (hABC : AffineIndependent ℝ ![A, B, C])\n    -- Acute-angled triangle\n    (hAcuteA : ∠ B A C < π / 2)\n    (hAcuteB : ∠ A B C < π / 2)\n    (hAcuteC : ∠ A C B < π / 2)\n    -- ∠ABC is the largest angle\n    (hMaxB1 : ∠ B A C ≤ ∠ A B C)\n    (hMaxB2 : ∠ A C B ≤ ∠ A B C)\n    -- O is the circumcenter of ABC\n    (hO : O = (⟨![A, B, C], hABC⟩ : Affine.Triangle ℝ P).circumcenter)\n    -- X lies on line AC and on the perpendicular bisector of BC\n    (hXonAC : X ∈ line[ℝ, A, C])\n    (hXeqdist : dist X B = dist X C)\n    -- Y lies on line AC and on the perpendicular bisector of AB\n    (hYonAC : Y ∈ line[ℝ, A, C])\n    (hYeqdist : dist Y A = dist Y B)\n    -- D is strictly between A and B, and XD is the internal bisector of ∠AXB\n    (hDonAB : Sbtw ℝ A D B)\n    (hDbisect : ∠ A X D = ∠ D X B)\n    -- E is strictly between B and C, and YE is the internal bisector of ∠BYC\n    (hEonBC : Sbtw ℝ B E C)\n    (hEbisect : ∠ B Y E = ∠ E Y C)\n    -- DE is parallel to AC\n    (hDEparAC : line[ℝ, D, E] ∥ line[ℝ, A, C]) :\n    -- BO is perpendicular to AC\n    inner ℝ (O -ᵥ B) (C -ᵥ A) = 0",
+  "flags": [
+    "aux_defs"
+  ]
+}

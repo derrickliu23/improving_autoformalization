@@ -228,3 +228,4 @@ results/old
 
 # read-only Mathlib source copies for the documentation agent
 context_generation/*/mathlib/
+.DS_Store

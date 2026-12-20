@@ -1,0 +1,17 @@
+{
+  "problem_id": "inmo_2021_5",
+  "benchmark": "indimathbench",
+  "model": "us.anthropic.claude-sonnet-4-6",
+  "code": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\nvariable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2021_5 (A B C D E : P)\n    -- ABCD is a convex quadrilateral\n    (hconv : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n             (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    -- Angle conditions\n    (hABD : ∠ A B D = π / 6)\n    (hBCA : ∠ B C A = 5 * π / 12)\n    (hACD : ∠ A C D = 5 * π / 36)\n    -- CD = CB\n    (hCD_CB : dist C D = dist C B)\n    -- Triangle DAC is non-degenerate\n    (hDAC : AffineIndependent ℝ ![D, A, C])\n    -- E is on the circumcircle of triangle DAC\n    (hE_circ : E ∈ (⟨![D, A, C], hDAC⟩ : Affine.Triangle ℝ P).circumsphere)\n    -- E is the second intersection (E ≠ C)\n    (hE_ne_C : E ≠ C)\n    -- CB is extended beyond B to reach E (B strictly between C and E)\n    (hE_beyond : Sbtw ℝ C B E) :\n    dist C E = dist B D := by\n  sorry",
+  "compiled": true,
+  "rounds": 0,
+  "errors": [],
+  "input_tokens": 24982,
+  "output_tokens": 6622,
+  "model_seconds": 39.41,
+  "header": "import Mathlib\n\nnoncomputable section\nopen Real EuclideanGeometry\nopen scoped Affine\n\n",
+  "statement": "variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n  [MetricSpace P] [NormedAddTorsor V P]\n\ntheorem inmo_2021_5 (A B C D E : P)\n    -- ABCD is a convex quadrilateral\n    (hconv : (line[ℝ, A, B]).SSameSide C D ∧ (line[ℝ, B, C]).SSameSide D A ∧\n             (line[ℝ, C, D]).SSameSide A B ∧ (line[ℝ, D, A]).SSameSide B C)\n    -- Angle conditions\n    (hABD : ∠ A B D = π / 6)\n    (hBCA : ∠ B C A = 5 * π / 12)\n    (hACD : ∠ A C D = 5 * π / 36)\n    -- CD = CB\n    (hCD_CB : dist C D = dist C B)\n    -- Triangle DAC is non-degenerate\n    (hDAC : AffineIndependent ℝ ![D, A, C])\n    -- E is on the circumcircle of triangle DAC\n    (hE_circ : E ∈ (⟨![D, A, C], hDAC⟩ : Affine.Triangle ℝ P).circumsphere)\n    -- E is the second intersection (E ≠ C)\n    (hE_ne_C : E ≠ C)\n    -- CB is extended beyond B to reach E (B strictly between C and E)\n    (hE_beyond : Sbtw ℝ C B E) :\n    dist C E = dist B D",
+  "flags": [
+    "aux_defs"
+  ]
+}
