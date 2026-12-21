@@ -1,0 +1,305 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2026
+
+% The authors should use one of these tracks.
+% Before accepting by the NeurIPS conference, select one of the options below.
+% 0. "default" for submission
+\usepackage[preprint]{neurips_2026}
+% the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
+% 1. "main" option is used for the Main Track
+%  \usepackage[main]{neurips_2026}
+% 2. "position" option is used for the Position Paper Track
+%  \usepackage[position]{neurips_2026}
+% 3. "eandd" option is used for the Evaluations & Datasets Track
+ % \usepackage[eandd]{neurips_2026}
+% 4. "creativeai" option is used for the Creative AI Track
+%  \usepackage[creativeai]{neurips_2026}
+% 5. "sglblindworkshop" option is used for the Workshop with single-blind reviewing
+ % \usepackage[sglblindworkshop]{neurips_2026}
+% 6. "dblblindworkshop" option is used for the Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop]{neurips_2026}
+% 7. "education" option is used for the Education Track
+%  \usepackage[education]{neurips_2026}
+
+
+% After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
+% 1. Main Track
+ % \usepackage[main, final]{neurips_2026}
+% 2. Position Paper Track
+%  \usepackage[position, final]{neurips_2026}
+% 3. Evaluations & Datasets Track
+ % \usepackage[eandd, final]{neurips_2026}
+% 4. Creative AI Track
+%  \usepackage[creativeai, final]{neurips_2026}
+% 5. Workshop with single-blind reviewing
+%  \usepackage[sglblindworkshop, final]{neurips_2026}
+% 6. Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop, final]{neurips_2026}
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote.
+% For workshops (5., 6.), the authors should add the name of the workshop, "\workshoptitle" command is used to set the workshop title.
+% \workshoptitle{WORKSHOP TITLE}
+% 7. Education Track
+% \usepackage[education, final]{neurips_2026}
+
+% "preprint" option is used for arXiv or other preprint submissions
+ % \usepackage[preprint]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}      % figures
+\usepackage{amsmath}
+
+
+\title{Evaluating LLM Prompting Methods for Autoformalization Faithfulness on IndiMathBench}
+
+\author{
+  Steven Tan \\
+  \And
+  Derrick Liu \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) are increasingly good at autoformalization, translating natural-language mathematics into Lean.
+We benchmark four LLMs (Qwen3-235B, DeepSeek-V3.2, GLM-5 and Claude Sonnet 4.6) on an 80-problem, category-balanced subset of
+IndiMathBench, a benchmark of 312 human-verified Lean 4 formalizations of problems from the Indian mathematical olympiads.
+We compare two prompting strategies: zero-shot generation, and iterative refinement with Lean compiler feedback and Mathlib
+documentation.
+Refinement raises the compile rate of every model to 98--100\%, but it does not help the models land on correct
+formalizations: the three stronger models gain at most one BEq+ success, and only Qwen, the weakest zero-shot model, gains
+substantially.
+Across models, compile rates differ widely while faithfulness is nearly identical, and geometry and combinatorics remain close
+to unsolved.
+Hand analysis of these failures also exposes problems in the benchmark itself, namely reference formalizations that are vacuous or false, and
+limits of current equivalence metrics.
+We release our reproduction of the IndiMathBench evaluation harness.
+\end{abstract}
+
+\section{Introduction}
+
+Autoformalization is the task of translating mathematics written in natural language into a formal language that a proof
+assistant can check, such as Lean 4~\citep{moura2021lean4} with its library Mathlib~\citep{mathlib2020}.
+It is a prerequisite for using formal verification at scale: a theorem prover can only certify a model-generated proof if the
+statement it proves is the statement a human meant.
+LLMs now produce Lean code that is often syntactically valid~\citep{wu2022autoformalization}, but a formalization that compiles is not necessarily
+faithful.
+\citet{ospanov2025minif2f} show that, in miniF2F, an LLM proof can fail through a Lean verification error, through failing to prove the
+statement, or through proving the wrong statement.
+Compilation is therefore an insufficient measure, and recent work on autoformalization has turned to metrics that test whether a
+formal statement is equivalent to a trusted reference~\citep{liu2025beq,poiroux2025beqplus,liu2025gted}.
+
+IndiMathBench~\citep{biyani2025indimathbench} targets the Olympiad regime, in which geometry and combinatorics are poorly covered by prior
+formal benchmarks.
+It contains 312 Lean 4 theorems, each paired with a natural-language statement from the Indian Regional and National Mathematical Olympiads
+(RMO and INMO) and verified by human annotators.
+The authors evaluate eight models and report that the best BEq score is 54 of 312 problems.
+They also report that compiler feedback with retrieved Mathlib documentation increases the Lean compile rate of every model they test.
+They did not release their evaluation code.
+
+In this report we reproduce that evaluation and ask two questions.
+First, does iterative refinement with compiler feedback and documentation improve \emph{faithfulness}, or only compile rate?
+Second, where do the models fail, and how much of the failure is due to the models, the metric, or the benchmark?
+Our contributions are:
+(i) an open reimplementation of the IndiMathBench generation and evaluation harness (Lean 4.22 with the paper's Mathlib commit, BEq+ and GTED);
+(ii) a comparison of zero-shot and refinement prompting for four models, including an open-weight set not tested in the original paper;
+(iii) a failure analysis of the Geometry and Set Theory \& Combinatorics problems; and
+(iv) a list of reference formalizations in IndiMathBench that we verified in Lean to be vacuous or false.
+
+\section{Related Work}
+
+\paragraph{Formal benchmarks.}
+MiniF2F~\citep{zheng2022minif2f} collects 488 olympiad and undergraduate problems formalized in several proof assistants, and ProofNet~\citep{azerbayev2023proofnet} does the same for
+undergraduate mathematics, with paired informal and Lean statements.
+PutnamBench~\citep{tsoukalas2024putnambench} formalizes Putnam competition problems.
+\citet{ospanov2025minif2f} audit miniF2F and report errors in its formal statements, which they correct in a revised version.
+IndiMathBench~\citep{biyani2025indimathbench} adds 312 problems from the Indian RMO and INMO, with an emphasis on geometry and combinatorics, written in Lean 4.
+Its problems were produced with a pipeline of retrieval-augmented LLM generation, iterative refinement with compiler feedback, and human verification.
+
+\paragraph{Autoformalization with LLMs.}
+\citet{wu2022autoformalization} showed that few-shot prompted LLMs can translate competition mathematics into formal statements.
+Later work improves generation with dependency retrieval~\citep{liu2025beq} and compiler feedback.
+We follow the IndiMathBench recipe: zero-shot generation, and refinement using the compiler's error messages with category-specific Mathlib documentation as context.
+
+\paragraph{Evaluating statement faithfulness.}
+Compilation does not test meaning.
+BEq~\citep{liu2025beq} treats two formal statements as equivalent if each can be proved from the other, using an LLM to guide the proof search.
+BEq+~\citep{poiroux2025beqplus} replaces the LLM with a fixed, deterministic tactic battery, which is sound but incomplete.
+GTED~\citep{liu2025gted} computes a generalized tree edit distance between the operator trees of two statements, giving a graded similarity score instead of a binary one.
+IndiMathBench reports BEq and GTED.
+
+\section{Methodology}
+
+\paragraph{Reproduced framework.}
+IndiMathBench~\citep{biyani2025indimathbench} generates a formalization for each problem with a retrieval and refinement pipeline.
+(1) For each of four categories (Algebra, Geometry, Number Theory, Set Theory \& Combinatorics), a Claude Sonnet 4 agent with shell access to the Mathlib source writes a static documentation file from a 25\% sample of that category's problems.
+(2) A model formalizes the problem given this documentation; if the output does not compile in Lean, the compiler errors are returned to the model, for up to six rounds.
+Because no code was released, we reimplemented this loop and the evaluation, which we release with this report.
+All models are called through AWS Bedrock; Lean 4.22.0-rc3 with Mathlib commit \texttt{f858fcc} (the paper's version) runs through LeanInteract.
+
+\paragraph{Models and strategies.}
+We test four models: Qwen3-235B~\citep{qwen3}, DeepSeek-V3.2 with thinking~\citep{deepseekv32}, GLM-5 with thinking~\citep{glm5}, and Claude Sonnet 4.6 (reasoning effort high).
+(We had planned to test GLM 5.4, but it was not enabled for our account, so we used \texttt{zai.glm-5}.)
+Each model is run under two strategies.
+\textbf{Zero-shot}: one generation with the IndiMathBench initial prompt; its reply is taken as the answer, compiled, and scored.
+\textbf{Refinement with context documents}: the same prompt is preceded by the category's Mathlib documentation; if the reply does not compile, it is returned with the compiler errors in the paper's refinement prompt, up to six times.
+In both cases we extract the Lean code block from the reply.
+The documentation files were generated by a Claude Sonnet 5.5 agent per category, with the paper's prompts, from a 25\% sample of each category (seed 0), and every Lean block in them compiles in our Lean version.
+Our Geometry file was revised once: the first version taught a concrete plane \texttt{EuclideanSpace \(\mathbb{R}\) (Fin 2)}, which the models copied (39 of 40 outputs), whereas the references use a generic space \texttt{variable \{V P\}}.
+
+\paragraph{Prompt changes.}
+We use the paper's initial prompt with a few wording changes, each made after a mistake that was not mathematical.
+(1) Zero-shot replies lacked \texttt{import Mathlib} (28 of 29 in a test), so the file did not compile, and we added ``start it with \texttt{import Mathlib}''.
+(2) Models wrote proofs rather than \texttt{sorry}, so we ask them to end each theorem with \texttt{:= by sorry} after its complete statement; without ``after its complete statement'' Qwen emitted statement-less \texttt{theorem X := by sorry} for 24 of 80 problems.
+(3) The original ``one theorem per part'' made models split multi-part problems and be compared on a single part, so we ask for one theorem with all parts joined, for example by a conjunction.
+The refinement prompt is unchanged.
+These changes, and the \texttt{import Mathlib} requirement in particular, may raise our zero-shot compile rates relative to the original paper; we did not ablate them.
+
+\paragraph{Metrics.}
+\emph{Compile rate} is the fraction of problems whose final output compiles.
+\emph{BEq+}~\citep{poiroux2025beqplus} is the number of problems whose output is proven equivalent to the reference.
+We use BEq+ rather than the BEq~\citep{liu2025beq} reported by IndiMathBench because BEq needs an LLM to guide the proof search and we had no access to it.
+BEq+ replaces this LLM with a deterministic battery of Lean tactics (\texttt{exact?}, \texttt{apply}, \texttt{tauto}, \texttt{simp\_all\_arith!}, \texttt{convert} and others) which is run in both directions (reference $\Rightarrow$ prediction and prediction $\Rightarrow$ reference).
+A \texttt{True} is sound, while \texttt{False} only means that no proof was found.
+\emph{GTED}~\citep{liu2025gted} is a similarity score based on tree edit distance between the two statements (1 for identical trees), and is the same metric IndiMathBench reports; we report its mean over compiled outputs and the count with score above 0.9.
+
+\paragraph{Evaluation subset.}
+Because of budget constraints we run 80 of the 312 problems: 20 per category, drawn with seed 0 from the 307 problems whose reference compiles in our Lean version and that were not used to write the documentation.
+Problems that ask for an answer (``find'', ``determine'', identified by a keyword heuristic) are left out where possible, because the reference then embeds an answer the model cannot know.
+Set Theory \& Combinatorics has only 11 such answer-free problems, so 9 answer-seeking ones fill it and these get the first informal solution in the prompt, as the paper does.
+The subset is balanced by category, not a random sample of the benchmark, so our counts are not directly comparable to IndiMathBench's.
+
+\section{Results}
+
+\begin{table}[t]
+  \caption{Results on the 80-problem subset. GTED is the mean over compiled outputs (a higher mean over fewer, easier problems is not comparable across rows). GTED$>$0.9 counts problems among all 80.}
+  \label{tab:summary}
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Run & Compile (of 80) & BEq+ (of 80) & GTED mean & GTED $>0.9$ \\
+    \midrule
+    Qwen3-235B, zero-shot      & 20 & 7  & 0.586 & 1  \\
+    Qwen3-235B, refine         & 79 & 14 & 0.470 & 15 \\
+    DeepSeek-V3.2, zero-shot   & 45 & 15 & 0.565 & 10 \\
+    DeepSeek-V3.2, refine      & 78 & 16 & 0.485 & 16 \\
+    GLM-5, zero-shot           & 43 & 15 & 0.572 & 14 \\
+    GLM-5, refine              & 80 & 16 & 0.480 & 16 \\
+    Sonnet 4.6, zero-shot      & 70 & 16 & 0.507 & 16 \\
+    Sonnet 4.6, refine         & 80 & 15 & 0.469 & 16 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Overall.}
+Table~\ref{tab:summary} gives the main results.
+Zero-shot compile rates vary widely, from 20 of 80 for Qwen to 70 of 80 for Sonnet 4.6.
+Refinement brings every model to 78--80 compiling outputs.
+It does not translate into more correct formalizations, however.
+For DeepSeek, GLM-5 and Sonnet 4.6 the BEq+ count changes by at most one (15$\to$16, 15$\to$16, 16$\to$15), and the three stronger models and Qwen after refinement all land at 14--16.
+Only Qwen improves substantially (7$\to$14), and Qwen was the model whose zero-shot output compiled least often, so many of its correct formalizations were lost to compile errors.
+Mean GTED \emph{decreases} under refinement for every model (for example 0.586$\to$0.470 for Qwen).
+The extra problems that refinement turns into compiling outputs are probably the harder ones, which are mostly geometry and combinatorics, so they lower the average, and the context documents did not produce semantically better formalizations.
+The number of outputs with GTED above 0.9 rises mostly where more outputs compile (Qwen 1$\to$15).
+The BEq+ counts, 14--16 of 80 (18--20\%), are of the same order as the fraction reported by IndiMathBench for its best models (for example 54 of 312, 17\%, for Claude Opus 4), though, as the subset is not a random sample, this is not a direct comparison.
+The GTED means of the three open models differ by about 0.02 within a strategy, which is too small to rank them; we do not claim a ranking from them.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/beq_by_group.png}
+  \caption{BEq+ successes by problem category (20 problems each) for every model and strategy. Hatched bars are zero-shot, solid bars are refinement.}
+  \label{fig:group}
+\end{figure}
+
+\paragraph{By category.}
+Figure~\ref{fig:group} shows that BEq+ successes are concentrated in Algebra (8--11 per run) and Number Theory (2--7).
+Geometry has \emph{zero} BEq+ successes for all eight runs, and Set Theory \& Combinatorics has at most one.
+This is consistent with the IndiMathBench paper, in which geometry was the hardest category (only 12 of the 108 problems passed by at least one of its three best models were geometry problems, although geometry is 98 of the 312).
+We analyzed these two categories by hand (Section~\ref{sec:cases}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/beq_upset_refine.png}
+  \caption{UpSet chart of the BEq+ successes of the four refinement runs. Each bar counts problems solved by exactly the runs marked below it; 23 of 80 problems are solved by at least one run.}
+  \label{fig:upset}
+\end{figure}
+
+\paragraph{Overlap between models.}
+Figure~\ref{fig:upset} shows that the overlap is large.
+Of the 23 problems solved by at least one refinement run, 8 are solved by all four and 11 by at least three.
+Only 6 are solved by exactly one model.
+The easy problems are therefore solved by almost every model, and the models' successes lie mostly within the same small set of problems.
+Different models do not complement each other much; the union of four models (23) is only seven problems larger than the best single model (16).
+
+\subsection{Case study: Geometry and Set Theory}
+\label{sec:cases}
+
+We compared each reference with the final output of the three open-model refinement runs on the 20 Geometry and 20 Set Theory problems (BEq+ succeeded on 0 of 60 Geometry outputs and 2 of 60 Set Theory outputs; we did not hand-check the Sonnet 4.6 outputs).
+We label each problem as a reference defect (R), a model error (M), a BEq+ limitation (L: the model's statement looks faithful but proving equivalence needs more than the tactic battery), or a small difference (S: a hypothesis added or dropped).
+These labels are our reading of the Lean code, and ``faithful'' means that, not a proved equivalence; the full table is in \texttt{docs/eval80\_failure\_analysis.md}.
+
+\paragraph{BEq+ limitations.}
+Most failures are different but faithful encodings.
+In \texttt{inmo\_2003\_5}, the reference states a triangle by side lengths and a Heron-area function, whereas DeepSeek states it by vertex points with \texttt{AffineIndependent} and computes lengths by \texttt{dist}.
+This is faithful, but BEq+ would have to construct a triangle with given side lengths to bridge them.
+Other recurring differences are \texttt{Sphere} versus \texttt{dist = r}, \texttt{circumsphere} versus \texttt{Concyclic}, \texttt{Set.ncard} versus \texttt{Finset.card}, and an abstract two-dimensional space versus \texttt{EuclideanSpace $\mathbb{R}$ (Fin 2)}.
+In \texttt{rmo\_2002\_4}, DeepSeek differs from the reference only by writing \texttt{$\cap = \emptyset$} instead of \texttt{Disjoint}.
+In \texttt{inmo\_2000\_6}, all three models define the helper function with the same name \texttt{f} as the reference, but our collision rename makes the two functions different constants, and BEq+ fails although GTED is 1.0.
+Most Set Theory problems are counting statements written in different ways (digits by arithmetic or by \texttt{Nat.digits}, ordered pairs versus subsets); these are equal only by a computation or a bijection.
+BEq+ also fails to match some long geometry references with themselves: for \texttt{rmo\_2015.2\_5}, \texttt{exact?} reaches the heartbeat limit and \texttt{apply} cannot instantiate variables that occur only in hypotheses.
+
+\paragraph{Genuine model errors.}
+Models also make real errors, most commonly through Lean traps rather than through misunderstanding the mathematics.
+Qwen's \texttt{inmo\_2020\_6} tests \texttt{j + 1 < 5} in \texttt{Fin 5}, where $5 = 0$, so every ``stromino'' is empty and the theorem is provable trivially (checked in Lean).
+Qwen's \texttt{inmo\_2003\_6} quantifies over an arbitrary colour type instead of three colours; with colour type \texttt{Ticket} and \texttt{c := id} the hypotheses hold and the conclusion fails (checked in Lean).
+Several outputs omit non-degeneracy conditions: for \texttt{rmo\_2015.2\_5}, Qwen and DeepSeek admit $C=D=E=A$.
+For \texttt{rmo\_2013.1\_5}, Qwen places $D,E$ on the line $BC$ rather than the segment; a counterexample with $A=(0,0)$, $B=(1,0)$, $C=(0,1)$, $D=(-0.5,1.5)$, $E=(2,-1)$ gives $\angle DAE=135^\circ$ (numerical check).
+Qwen also wrote \texttt{sorry} inside statements (\texttt{inmo\_2018\_3}, \texttt{inmo\_2018\_2}), which still compiles; we found the same for GLM-5 on \texttt{inmo\_2005\_4}.
+In our reading, GLM-5 made the fewest such errors and Qwen the most.
+
+\subsection{Issues in IndiMathBench}
+
+Some of the \emph{reference} formalizations are themselves wrong, even though they compile and were human-verified.
+We verified the following in Lean 4.22 (proofs are in the appendix of \texttt{docs/eval80\_failure\_analysis.md}):
+\begin{itemize}
+  \item \texttt{inmo\_2008\_4}: the reference parses as $(\text{distinct}\wedge \text{angle}_1)\vee\text{angle}_2\vee\text{angle}_3$, because $\wedge$ binds tighter than $\vee$. It is trivially true with $p_1=p_2=p_3=(0,0)$.
+  \item \texttt{rmo\_2014.4\_5}: three hypotheses state \texttt{s.points = ![A,B,C]}, \texttt{![A,B,D]} and \texttt{![A,C,D]} for the same \texttt{s}, forcing $B=C$ and contradicting \texttt{AffineIndependent}; the hypotheses are inconsistent and the theorem is vacuous.
+  \item \texttt{inmo\_2000\_4} and \texttt{inmo\_2004\_1}: the convexity hypothesis \texttt{interior (affineSegment p r) $\cap$ interior (affineSegment q s) $\neq \emptyset$} contradicts \texttt{$\neg$Collinear}, because a segment has empty interior in dimension at least two, so both theorems are vacuous. We proved this for \texttt{P := V}, not for a general affine space.
+  \item \texttt{inmo\_2004\_6}: the theorem asserts that for \emph{every} $N$ the number of solutions below $N$ is odd, which is false at $N=0$.
+\end{itemize}
+We also found reference problems that we believe are wrong by numeric counterexample or inspection but did not verify in Lean (\texttt{inmo\_2013\_1}, \texttt{rmo\_2010\_5}, \texttt{inmo\_2014\_1}).
+These defects matter for evaluation: a faithful model output cannot be BEq+-equivalent to a vacuous or false reference, and a match with a defective reference is not evidence of a correct formalization.
+Five Lean-verified defects among the 40 problems we inspected is a substantial rate, although we did not audit the remaining problems.
+
+\section{Conclusion and Future Work}
+
+We reproduced the IndiMathBench evaluation harness and compared zero-shot and refinement prompting for four LLMs on an 80-problem subset.
+Our main findings are:
+(1) refinement with compiler feedback and Mathlib documentation makes almost every output compile (78--80 of 80) but does not increase the number of faithful formalizations for the three stronger models, so compile rate is a poor proxy for faithfulness;
+(2) the four models solve nearly the same problems under BEq+ (14--16 of 80, union 23), and geometry and combinatorics are almost never solved;
+(3) in those categories most BEq+ failures are limits of the metric on faithful but differently encoded statements, while the remainder are model errors, often Lean traps; and
+(4) a number of benchmark references are vacuous or false, which we verified in Lean.
+Our results have limits: the subset is small, balanced by category rather than random, and favours answer-free problems; BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence; GTED means are over compiled outputs only; we hand-analyzed only three of the four models; and each configuration was run once.
+
+Future work includes running the full 312-problem set, measuring how often each BEq+ direction succeeds (to separate stronger from weaker formalizations), strengthening the equivalence check for geometry and counting statements, auditing the whole benchmark for vacuous references, and ablating our prompt changes to compare zero-shot compile rates with the original paper.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

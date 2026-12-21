@@ -1,7 +1,7 @@
 import pytest
 
 pytest.importorskip("numpy")
-from autoformal.eval.analyze import Run, correlations, describe, ranks, summary_table, venn_regions  # noqa: E402
+from autoformal.eval.analyze import Run, correlations, describe, intersections, ranks, summary_table, venn_regions  # noqa: E402
 
 
 def test_ranks_average_ties():
@@ -45,3 +45,12 @@ def test_summary_table(tmp_path):
     a = _run("A", tmp_path, {"p1": True, "p2": False, "p3": False})
     row = summary_table([a], ["p1", "p2", "p3", "p4"])[0]  # p4 was never run: not compiled, no GTED
     assert row["BEq+ (4)"] == 1 and row["Compile (4)"] == 3 and row["GTED mean (over compiled)"] == 0.5 and row["GTED > 0.9"] == 0
+
+
+def test_intersections_exact_combinations(tmp_path):
+    a = _run("A", tmp_path, {"p1": True, "p2": True, "p3": False, "p4": True})
+    b = _run("B", tmp_path, {"p1": True, "p2": False, "p3": True, "p4": False})
+    c = _run("C", tmp_path, {"p1": True, "p2": False, "p3": False, "p4": False})
+    rows = {r["runs"]: r for r in intersections([a, b, c], ["p1", "p2", "p3", "p4", "p5"])}  # p5: nobody
+    assert rows["A + B + C"]["ids"] == "p1" and rows["A"]["ids"] == "p2 p4" and rows["B"]["ids"] == "p3"
+    assert sum(r["n"] for r in rows.values()) == 4 and "A + C" not in rows  # empty combinations are left out

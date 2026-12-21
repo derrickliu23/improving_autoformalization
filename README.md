@@ -125,6 +125,10 @@ with refinement and `docs/context`, then BEq+/GTED, then `python -m autoformal.e
 `results/analysis_eval80/`). It resumes where it stopped if you run it again. Z.ai's GLM 5.4 is not enabled on the
 Bedrock account used here; `zai.glm-5` is.
 
+To try a reference or a model's output yourself in the evaluation's Lean 4.22 + Mathlib build, run
+`scripts/lean.sh path/to/file.lean`; `scripts/lean.sh --project` prints the Lake project folder to open in VS Code
+(files outside that folder are compiled by the editor's default Lean, not this one).
+
 To browse the references, `python -m autoformal.benchmarks.export indimathbench --out data/indimathbench_references`
 writes one `<problem id>.lean` per problem (all 312), each starting with a comment holding the id,
 category and natural-language statement, then the reference file as loaded (the original, except `inmo_2011_4`, whose `def ... : Prop`
