@@ -1,0 +1,12 @@
+runs,n_runs,n,ids
+Qwen refine + DeepSeek refine + GLM-5 refine + Sonnet 4.6 refine,4,9,inmo_2001_2 inmo_2001_3 inmo_2009_6 rmo_2009_2 rmo_2012.1_3 rmo_2012.2_3 rmo_2012.3_2 rmo_2014.2_2 rmo_2016.1_2
+DeepSeek refine + GLM-5 refine + Sonnet 4.6 refine,3,4,inmo_2019_4 inmo_2019_6 rmo_2012.2_6 rmo_2013.5_5
+GLM-5 refine,1,2,rmo_2005_7 rmo_2011_2
+Sonnet 4.6 refine,1,2,inmo_2000_5 rmo_2015.3_2
+DeepSeek refine,1,1,rmo_2013.1_6
+Qwen refine,1,1,rmo_2003_4
+DeepSeek refine + Sonnet 4.6 refine,2,1,rmo_2002_4
+Qwen refine + DeepSeek refine,2,1,rmo_2015.5_8
+Qwen refine + Sonnet 4.6 refine,2,1,rmo_2014.3_3
+Qwen refine + DeepSeek refine + GLM-5 refine,3,1,rmo_2005_3
+Qwen refine + DeepSeek refine + Sonnet 4.6 refine,3,1,inmo_2000_3
