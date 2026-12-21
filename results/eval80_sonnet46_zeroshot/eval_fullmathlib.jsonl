@@ -1,0 +1,70 @@
+{"problem_id": "inmo_2000_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 164.8, "gted": 1.0}
+{"problem_id": "inmo_2003_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 16.9, "gted": 0.22058823529411764}
+{"problem_id": "rmo_2016.3_3", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 9.0, "gted": 0.22352941176470587}
+{"problem_id": "rmo_2011_2", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 1.1, "gted": 0.9393939393939394}
+{"problem_id": "inmo_2001_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 107.7, "gted": 0.7205882352941176}
+{"problem_id": "rmo_2015.5_8", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 7.1, "gted": 1.0}
+{"problem_id": "inmo_2018_2", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 15.4, "gted": 0.2549019607843137}
+{"problem_id": "rmo_2005_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.2, "gted": 1.0}
+{"problem_id": "inmo_2001_2", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 41.0, "gted": 0.022727272727272707}
+{"problem_id": "inmo_2006_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 10.7, "gted": 0.45945945945945943}
+{"problem_id": "rmo_2014.2_2", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 15.2, "gted": 0.746031746031746}
+{"problem_id": "inmo_2008_4", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 26.3, "gted": 0.020725388601036232}
+{"problem_id": "rmo_2012.3_2", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.2, "gted": 1.0}
+{"problem_id": "rmo_2002_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 88.0, "gted": 0.9420289855072463}
+{"problem_id": "inmo_2011_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 141.0, "gted": 0.6574074074074074}
+{"problem_id": "rmo_2013.2_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 29.3, "gted": 0.6031746031746033}
+{"problem_id": "rmo_2002_3", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 47.5, "gted": 0.6833333333333333}
+{"problem_id": "rmo_2001_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 4.5, "gted": 0.736842105263158}
+{"problem_id": "inmo_2009_6", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.2, "gted": 1.0}
+{"problem_id": "rmo_2014.4_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 76.7, "gted": -0.017123287671232834}
+{"problem_id": "inmo_2001_4", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": null, "beq_error": "MemoryError: Memory usage is too high. We attempted to restart the Lean server 5 times without success.", "beq_seconds": 81.6, "gted": 0.23958333333333337}
+{"problem_id": "inmo_2000_5", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 116.2, "gted": 1.0}
+{"problem_id": "rmo_2013.1_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 126.7, "gted": -0.3111111111111111}
+{"problem_id": "rmo_2001_7", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 3.9, "gted": 0.8148148148148149}
+{"problem_id": "rmo_2016.1_6", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 6.6, "gted": 0.24137931034482762}
+{"problem_id": "rmo_2015.3_2", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.8, "gted": 0.29268292682926833}
+{"problem_id": "rmo_2003_2", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 2.2, "gted": 0.7391304347826086}
+{"problem_id": "rmo_2013.2_6", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 0.0, "gted": 0.1428571428571429}
+{"problem_id": "inmo_2008_6", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 4.3, "gted": 0.6153846153846154}
+{"problem_id": "rmo_2014.2_4", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 4.0, "gted": 0.30434782608695654}
+{"problem_id": "inmo_2004_6", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 2.8, "gted": 0.012345679012345734}
+{"problem_id": "rmo_2016.1_2", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.3, "gted": 1.0}
+{"problem_id": "inmo_2011_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 36.5, "gted": -0.1910112359550562}
+{"problem_id": "inmo_2008_3", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 4.1, "gted": 0.4444444444444444}
+{"problem_id": "inmo_2020_6", "category": "Set Theory & Combinatorics", "header": "original", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 3.9, "gted": 0.37735849056603776}
+{"problem_id": "rmo_2015.2_2", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 21.4, "gted": 0.9558823529411765}
+{"problem_id": "rmo_2014.5_6", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 123.9, "gted": -0.05624999999999991}
+{"problem_id": "inmo_2024_3", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 4.6, "gted": 1.0}
+{"problem_id": "inmo_2000_6", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 16.7, "gted": 0.6923076923076923}
+{"problem_id": "inmo_2005_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 41.6, "gted": 0.2222222222222222}
+{"problem_id": "inmo_2000_4", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 66.1, "gted": -0.06493506493506485}
+{"problem_id": "rmo_2014.3_3", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 18.6, "gted": 1.0}
+{"problem_id": "rmo_2005_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 18.9, "gted": 0.16000000000000003}
+{"problem_id": "rmo_2012.1_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.4, "gted": 1.0}
+{"problem_id": "inmo_2019_4", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 2.0, "gted": 0.7090909090909091}
+{"problem_id": "inmo_2005_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 0.1, "gted": 0.05555555555555558}
+{"problem_id": "inmo_2019_6", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.3, "gted": 1.0}
+{"problem_id": "inmo_2021_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 65.8, "gted": 0.032786885245901676}
+{"problem_id": "rmo_2009_2", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 5.9, "gted": 0.6470588235294117}
+{"problem_id": "rmo_2013.3_1", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 0.5, "gted": 0.12}
+{"problem_id": "rmo_2007_6", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 22.6, "gted": 0.859375}
+{"problem_id": "rmo_2004_3", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 3.7, "gted": 0.7076923076923076}
+{"problem_id": "inmo_2024_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 1.8, "gted": 0.11764705882352944}
+{"problem_id": "rmo_2012.2_6", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.3, "gted": 1.0}
+{"problem_id": "rmo_2016.1_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 32.4, "gted": 0.00917431192660545}
+{"problem_id": "inmo_2010_6", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 4.0, "gted": 0.9038461538461539}
+{"problem_id": "rmo_2009_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 2.5, "gted": 0.016129032258064502}
+{"problem_id": "inmo_2020_4", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 0.1, "gted": 0.3563218390804598}
+{"problem_id": "inmo_2012_2", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 32.0, "gted": 0.7350427350427351}
+{"problem_id": "rmo_2013.1_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 4.7, "gted": 0.4736842105263158}
+{"problem_id": "inmo_2009_1", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 58.7, "gted": 0.6106194690265487}
+{"problem_id": "rmo_2013.5_5", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 1.1, "gted": 0.7058823529411764}
+{"problem_id": "rmo_2015.5_2", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 0.5, "gted": 0.47540983606557374}
+{"problem_id": "inmo_2013_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 22.1, "gted": 0.3733333333333333}
+{"problem_id": "inmo_2014_2", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 1.3, "gted": 0.45833333333333337}
+{"problem_id": "rmo_2003_4", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 0.2, "gted": 0.1785714285714286}
+{"problem_id": "rmo_2012.2_3", "category": "Algebra", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": true, "beq_seconds": 0.6, "gted": 1.0}
+{"problem_id": "inmo_2023_5", "category": "Geometry", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 9.8, "gted": 0.5686274509803921}
+{"problem_id": "rmo_2013.1_6", "category": "Number Theory", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 8.0, "gted": 0.28888888888888886}
+{"problem_id": "inmo_2003_6", "category": "Set Theory & Combinatorics", "header": "full_mathlib", "n_ref_theorems": 1, "n_pred_theorems": 1, "beq_plus": false, "beq_seconds": 2.4, "gted": 0.2535211267605634}
