@@ -1,0 +1,5 @@
+model,n_zeroshot_compiled,mean_zeroshot_all,n_refine_compiled,mean_refine_all,n_matched,mean_zeroshot_matched,mean_refine_matched,mean_diff_matched,diff_ci95_low,diff_ci95_high,refine_higher,equal,zeroshot_higher
+Qwen,20,0.5856,79,0.4695,19,0.5786,0.6938,0.1152,0.0137,0.2027,13,3,3
+DeepSeek,45,0.5651,78,0.485,45,0.5651,0.6119,0.0467,-0.0005,0.0946,22,8,15
+GLM-5,43,0.5718,80,0.4796,43,0.5718,0.5943,0.0225,-0.0392,0.0869,16,16,11
+Sonnet 4.6,70,0.5068,80,0.4686,70,0.5068,0.5047,-0.0021,-0.0502,0.0496,20,26,24
