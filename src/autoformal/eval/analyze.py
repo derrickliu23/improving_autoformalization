@@ -1,23 +1,25 @@
 """Tables and plots for scored runs (`results/<run>/results.jsonl` + `eval.jsonl`).
 
-    python -m autoformal.eval.analyze                       # the four eval80 runs, writes results/analysis_eval80/
+    python -m autoformal.eval.analyze                       # the eval80 runs, writes results/analysis_eval80/
     python -m autoformal.eval.analyze --out DIR --problem-set configs/indimathbench_eval80.json
 
 Needs matplotlib (`pip install -e ".[analysis]"`). It reads what `autoformal.run` and `autoformal.eval.run_eval`
 wrote and calls no model or Lean.
 
-Problem groups: the four categories (without the problems that were given their solution), the problems
-given their solution ("with solution"), and all problems. GTED is only defined for problems that compiled, so
+Problem groups: the four categories and all problems. (The 9 problems that were given their solution are
+counted in their category, not reported separately.) GTED is only defined for problems that compiled, so
 GTED statistics are over compiled problems; BEq+ counts are out of every problem in the group.
 
 Outputs (in --out):
   beq_by_group.png, gted_by_group.png   the main plots, per run and problem group
-  beq_venn_refine.png                   BEq+ successes shared by the three refinement runs
+  beq_upset_refine.png                  BEq+ successes of the refinement runs: which runs solved exactly which problems (UpSet-style)
+  beq_venn_refine.png                   the same as a Venn diagram (only drawn for exactly three refinement runs)
   summary.csv                           one row per run: BEq+, mean GTED, GTED > 0.9 count, compile count (like the paper's Table 2)
   gted_stats.csv                        GTED count/mean/std/quartiles per run x group, and over all compiled problems
   beq_counts.csv                        BEq+ true / compiled / group size per run x group
   correlation.csv                       GTED Pearson and Spearman correlation between two models under the same setting
-  beq_venn_refine.csv                   the seven Venn regions with their problem ids
+  beq_upset_refine.csv                  each combination of runs with its problem count and ids
+  beq_venn_refine.csv                   the seven Venn regions with their problem ids (three refinement runs only)
   gted_scatter_<pair>.png               only with --scatter
 """
 
@@ -41,11 +43,13 @@ DEFAULT_RUNS = {
     "DeepSeek refine": "eval80_deepseek_refine",
     "GLM-5 zero-shot": "eval80_glm_zeroshot",
     "GLM-5 refine": "eval80_glm_refine",
+    "Sonnet 4.6 zero-shot": "eval80_sonnet46_zeroshot",
+    "Sonnet 4.6 refine": "eval80_sonnet46_refine",
 }
 
 # Validated default palette, slots 1 and 2 (adjacent pair): the model is the hue, the setting is the fill.
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"  # slots 1-3; model = hue
-MODEL_COLOR = {"Qwen": BLUE, "DeepSeek": ORANGE, "GLM": AQUA}
+BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"  # slots 1-4; model = hue
+MODEL_COLOR = {"Qwen": BLUE, "DeepSeek": ORANGE, "GLM": AQUA, "Sonnet": YELLOW}
 GREEN = "#008a17"
 INK, MUTED, GRID, GREY = "#191919", "#666666", "#e3e3e3", "#9c9c9c"
 
@@ -74,13 +78,10 @@ class Run:
 
 
 def load_groups(problem_set: Path) -> tuple[dict[str, list[str]], dict[str, str]]:
-    """Group name -> problem ids, and id -> category. Groups: 4 categories, with solution, all."""
+    """Group name -> problem ids, and id -> category. Groups: 4 categories, all."""
     spec = json.loads(problem_set.read_text())["problems"]
     category = {p["id"]: context_category(p["category"]) for p in spec}
-    with_solution = [p["id"] for p in spec if p.get("with_solution")]
-    groups = {c: [p["id"] for p in spec if category[p["id"]] == c and not p.get("with_solution")] for c in CATEGORIES}
-    if with_solution:
-        groups["With solution"] = with_solution
+    groups = {c: [p["id"] for p in spec if category[p["id"]] == c] for c in CATEGORIES}
     groups["All"] = [p["id"] for p in spec]
     return groups, category
 
@@ -187,6 +188,19 @@ def venn_regions(runs: list[Run], ids: list[str]) -> list[dict]:
     return rows
 
 
+def intersections(runs: list[Run], ids: list[str]) -> list[dict]:
+    """Every combination of runs that has problems only they solved (BEq+), largest first."""
+    sets = [{i for i in ids if r.beq(i)} for r in runs]
+    groups: dict[tuple[int, ...], list[str]] = {}
+    for i in ids:
+        members = tuple(k for k in range(len(runs)) if i in sets[k])
+        if members:
+            groups.setdefault(members, []).append(i)
+    rows = [{"runs": " + ".join(runs[k].label for k in m), "n_runs": len(m), "n": len(v), "ids": " ".join(sorted(v))}
+            for m, v in groups.items()]
+    return sorted(rows, key=lambda r: (-r["n"], r["n_runs"], r["runs"]))
+
+
 # --- output --------------------------------------------------------------------------------------
 
 def write_table(rows: list[dict], path: Path) -> None:
@@ -251,7 +265,7 @@ def plot_gted_by_group(runs, groups, path):
     from matplotlib.patches import Patch
 
     names = list(groups)
-    fig, ax = plt.subplots(figsize=(13, 5.0), facecolor="white")
+    fig, ax = plt.subplots(figsize=(13, 5.8), facecolor="white")
     _style(ax)
     width = min(0.2, 0.8 / len(runs))
     rng = np.random.default_rng(0)
@@ -281,7 +295,7 @@ def plot_gted_by_group(runs, groups, path):
     ax.set_title("GTED by problem group (small numbers: compiled problems per box)", loc="left", color=INK, fontsize=12)
     ax.legend(handles=[Patch(facecolor=_run_look(r.label)["color"], alpha=_run_look(r.label)["alpha"],
                              hatch=_run_look(r.label)["hatch"], edgecolor=GREY, label=r.label) for r in runs],
-              frameon=False, fontsize=9, loc="lower left", ncol=len(runs))
+              frameon=False, fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=(len(runs) + 1) // 2)
     fig.tight_layout()
     fig.savefig(path, dpi=160)
     plt.close(fig)
@@ -349,13 +363,64 @@ def plot_venn(runs: list[Run], ids: list[str], path: Path):
     plt.close(fig)
 
 
+def plot_upset(runs: list[Run], ids: list[str], path: Path):
+    """UpSet-style chart: a column per combination of runs (bar = problems only those runs solved with BEq+,
+    dots = the runs in the combination), and a bar per run for its total."""
+    import matplotlib.pyplot as plt
+
+    rows = intersections(runs, ids)
+    k, n = len(runs), len(rows)
+    by_label = {r.label: i for i, r in enumerate(runs)}
+    members = [[by_label[l] for l in row["runs"].split(" + ")] for row in rows]
+    totals = [sum(r.beq(i) for i in ids) for r in runs]
+    fig = plt.figure(figsize=(max(7.0, 0.62 * n + 4.6), 0.55 * k + 4.2), facecolor="white")
+    gs = fig.add_gridspec(2, 3, width_ratios=[1.0, 1.9, max(n, 1) * 0.62], height_ratios=[3.2, 0.55 * k],
+                          hspace=0.04, wspace=0.03)
+    ax_bar = fig.add_subplot(gs[0, 2])
+    ax_mat = fig.add_subplot(gs[1, 2], sharex=ax_bar)
+    ax_names = fig.add_subplot(gs[1, 1], sharey=ax_mat)
+    ax_tot = fig.add_subplot(gs[1, 0], sharey=ax_mat)
+
+    colors = [_run_look(r.label)["color"] for r in runs]
+    ax_bar.bar(range(n), [r["n"] for r in rows], color=MUTED, width=0.62)
+    for x, r in enumerate(rows):
+        ax_bar.text(x, r["n"] + 0.15, str(r["n"]), ha="center", va="bottom", fontsize=9, color=INK)
+    _style(ax_bar)
+    ax_bar.set_ylim(0, max([r["n"] for r in rows] + [1]) * 1.15)
+    ax_bar.tick_params(axis="x", bottom=False, labelbottom=False)
+    ax_bar.set_ylabel("problems solved by exactly\nthese runs (BEq+)", color=INK, fontsize=9)
+    ax_bar.set_title(f"BEq+ successes of the refinement runs ({len(ids)} problems; {sum(r['n'] for r in rows)} solved by at least one)",
+                     loc="left", color=INK, fontsize=11)
+
+    for x, m in enumerate(members):
+        ax_mat.scatter([x] * k, range(k), s=70, color=GRID, zorder=2)
+        ax_mat.plot([x, x], [min(m), max(m)], color=MUTED, linewidth=2, zorder=2)
+        ax_mat.scatter([x] * len(m), m, s=95, color=[colors[i] for i in m], edgecolor="white", linewidth=0.8, zorder=3)
+    ax_mat.set_ylim(k - 0.5, -0.5)
+    ax_mat.set_xlim(-0.6, n - 0.4)
+    ax_mat.axis("off")
+
+    ax_names.axis("off")
+    for i, r in enumerate(runs):
+        ax_names.text(0.97, i, r.label, ha="right", va="center", fontsize=9.5, color=INK, transform=ax_names.get_yaxis_transform())
+    ax_tot.barh(range(k), totals, color=colors, height=0.6)
+    for i, t in enumerate(totals):
+        ax_tot.text(t + 0.3, i, str(t), ha="right", va="center", fontsize=9, color=INK)  # the axis runs right to left
+    ax_tot.invert_xaxis()
+    ax_tot.set_xlim(max(totals + [1]) * 1.25, 0)
+    ax_tot.axis("off")
+    ax_tot.text(1.0, -0.04, "BEq+ total", ha="right", va="top", fontsize=8.5, color=MUTED, transform=ax_tot.transAxes)
+    fig.savefig(path, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
 # --- main ----------------------------------------------------------------------------------------
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results-dir", type=Path, default=Path("results"))
     ap.add_argument("--run", action="append", metavar="LABEL=DIR",
-                    help="a scored run (DIR under --results-dir); repeat. Default: the eval80 runs (Qwen, DeepSeek, GLM-5; those scored)")
+                    help="a scored run (DIR under --results-dir); repeat. Default: the eval80 runs (Qwen, DeepSeek, GLM-5, Sonnet 4.6; those scored)")
     ap.add_argument("--problem-set", type=Path, default=Path("configs/indimathbench_eval80.json"))
     ap.add_argument("--pair", nargs=2, action="append", metavar=("A", "B"),
                     help="two run labels to compare; repeat. Default: every two models under the same setting")
@@ -391,7 +456,12 @@ def main() -> None:
     plot_beq_by_group(runs, groups, args.out / "beq_by_group.png")
     plot_gted_by_group(runs, groups, args.out / "gted_by_group.png")
     refine = [r for r in runs if r.label.endswith("refine")]
-    if len(refine) == 3:
+    if len(refine) >= 2:
+        write_table(intersections(refine, all_ids), args.out / "beq_upset_refine.csv")
+        plot_upset(refine, all_ids, args.out / "beq_upset_refine.png")
+    if len(refine) != 3:
+        print(f"no Venn diagram: it is drawn for exactly three refinement runs, found {len(refine)}")
+    else:
         write_table(venn_regions(refine, all_ids), args.out / "beq_venn_refine.csv")
         plot_venn(refine, all_ids, args.out / "beq_venn_refine.png")
     print(f"wrote tables and plots to {args.out}")

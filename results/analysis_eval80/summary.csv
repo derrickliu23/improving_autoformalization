@@ -5,3 +5,5 @@ DeepSeek zero-shot,15,0.565,10,45
 DeepSeek refine,16,0.485,16,78
 GLM-5 zero-shot,15,0.572,14,43
 GLM-5 refine,16,0.48,16,80
+Sonnet 4.6 zero-shot,16,0.507,16,70
+Sonnet 4.6 refine,15,0.469,16,80
