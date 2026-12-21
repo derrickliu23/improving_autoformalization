@@ -59,6 +59,17 @@
 \usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
 \usepackage{xcolor}         % colors
+\usepackage{listings}       % Lean listings
+\lstdefinestyle{lean}{
+  basicstyle=\ttfamily\scriptsize, breaklines=true, columns=flexible, keepspaces=true,
+  frame=single, framerule=0.3pt, rulecolor=\color{black!30}, backgroundcolor=\color{black!3},
+  xleftmargin=2pt, xrightmargin=2pt, aboveskip=4pt, belowskip=4pt,
+  commentstyle=\itshape\color{black!60}, morecomment=[l]{--},
+  literate={¬}{{$\neg$}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1 {₁}{{$_1$}}1 {₂}{{$_2$}}1 {₃}{{$_3$}}1
+    {ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1 {ℤ}{{$\mathbb{Z}$}}1 {←}{{$\leftarrow$}}1 {→}{{$\to$}}1
+    {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∅}{{$\emptyset$}}1 {∈}{{$\in$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+    {∩}{{$\cap$}}1 {≠}{{$\neq$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1,
+}
 \usepackage{graphicx}      % figures
 \usepackage{amsmath}
 
@@ -67,8 +78,12 @@
 
 \author{
   Steven Tan \\
+  Johns Hopkins University\\
+  Baltimore, MD 21218 \\
   \And
   Derrick Liu \\
+  Johns Hopkins University\\
+  Baltimore, MD 21218 \\
 }
 
 \begin{document}
@@ -93,9 +108,9 @@ We release our reproduction of the IndiMathBench evaluation harness.
 
 \section{Introduction}
 
-Autoformalization is the task of translating mathematics written in natural language into a formal language that a proof
+Autoformalization is the task of translating mathematics written in natural language into a formal language that a proof 
 assistant can check, such as Lean 4~\citep{moura2021lean4} with its library Mathlib~\citep{mathlib2020}.
-It is a prerequisite for using formal verification at scale: a theorem prover can only certify a model-generated proof if the
+It is a prerequisite for for formal verification; a theorem prover can only verify a model-generated proof if the
 statement it proves is the statement a human meant.
 LLMs now produce Lean code that is often syntactically valid~\citep{wu2022autoformalization}, but a formalization that compiles is not necessarily
 faithful.
@@ -104,7 +119,7 @@ statement, or through proving the wrong statement.
 Compilation is therefore an insufficient measure, and recent work on autoformalization has turned to metrics that test whether a
 formal statement is equivalent to a trusted reference~\citep{liu2025beq,poiroux2025beqplus,liu2025gted}.
 
-IndiMathBench~\citep{biyani2025indimathbench} targets the Olympiad regime, in which geometry and combinatorics are poorly covered by prior
+IndiMathBench~\citep{biyani2025indimathbench} targets math olympiad problems, in which geometry and combinatorics are poorly covered by prior
 formal benchmarks.
 It contains 312 Lean 4 theorems, each paired with a natural-language statement from the Indian Regional and National Mathematical Olympiads
 (RMO and INMO) and verified by human annotators.
@@ -112,18 +127,18 @@ The authors evaluate eight models and report that the best BEq score is 54 of 31
 They also report that compiler feedback with retrieved Mathlib documentation increases the Lean compile rate of every model they test.
 They did not release their evaluation code.
 
-In this report we reproduce that evaluation and ask two questions.
-First, does iterative refinement with compiler feedback and documentation improve \emph{faithfulness}, or only compile rate?
-Second, where do the models fail, and how much of the failure is due to the models, the metric, or the benchmark?
+In this report we reproduce that evaluation, and focus on two questions. The first question is whether or not iterative refinment with
+compiler feedback and documentation improves faithfulness, or only compile rate. The second question is to analyze where the models fail,
+and how much of the failure is due to a genuine autoformalization error, limitations in the evaluation metric, or issues with the benchmark.
 Our contributions are:
 (i) an open reimplementation of the IndiMathBench generation and evaluation harness (Lean 4.22 with the paper's Mathlib commit, BEq+ and GTED);
 (ii) a comparison of zero-shot and refinement prompting for four models, including an open-weight set not tested in the original paper;
 (iii) a failure analysis of the Geometry and Set Theory \& Combinatorics problems; and
 (iv) a list of reference formalizations in IndiMathBench that we verified in Lean to be vacuous or false.
 
-\section{Related Work}
+\section{Related Works}
 
-\paragraph{Formal benchmarks.}
+\subsection{Formal benchmarks}
 MiniF2F~\citep{zheng2022minif2f} collects 488 olympiad and undergraduate problems formalized in several proof assistants, and ProofNet~\citep{azerbayev2023proofnet} does the same for
 undergraduate mathematics, with paired informal and Lean statements.
 PutnamBench~\citep{tsoukalas2024putnambench} formalizes Putnam competition problems.
@@ -131,46 +146,48 @@ PutnamBench~\citep{tsoukalas2024putnambench} formalizes Putnam competition probl
 IndiMathBench~\citep{biyani2025indimathbench} adds 312 problems from the Indian RMO and INMO, with an emphasis on geometry and combinatorics, written in Lean 4.
 Its problems were produced with a pipeline of retrieval-augmented LLM generation, iterative refinement with compiler feedback, and human verification.
 
-\paragraph{Autoformalization with LLMs.}
+\subsection{Autoformalization with LLMs}
 \citet{wu2022autoformalization} showed that few-shot prompted LLMs can translate competition mathematics into formal statements.
 Later work improves generation with dependency retrieval~\citep{liu2025beq} and compiler feedback.
-We follow the IndiMathBench recipe: zero-shot generation, and refinement using the compiler's error messages with category-specific Mathlib documentation as context.
+We follow the IndiMathBench approach: zero-shot generation, and refinement using the compiler's error messages with category-specific Mathlib documentation as context.
 
-\paragraph{Evaluating statement faithfulness.}
-Compilation does not test meaning.
+\subsection{Evaluating statement faithfulness}
+Evaluating the faithfulness of a formalization is difficult, with many results still relying on human experts to manually evaluate faithfulness. As a result, finding
+automated evaluation metrics for faithfulness has been an active area of research.
 BEq~\citep{liu2025beq} treats two formal statements as equivalent if each can be proved from the other, using an LLM to guide the proof search.
 BEq+~\citep{poiroux2025beqplus} replaces the LLM with a fixed, deterministic tactic battery, which is sound but incomplete.
 GTED~\citep{liu2025gted} computes a generalized tree edit distance between the operator trees of two statements, giving a graded similarity score instead of a binary one.
-IndiMathBench reports BEq and GTED.
+The IndiMathBench paper evaluates its formalizations with BEq and GTED.
 
 \section{Methodology}
 
-\paragraph{Reproduced framework.}
-IndiMathBench~\citep{biyani2025indimathbench} generates a formalization for each problem with a retrieval and refinement pipeline.
-(1) For each of four categories (Algebra, Geometry, Number Theory, Set Theory \& Combinatorics), a Claude Sonnet 4 agent with shell access to the Mathlib source writes a static documentation file from a 25\% sample of that category's problems.
-(2) A model formalizes the problem given this documentation; if the output does not compile in Lean, the compiler errors are returned to the model, for up to six rounds.
-Because no code was released, we reimplemented this loop and the evaluation, which we release with this report.
+\subsection{Reproduced framework}
+
+IndiMathBench~\citep{biyani2025indimathbench} generates a Lean formalization for each problem with two components: a static Mathlib documentation file for each problem category (Algebra, Geometry, Number Theory, Set Theory \& Combinatorics), written once by an LLM agent (Section~\ref{sec:docs}), and a generation loop that prompts a model with the problem and the documentation and uses Lean compiler feedback to repair outputs that do not compile.
+Because no code was released, we reimplemented both components and the evaluation, and we release them with this report.
 All models are called through AWS Bedrock; Lean 4.22.0-rc3 with Mathlib commit \texttt{f858fcc} (the paper's version) runs through LeanInteract.
 
-\paragraph{Models and strategies.}
+\subsection{Models and prompting strategies}
+
 We test four models: Qwen3-235B~\citep{qwen3}, DeepSeek-V3.2 with thinking~\citep{deepseekv32}, GLM-5 with thinking~\citep{glm5}, and Claude Sonnet 4.6 (reasoning effort high).
-(We had planned to test GLM 5.4, but it was not enabled for our account, so we used \texttt{zai.glm-5}.)
-Each model is run under two strategies.
-\textbf{Zero-shot}: one generation with the IndiMathBench initial prompt; its reply is taken as the answer, compiled, and scored.
-\textbf{Refinement with context documents}: the same prompt is preceded by the category's Mathlib documentation; if the reply does not compile, it is returned with the compiler errors in the paper's refinement prompt, up to six times.
-In both cases we extract the Lean code block from the reply.
-The documentation files were generated by a Claude Sonnet 5.5 agent per category, with the paper's prompts, from a 25\% sample of each category (seed 0), and every Lean block in them compiles in our Lean version.
-Our Geometry file was revised once: the first version taught a concrete plane \texttt{EuclideanSpace \(\mathbb{R}\) (Fin 2)}, which the models copied (39 of 40 outputs), whereas the references use a generic space \texttt{variable \{V P\}}.
+Each model is run with two prompting strategies, as in IndiMathBench:
+\begin{itemize}
+  \item \textbf{Zero-shot}: the model is prompted with the natural-language statement and asked for a formalization in Lean. The harness extracts the Lean code from its reply, compiles it, and evaluates it against the reference formalization.
+  \item \textbf{Refinement with context documents}: the same prompt, plus the category's documentation. If the extracted code does not compile, it is sent back with the compiler errors in the paper's refinement prompt, for at most six rounds. The final output is then scored as in zero-shot.
+\end{itemize}
 
-\paragraph{Prompt changes.}
-We use the paper's initial prompt with a few wording changes, each made after a mistake that was not mathematical.
-(1) Zero-shot replies lacked \texttt{import Mathlib} (28 of 29 in a test), so the file did not compile, and we added ``start it with \texttt{import Mathlib}''.
-(2) Models wrote proofs rather than \texttt{sorry}, so we ask them to end each theorem with \texttt{:= by sorry} after its complete statement; without ``after its complete statement'' Qwen emitted statement-less \texttt{theorem X := by sorry} for 24 of 80 problems.
-(3) The original ``one theorem per part'' made models split multi-part problems and be compared on a single part, so we ask for one theorem with all parts joined, for example by a conjunction.
-The refinement prompt is unchanged.
-These changes, and the \texttt{import Mathlib} requirement in particular, may raise our zero-shot compile rates relative to the original paper; we did not ablate them.
+\subsection{Context documents}
+\label{sec:docs}
 
-\paragraph{Metrics.}
+For each category, a Claude Sonnet 5.5 agent with shell access to the Mathlib source writes the documentation from a 25\% sample of that category's problems, using the IndiMathBench prompt.
+This prompt shows the agent the sampled problems as examples of what will be formalized, but it does not tell the agent to keep those problems out of its own worked Lean examples.
+We reused this prompt (adapted only to run in Claude Code), and in our first Algebra document the agent formalized the sampled problems in its examples, although it saw only their natural-language statements.
+Such examples would place formalizations of benchmark problems in the context given to the refinement runs.
+We therefore added one instruction forbidding this and regenerated the documents, and the Lean blocks in the final documents compile in Lean 4.22.
+We do not claim the original documents contain such leakage, since we have not seen them, but the paper also evaluates the problems sampled for them and does not say they were excluded, so the possibility of leakage there seems worth checking.
+In our own evaluation, the 80-problem subset below is drawn only from problems that were not sampled for the documents.
+
+\subsection{Metrics}
 \emph{Compile rate} is the fraction of problems whose final output compiles.
 \emph{BEq+}~\citep{poiroux2025beqplus} is the number of problems whose output is proven equivalent to the reference.
 We use BEq+ rather than the BEq~\citep{liu2025beq} reported by IndiMathBench because BEq needs an LLM to guide the proof search and we had no access to it.
@@ -178,10 +195,12 @@ BEq+ replaces this LLM with a deterministic battery of Lean tactics (\texttt{exa
 A \texttt{True} is sound, while \texttt{False} only means that no proof was found.
 \emph{GTED}~\citep{liu2025gted} is a similarity score based on tree edit distance between the two statements (1 for identical trees), and is the same metric IndiMathBench reports; we report its mean over compiled outputs and the count with score above 0.9.
 
-\paragraph{Evaluation subset.}
+\subsection{Evaluation subset}
 Because of budget constraints we run 80 of the 312 problems: 20 per category, drawn with seed 0 from the 307 problems whose reference compiles in our Lean version and that were not used to write the documentation.
-Problems that ask for an answer (``find'', ``determine'', identified by a keyword heuristic) are left out where possible, because the reference then embeds an answer the model cannot know.
-Set Theory \& Combinatorics has only 11 such answer-free problems, so 9 answer-seeking ones fill it and these get the first informal solution in the prompt, as the paper does.
+For problems that seek an answer (``find'', ``determine'', identified by a keyword heuristic), the reference formalization contains the answer and asks for a proof that the stated answer is correct.
+The natural-language statement does not contain that answer, so formalizing such a problem correctly requires the model to first solve it, or to be given the answer.
+We therefore avoid these problems where possible.
+Set Theory \& Combinatorics has only 11 answer-free problems, so 9 answer-seeking ones fill it, and for these the first informal solution is included in the prompt, as in the paper.
 The subset is balanced by category, not a random sample of the benchmark, so our counts are not directly comparable to IndiMathBench's.
 
 \section{Results}
@@ -207,7 +226,7 @@ The subset is balanced by category, not a random sample of the benchmark, so our
   \end{tabular}
 \end{table}
 
-\paragraph{Overall.}
+\subsection{Overall results}
 Table~\ref{tab:summary} gives the main results.
 Zero-shot compile rates vary widely, from 20 of 80 for Qwen to 70 of 80 for Sonnet 4.6.
 Refinement brings every model to 78--80 compiling outputs.
@@ -227,7 +246,7 @@ The GTED means of the three open models differ by about 0.02 within a strategy, 
   \label{fig:group}
 \end{figure}
 
-\paragraph{By category.}
+\subsection{Results by category}
 Figure~\ref{fig:group} shows that BEq+ successes are concentrated in Algebra (8--11 per run) and Number Theory (2--7).
 Geometry has \emph{zero} BEq+ successes for all eight runs, and Set Theory \& Combinatorics has at most one.
 This is consistent with the IndiMathBench paper, in which geometry was the hardest category (only 12 of the 108 problems passed by at least one of its three best models were geometry problems, although geometry is 98 of the 312).
@@ -240,7 +259,7 @@ We analyzed these two categories by hand (Section~\ref{sec:cases}).
   \label{fig:upset}
 \end{figure}
 
-\paragraph{Overlap between models.}
+\subsection{Overlap between models}
 Figure~\ref{fig:upset} shows that the overlap is large.
 Of the 23 problems solved by at least one refinement run, 8 are solved by all four and 11 by at least three.
 Only 6 are solved by exactly one model.
@@ -250,42 +269,86 @@ Different models do not complement each other much; the union of four models (23
 \subsection{Case study: Geometry and Set Theory}
 \label{sec:cases}
 
-We compared each reference with the final output of the three open-model refinement runs on the 20 Geometry and 20 Set Theory problems (BEq+ succeeded on 0 of 60 Geometry outputs and 2 of 60 Set Theory outputs; we did not hand-check the Sonnet 4.6 outputs).
-We label each problem as a reference defect (R), a model error (M), a BEq+ limitation (L: the model's statement looks faithful but proving equivalence needs more than the tactic battery), or a small difference (S: a hypothesis added or dropped).
-These labels are our reading of the Lean code, and ``faithful'' means that, not a proved equivalence; the full table is in \texttt{docs/eval80\_failure\_analysis.md}.
+We used a Claude Sonnet 5.5 agent to read the references and the final outputs of the four refinement runs on the 20 Geometry and 20 Set Theory problems (BEq+ succeeded on 0 of 80 Geometry outputs and 3 of 80 Set Theory outputs).
+For each problem, the agent identified true model errors, reference defects, and BEq+ limitations (statements that look faithful, but BEq+ cannot match), and checked some of its claims in Lean or with numeric counterexamples.
+We then picked a few of its findings and reviewed them manually, and these are the examples below. We have not manually verified every problem, so we do not report a verdict per problem.
 
-\paragraph{BEq+ limitations.}
-Most failures are different but faithful encodings.
-In \texttt{inmo\_2003\_5}, the reference states a triangle by side lengths and a Heron-area function, whereas DeepSeek states it by vertex points with \texttt{AffineIndependent} and computes lengths by \texttt{dist}.
-This is faithful, but BEq+ would have to construct a triangle with given side lengths to bridge them.
+\subsubsection{A BEq+ limitation: \texttt{inmo\_2003\_5}}
+
+\begin{quote}\small
+\emph{Let $ABC$ be a triangle with sides $a,b,c$. Consider a triangle $A_1B_1C_1$ with sides equal to $a+\frac b2,\ b+\frac c2,\ c+\frac a2$. Show that $[A_1B_1C_1]\ge\frac94[ABC]$, where $[XYZ]$ denotes the area of the triangle $XYZ$.}
+\end{quote}
+
+The reference states the triangle by its side lengths and uses a Heron-formula function for the area:
+\lstinputlisting[style=lean]{lean/ref_inmo_2003_5.lean}
+DeepSeek-V3.2's output (after refinement) states the triangles by vertices, constrains the side lengths of $A_1B_1C_1$ with \texttt{dist}, and computes the area with a Heron helper:
+\lstinputlisting[style=lean]{lean/deepseek_inmo_2003_5.lean}
+We read both as faithful to the problem.
+BEq+ returns false because proving the two equivalent needs a step outside its tactic battery: from side lengths \texttt{a b c} satisfying the triangle inequalities one must construct a triangle in an arbitrary space \texttt{P}, and in the other direction extract side lengths and triangle inequalities from \texttt{AffineIndependent}.
+The GTED similarity score was also extremely low, at $-0.03$, illustrating a limitation of GTED being more of a measure of structural similarity than semantic faithfulness.
+
+The same pattern recurs in other problems.
 Other recurring differences are \texttt{Sphere} versus \texttt{dist = r}, \texttt{circumsphere} versus \texttt{Concyclic}, \texttt{Set.ncard} versus \texttt{Finset.card}, and an abstract two-dimensional space versus \texttt{EuclideanSpace $\mathbb{R}$ (Fin 2)}.
 In \texttt{rmo\_2002\_4}, DeepSeek differs from the reference only by writing \texttt{$\cap = \emptyset$} instead of \texttt{Disjoint}.
-In \texttt{inmo\_2000\_6}, all three models define the helper function with the same name \texttt{f} as the reference, but our collision rename makes the two functions different constants, and BEq+ fails although GTED is 1.0.
+In \texttt{inmo\_2000\_6}, all three open models define the helper function with the same name \texttt{f} as the reference, but our collision rename makes the two functions different constants, and BEq+ fails although GTED is 1.0.
 Most Set Theory problems are counting statements written in different ways (digits by arithmetic or by \texttt{Nat.digits}, ordered pairs versus subsets); these are equal only by a computation or a bijection.
+Claude Sonnet 4.6's statements show the same pattern.
+Its \texttt{rmo\_2011\_2} differs from the reference only by \texttt{|$\cdot$|} in $\mathbb{Z}$ instead of \texttt{Int.natAbs} (GTED 0.94, BEq+ false).
+Its \texttt{inmo\_2005\_4} correctly encodes ``digits in non-increasing order'' as \texttt{(Nat.digits 10 n).Sorted (fun a b => a <= b)}, which is right because \texttt{Nat.digits} is little-endian, but GTED is 0.00 against the reference's arithmetic digit tests.
+Its \texttt{inmo\_2021\_4} models the game as an adaptive strategy tree, closer to the problem than the reference's non-adaptive set of questions, so BEq+ cannot match it.
 BEq+ also fails to match some long geometry references with themselves: for \texttt{rmo\_2015.2\_5}, \texttt{exact?} reaches the heartbeat limit and \texttt{apply} cannot instantiate variables that occur only in hypotheses.
 
-\paragraph{Genuine model errors.}
-Models also make real errors, most commonly through Lean traps rather than through misunderstanding the mathematics.
-Qwen's \texttt{inmo\_2020\_6} tests \texttt{j + 1 < 5} in \texttt{Fin 5}, where $5 = 0$, so every ``stromino'' is empty and the theorem is provable trivially (checked in Lean).
+\subsubsection{A model error: \texttt{inmo\_2020\_6}}
+
+\begin{quote}\small
+\emph{A stromino is a $3\times1$ rectangle. Show that a $5\times5$ board divided into twenty-five $1\times1$ squares cannot be covered by 16 strominos such that each stromino covers exactly three unit squares of the board and every unit square is covered by either one or two strominos. (A stromino can be placed either horizontally or vertically on the board.)}
+\end{quote}
+
+Qwen3-235B's output (docstring omitted):
+\lstinputlisting[style=lean]{lean/qwen_inmo_2020_6.lean}
+The intention is that a horizontal stromino starting in column \texttt{j} fits only if \texttt{j + 2 < 5}.
+But \texttt{j : Fin 5}, so \texttt{j + 1} and \texttt{j + 2} wrap around, and the numeral \texttt{5} is \texttt{0} in \texttt{Fin 5}, so \texttt{j + 1 < 5} reads \texttt{j + 1 < 0} and is never true.
+Every stromino is therefore the empty set, no square can be covered, and the theorem is provable in a few lines (Appendix~\ref{app:proofs}).
+It compiles and looks plausible, but says nothing about strominos.
+
+Models make other real errors, most commonly through Lean traps rather than through misunderstanding the mathematics.
 Qwen's \texttt{inmo\_2003\_6} quantifies over an arbitrary colour type instead of three colours; with colour type \texttt{Ticket} and \texttt{c := id} the hypotheses hold and the conclusion fails (checked in Lean).
 Several outputs omit non-degeneracy conditions: for \texttt{rmo\_2015.2\_5}, Qwen and DeepSeek admit $C=D=E=A$.
 For \texttt{rmo\_2013.1\_5}, Qwen places $D,E$ on the line $BC$ rather than the segment; a counterexample with $A=(0,0)$, $B=(1,0)$, $C=(0,1)$, $D=(-0.5,1.5)$, $E=(2,-1)$ gives $\angle DAE=135^\circ$ (numerical check).
 Qwen also wrote \texttt{sorry} inside statements (\texttt{inmo\_2018\_3}, \texttt{inmo\_2018\_2}), which still compiles; we found the same for GLM-5 on \texttt{inmo\_2005\_4}.
-In our reading, GLM-5 made the fewest such errors and Qwen the most.
+Claude Sonnet 4.6 made one confirmed error in these 40 problems.
+In \texttt{rmo\_2015.2\_5} it omits $C\neq B$, and with $C=B$ the hypotheses hold while the conclusion fails: take $\Sigma$ with centre $(0,0)$ and radius 1, $\Gamma$ with centre $(1,0)$ and radius 1, $A=(\tfrac12,\tfrac{\sqrt3}{2})$, $B=C=(\tfrac12,-\tfrac{\sqrt3}{2})$, $D=(0.8,0.6)$, $E=(0.8,-0.6)$; then $DE\parallel AC$ but $AE\approx1.50\neq AB\approx1.73$ (numerical check).
+Its other possible error is that \texttt{inmo\_2023\_5} drops the plane assumption, which may make the statement false in higher dimensions (we did not determine this).
+Its subtler slips are harmless to the theorem: in \texttt{rmo\_2013.2\_6} the helper counts subsets with sum \texttt{n * (n + 1) / 4} using natural-number division, which is the right count only when $4\mid n(n+1)$, as holds for $n=99,100$.
+In our reading, GLM-5 and Sonnet 4.6 made the fewest errors and Qwen the most.
+Sonnet 4.6 also avoids several traps that the references and other models fall into, such as default binders, wrap-around in \texttt{Fin 5}, and choosing the wrong arc in \texttt{inmo\_2011\_5}.
 
 \subsection{Issues in IndiMathBench}
+\label{sec:issues}
 
 Some of the \emph{reference} formalizations are themselves wrong, even though they compile and were human-verified.
-We verified the following in Lean 4.22 (proofs are in the appendix of \texttt{docs/eval80\_failure\_analysis.md}):
+We proved the following in Lean 4.22; the full proofs are in Appendix~\ref{app:proofs}:
 \begin{itemize}
-  \item \texttt{inmo\_2008\_4}: the reference parses as $(\text{distinct}\wedge \text{angle}_1)\vee\text{angle}_2\vee\text{angle}_3$, because $\wedge$ binds tighter than $\vee$. It is trivially true with $p_1=p_2=p_3=(0,0)$.
-  \item \texttt{rmo\_2014.4\_5}: three hypotheses state \texttt{s.points = ![A,B,C]}, \texttt{![A,B,D]} and \texttt{![A,C,D]} for the same \texttt{s}, forcing $B=C$ and contradicting \texttt{AffineIndependent}; the hypotheses are inconsistent and the theorem is vacuous.
-  \item \texttt{inmo\_2000\_4} and \texttt{inmo\_2004\_1}: the convexity hypothesis \texttt{interior (affineSegment p r) $\cap$ interior (affineSegment q s) $\neq \emptyset$} contradicts \texttt{$\neg$Collinear}, because a segment has empty interior in dimension at least two, so both theorems are vacuous. We proved this for \texttt{P := V}, not for a general affine space.
+  \item \texttt{inmo\_2008\_4}: the reference is trivially true because of an operator-precedence error (worked example below).
+  \item \texttt{rmo\_2014.4\_5}: three hypotheses state \texttt{s.points = ![A,B,C]}, \texttt{![A,B,D]} and \texttt{![A,C,D]} for the same \texttt{s}, so the hypotheses are contradictory and the theorem is vacuous.
+  \item \texttt{inmo\_2000\_4} and \texttt{inmo\_2004\_1}: the convexity hypothesis \texttt{interior (affineSegment p r) $\cap$ interior (affineSegment q s) $\neq \emptyset$} contradicts \texttt{$\neg$Collinear}, because a segment has empty interior in dimension at least two, so both theorems are vacuous. We proved this for points in a vector space, not for a general affine space.
   \item \texttt{inmo\_2004\_6}: the theorem asserts that for \emph{every} $N$ the number of solutions below $N$ is odd, which is false at $N=0$.
+  \item \texttt{inmo\_2023\_5}: nothing excludes $n=0$, where the conclusion reads $0<0$, so the theorem is false. (Claude Sonnet 4.6 adds the hypothesis $1\le n$.)
 \end{itemize}
 We also found reference problems that we believe are wrong by numeric counterexample or inspection but did not verify in Lean (\texttt{inmo\_2013\_1}, \texttt{rmo\_2010\_5}, \texttt{inmo\_2014\_1}).
+
+\paragraph{Worked example: \texttt{inmo\_2008\_4}.}
+\begin{quote}\small
+\emph{All the points with integer coordinates in the $xy$-plane are coloured using three colours, red, blue and green, each colour being used at least once. It is known that the point $(0,0)$ is coloured red and the point $(0,1)$ is coloured blue. Prove that there exist three points with integer coordinates of distinct colours which form the vertices of a right-angled triangle.}
+\end{quote}
+In the reference, the three colour-distinctness conditions and the first right-angle condition $R_1$ are joined by $\wedge$, and the other two right-angle conditions $R_2,R_3$ are joined to them by $\vee$.
+Since $\wedge$ binds tighter than $\vee$, the conclusion reads $(\text{distinct colours}\wedge R_1)\vee R_2\vee R_3$, and $R_2$ and $R_3$ do not mention colours at all.
+Choosing $p_1=p_2=p_3=(0,0)$ satisfies the second alternative, so the reference is proved by a one-line term, without using any hypothesis:
+\lstinputlisting[style=lean]{lean/inmo_2008_4.lean}
+A model output that states the problem as written cannot be equivalent to this reference, and a model that matches it would not have formalized the problem.
 These defects matter for evaluation: a faithful model output cannot be BEq+-equivalent to a vacuous or false reference, and a match with a defective reference is not evidence of a correct formalization.
-Five Lean-verified defects among the 40 problems we inspected is a substantial rate, although we did not audit the remaining problems.
+For \texttt{inmo\_2008\_4}, \texttt{inmo\_2000\_4}, \texttt{inmo\_2004\_1} and \texttt{inmo\_2004\_6}, Claude Sonnet 4.6's statements read as faithful, yet BEq+ is false for all four (GTED between 0.01 and 0.51).
+Six Lean-verified defects among the 40 problems we inspected is a substantial rate, although we did not audit the remaining problems.
 
 \section{Conclusion and Future Work}
 
@@ -295,11 +358,46 @@ Our main findings are:
 (2) the four models solve nearly the same problems under BEq+ (14--16 of 80, union 23), and geometry and combinatorics are almost never solved;
 (3) in those categories most BEq+ failures are limits of the metric on faithful but differently encoded statements, while the remainder are model errors, often Lean traps; and
 (4) a number of benchmark references are vacuous or false, which we verified in Lean.
-Our results have limits: the subset is small, balanced by category rather than random, and favours answer-free problems; BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence; GTED means are over compiled outputs only; we hand-analyzed only three of the four models; and each configuration was run once.
+Our results have limits: the subset is small, balanced by category rather than random, and favours answer-free problems; BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence; GTED means are over compiled outputs only; the case-study verdicts are our own reading of the Lean code; and each configuration was run once.
 
 Future work includes running the full 312-problem set, measuring how often each BEq+ direction succeeds (to separate stronger from weaker formalizations), strengthening the equivalence check for geometry and counting statements, auditing the whole benchmark for vacuous references, and ablating our prompt changes to compare zero-shot compile rates with the original paper.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+
+\section{Lean proofs of reference defects}
+\label{app:proofs}
+
+All snippets compile in Lean 4.22 with the Mathlib commit used in this report.
+The statements are copied from the benchmark's reference files (with docstrings removed), and the proofs are ours.
+
+\subsection*{\texttt{inmo\_2008\_4}}
+The reference is trivially true (Section~\ref{sec:issues}):
+\lstinputlisting[style=lean]{lean/inmo_2008_4.lean}
+
+\subsection*{\texttt{rmo\_2014.4\_5}}
+Three of the reference's hypotheses (copied verbatim) are already contradictory, so the theorem holds vacuously.
+Here \texttt{s : Affine.Simplex $\mathbb{R}$ P 2} is a single simplex whose points are claimed to be \texttt{![A,B,C]}, \texttt{![A,B,D]} and \texttt{![A,C,D]} at once; this forces $B=C$, contradicting \texttt{AffineIndependent}.
+\lstinputlisting[style=lean]{lean/rmo_2014_4_5.lean}
+
+\subsection*{\texttt{inmo\_2000\_4} and \texttt{inmo\_2004\_1}}
+Both references use the same convexity hypothesis, with the points \texttt{p q r s} (renamed \texttt{A B C D} in \texttt{inmo\_2004\_1}).
+In a vector space, the interior of a segment is empty unless the space is one-dimensional, which is excluded by \texttt{$\neg$Collinear}:
+\lstinputlisting[style=lean]{lean/convexity.lean}
+
+\subsection*{\texttt{inmo\_2004\_6}}
+The reference defines \texttt{Sol N} as the solutions with all entries below \texttt{N} and states that its cardinality is odd for \emph{every} \texttt{N}.
+At \texttt{N = 0} the type is empty:
+\lstinputlisting[style=lean]{lean/inmo_2004_6.lean}
+
+\subsection*{\texttt{inmo\_2023\_5}}
+The reference has no hypothesis on \texttt{n}; at \texttt{n = 0} the conclusion is \texttt{0 < 0}:
+\lstinputlisting[style=lean]{lean/inmo_2023_5.lean}
+
+\subsection*{Qwen3-235B's \texttt{inmo\_2020\_6}}
+Qwen's statement (Section~\ref{sec:cases}) is proved by showing that every stromino is empty:
+\lstinputlisting[style=lean]{lean/inmo_2020_6_proof.lean}
 
 \end{document}

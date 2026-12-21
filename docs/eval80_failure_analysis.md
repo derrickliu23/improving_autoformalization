@@ -2,8 +2,10 @@
 
 Hand analysis of the 20 Geometry and the 20 Set Theory & Combinatorics problems of the 80-problem set
 (`configs/indimathbench_eval80.json`), comparing each reference with the final output of the three refinement runs
-(Qwen3-235B, DeepSeek V3.2 thinking, GLM-5 thinking, all with `docs/context`). BEq+ succeeded on 0 of the 60 Geometry
-outputs and on 2 of the 60 Set Theory outputs (GLM `rmo_2011_2`, Qwen `rmo_2003_4`).
+(Qwen3-235B, DeepSeek V3.2 thinking, GLM-5 thinking, all with `docs/context`); the Claude Sonnet 4.6 refine run was added
+later and has its own section below. BEq+ succeeded on 0 of the 60 Geometry outputs of the first three models and on 2
+of their 60 Set Theory outputs (GLM `rmo_2011_2`, Qwen `rmo_2003_4`); for Sonnet 4.6 it succeeded on 0 of 20 and on 1
+of 20 (`rmo_2002_4`).
 
 ## How to read this
 
@@ -28,8 +30,8 @@ Not checked anywhere: whether each model statement is *true*, and the equivalenc
 
 ## Findings across both categories
 
-1. Many references are defective. Machine-checked: 5 problems with a vacuous, trivial or false reference
-   (`inmo_2008_4`, `rmo_2014.4_5`, `inmo_2000_4`, `inmo_2004_1`, `inmo_2004_6`). Numeric or by inspection:
+1. Many references are defective. Machine-checked: 6 problems with a vacuous, trivial or false reference
+   (`inmo_2008_4`, `rmo_2014.4_5`, `inmo_2000_4`, `inmo_2004_1`, `inmo_2004_6`, `inmo_2023_5`). Numeric or by inspection:
    `inmo_2013_1`, `rmo_2010_5`. Several more are looser than the problem.
 2. Lean traps recur in both references and model outputs:
    - Default binders `(x : T := v)` in a theorem are free arguments, not definitions (reference `inmo_2013_1`, Qwen
@@ -43,7 +45,8 @@ Not checked anywhere: whether each model statement is *true*, and the equivalenc
 3. Set Theory failures are almost all BEq+ limits: counting statements written differently (digits by arithmetic or by
    `Nat.digits`, `Finset` or `Set.ncard`, ordered pairs or subsets), helper definitions with different names, or
    the same name with different bodies. These are equivalences only by computation or a bijection.
-4. GLM-5 had the fewest genuine errors in both categories. Qwen made the most.
+4. GLM-5 and Sonnet 4.6 had the fewest genuine errors in both categories. Qwen made the most. Sonnet 4.6 had one
+   confirmed error in the 40 problems (`rmo_2015.2_5`) and one doubtful one (`inmo_2023_5`).
 5. BEq+ runs the two directions in a fixed order and stops at the first failure, and the directions are not logged
    (see the last section).
 
@@ -72,7 +75,7 @@ Not checked anywhere: whether each model statement is *true*, and the equivalenc
 | `rmo_2014.5_3` | L, S | All three are faithful. GLM uses a strict `>` for "largest angle" where the reference has `≤`. Perpendicular-bisector, bisector and parallel encodings differ. |
 | `inmo_2009_1` | S, L | The reference does not encode "P is interior" and is stated in a vector space `V`. The models add the interior conditions and use a torsor `P`. I do not know whether the reference is true without them. |
 | `rmo_2013.4_5` | L | Qwen and DeepSeek are faithful. GLM replaces "H is the incenter of PQR" by three angle-bisector equalities (equivalent in the non-degenerate case) and omits `AffineIndependent ![P,Q,R]`. |
-| `inmo_2023_5` | L, M?(Q) | The reference uses concrete `EuclideanSpace ℝ (Fin 2)`. DeepSeek and GLM use an abstract `V` with `finrank = 2`. Qwen drops the plane assumption, so its statement is probably false in high dimension (unsure). |
+| `inmo_2023_5` | R, L, M?(Q) | The reference has no `0 < n` hypothesis, so at `n = 0` it says `0 < 0` and is false [Lean]. It uses concrete `EuclideanSpace ℝ (Fin 2)`. DeepSeek and GLM use an abstract `V` with `finrank = 2`. Qwen drops the plane assumption, so its statement is probably false in high dimension (unsure). |
 
 **BEq+ on Geometry.** The BEq+ proofs need the convention differences resolved (Sphere versus `dist`, `circumsphere`
 versus `Concyclic`, `touchpoint` versus `dist I D = inradius`, `Finset`-literal centroid versus index centroid, `∃ k`
@@ -108,6 +111,65 @@ instantiate `Γ S C D E`, which occur only in hypotheses and not in the conclusi
 | `rmo_2015.5_2` | L | Digit counting by `Nat.digits`, `countP`, `count`, against the reference's arithmetic digits. |
 | `rmo_2003_4` | Qwen BEq+ **true**, L(D,G) | DeepSeek sums indicators. GLM filters a product of ranges. |
 | `inmo_2003_6` | M(Q), L(D,G) | Qwen quantifies over an arbitrary colour type, losing "three colours". With `C := Ticket` and `c := id` the hypotheses hold and the conclusion fails [Lean]. DeepSeek and GLM use a 3-colour inductive. They define their own digit and colour types, which BEq+ cannot match with the reference's. |
+
+## Claude Sonnet 4.6 (refine run, same 40 problems)
+
+Same verdict categories and confidence marks as above. Sonnet 4.6 compiled all 40 outputs; 37 compiled at the first attempt and 3
+(`rmo_2015.2_5`, `inmo_2009_1`, `inmo_2021_4`) needed one refinement round.
+BEq+ is true only for `rmo_2002_4`. Almost every statement looks faithful, and it avoids many of the traps above: no
+default binders for objects, no `Fin 5` wrap-around, the correct arc sides in `inmo_2011_5`. The BEq+ and GTED misses
+are therefore mostly the metrics' limits. GTED is 0.00 for `inmo_2018_3`, `inmo_2021_5` and `inmo_2005_4`, which are
+faithful, and 0.94 for `rmo_2011_2`, which BEq+ also rejects.
+
+### Geometry
+
+| Problem | Verdict | Notes |
+|---|---|---|
+| `inmo_2003_5` | L | Vertex points, `dist` for the sides and `½·a·b·sin C` for the area. Faithful, but BEq+ would have to bridge it to the reference's Heron function. |
+| `inmo_2013_1` | L | Reads the garbled text as the intended symmetric statement (each tangent line touches the *other* circle), uses `IsExtTangentAt` and `IsTangentAt`. Has no default-binder trap, so it avoids the reference defect (R above). |
+| `inmo_2018_3` | L | Faithful. It lists every non-degeneracy condition (`C ≠ A`, `E ≠ B`, `AffineIndependent` for the circumcircle), which the reference lacks. `Sphere` and `circumsphere` instead of `dist = r` and `Concyclic`. |
+| `inmo_2008_4` | S | Faithful and stronger than the reference: it adds non-degeneracy of the triangle. The reference is trivially true [Lean], so BEq+ false is correct. |
+| `rmo_2013.2_5` | L | Like DeepSeek: the reference with `p` substituted by `∑ a`. A nearest miss. |
+| `rmo_2014.4_5` | L | Uses `touchpoint ∅ 0/2/0` of the right triangles, correctly (checked by index). Avoids the reference's repeated-`s` defect. |
+| `rmo_2013.1_5` | L | The reference with `AffineIndependent` instead of its `¬Collinear` and the redundant distinctness facts. Same `lineMap` fractions `1/4` and `2/3`. |
+| `inmo_2014_1` | S, L | Adds triangle non-degeneracy and uses `Sbtw` (strictly between), which drops the reference's degenerate `D = B`. Weaker than the reference but faithful to the problem. |
+| `rmo_2010_5` | L | Encodes the reflection correctly (midpoint on `EF` and `AM ⟂ EF`), avoiding the reference's `M = A` defect. Concludes `Wbtw B M C`, stronger than "on `BC`"; I did not check that it holds. |
+| `inmo_2011_5` | L | Picks the arcs correctly (`SOppSide` against the opposite vertex) and assumes a plane (`finrank = 2`). The faithful statement DeepSeek got wrong. |
+| `rmo_2014.5_6` | L | `touchpoint ∅ i` for `D, E, F`, `AffineIndependent` for the three small triangles. No free default binder. |
+| `inmo_2000_4` | R, L | Four `SSameSide` conditions for convexity, relabeled `A B C D`; hypotheses and conclusion match the problem. BEq+ cannot match it to a vacuous reference. |
+| `inmo_2004_1` | R, S | `Q ∈ line BD` and `Q = midpoint K M`, the faithful reading of "BD bisects KM at Q". The reference additionally forces `Q = midpoint B D`. Concludes four equal sides and four right angles. |
+| `inmo_2021_5` | S, L | Adds convexity, uses `circumsphere` and `Sbtw C B E` (the extension of `CB` beyond `B`). The reference has neither. |
+| `rmo_2015.2_5` | **M** [num] | Drops `C ≠ B` (and `B ≠ D`). With `C = B` the hypotheses hold and the conclusion fails: `Σ` centre `(0,0)` radius 1, `Γ` centre `(1,0)` radius 1, `A = (½, √3/2)`, `B = C = (½, −√3/2)`, `D = (0.8, 0.6)`, `E = (0.8, −0.6)`. Then `DE ∥ AC` (both vertical), `D, E ∈ Σ`, and `AE ≈ 1.50 ≠ AB ≈ 1.73`. It also has no plane assumption. Compiled after one refinement round. |
+| `rmo_2016.1_5` | L, S | Adds `finrank = 2`. Centroid by index (`Finset.univ.centroid ![…]`) against the reference's `Finset`-literal centroid. |
+| `rmo_2014.5_3` | L | Faithful. `X, Y` on the line `AC` with equal distances (reference: strictly between plus an orthogonal projection), `Sbtw` for `D, E`, `∥` for the last condition. |
+| `inmo_2009_1` | S, L | Adds the interior conditions (`SSameSide` for all three sides) in a torsor, where the reference is in a vector space without them. Compiled after one refinement round. |
+| `rmo_2013.4_5` | L | `Triangle.orthocenter` and a reflection via midpoint plus perpendicular. `Sphere` through three points for the circumcircles. Faithful, with no degenerate case I could find except a right angle at `B`. |
+| `inmo_2023_5` | M?, R | No plane assumption (arbitrary `P`), so the statement may be false in high dimension (unsure). It adds `1 ≤ n`, which the reference lacks, and the reference is false at `n = 0` [Lean]. |
+
+### Set Theory & Combinatorics
+
+| Problem | Verdict | Notes |
+|---|---|---|
+| `rmo_2011_2` | L | `\|·\|` in ℤ instead of `natAbs`, otherwise the reference. GTED is 0.94, one lemma away. |
+| `inmo_2018_2` | L | Defines the count by the recurrence `t₀=1, t₁=2, tₙ₊₂ = 2tₙ₊₁ + tₙ` (correct) where the reference assumes a `t` with that recurrence. Equivalent by uniqueness, which BEq+ can't see. |
+| `inmo_2006_4` | L | The same four squares as a `Finset` literal, with no helper. The reference has a helper `blockSquares` built from a list. |
+| `rmo_2002_4` | BEq+ **true** | Differs from the reference by only `6 ≤ max` instead of `max ≥ 6`. |
+| `rmo_2001_4` | L | Values in ℕ with `image (a i) = Icc 1 n`, where the reference uses `Fin n` and `Bijective`. Faithful. |
+| `inmo_2021_4` | L | Models the game as an adaptive strategy tree with `q` questions, and states `∀ q, (∃ winning strategy) ↔ 50 ≤ q`. More faithful to the problem than the reference's non-adaptive set of questions. |
+| `rmo_2016.1_6` | S | Takes a strictly positive integer difference and concludes a rational ratio `r > 1`. Slightly stronger than the reference's `r`, and true (ratio `1 + d/a₀`) [hand]. |
+| `rmo_2013.2_6` | L | Counts subsets of `{1..n}` with sum `n(n+1)/4`, which equals the number of ordered pan placements. The ℕ floor division is right only when `4 ∣ n(n+1)`, which holds for `n = 99, 100`, so the helper is wrong for some other `n` while the theorem is right. |
+| `inmo_2004_6` | L | `Odd (Nat.card …)` of the solution set (also forces finiteness). Faithful, where the reference is false at `N = 0`. |
+| `inmo_2020_6` | S, L | Strominos as `Finset`s given by `hStromino`/`vStromino` with `j : Fin 3`, so no wrap-around error. `Fin 16 → Finset` allows repeated identical placements, where the reference's `Finset` forbids them. Whether identical placements are allowed in the problem is not clear. |
+| `inmo_2000_6` | L | `triangleCount` has a different name and a different body from the reference's `f`. |
+| `rmo_2005_4` | L | `List.IsInfix [5,1] (Nat.digits 10 n)` is right because `digits` is little-endian. |
+| `inmo_2005_4` | L | `(Nat.digits 10 n).Sorted (· ≤ ·)` for "non-increasing left to right" is also right for the same reason. GTED is 0.00. |
+| `rmo_2013.3_1` | L | `Icc` and `Nat.digits` against the reference's `range \ range`. |
+| `inmo_2024_4` | S | States the full "find all values" set equality `{v \| …} = {1, 2, 2024}`, including that each value is achievable. The reference gives only the necessary direction. |
+| `rmo_2009_4` | L | Has-an-odd-digit and has-an-even-digit over `Nat.digits`. |
+| `rmo_2013.1_4` | L | `Set.ncard`, with the index `i + 1` wrapping in `Fin 10`. Equal to the reference by computation only. |
+| `rmo_2015.5_2` | L | `5 ∈ Nat.digits` and `count 3 ≤ 1`. |
+| `rmo_2003_4` | L | `Finset` over `range 101 ×ˢ …` where the reference uses a `Set.ncard`. |
+| `inmo_2003_6` | L | Three-constructor colour type and `Fin 3` digits (0, 1, 2 for 1, 2, 3), with the three tickets encoded correctly. The conclusion gives the colour (red), which was in the prompt. Avoids Qwen's arbitrary colour type. |
 
 ## Appendix: Lean checks
 
@@ -168,6 +230,16 @@ have hE : ∀ k, p k = ∅ := by
   · rw [h]; exact (key i j).2
 have h1 := (hc (0, 0)).1
 simp [hE] at h1
+
+-- inmo_2023_5: the reference is false at n = 0 (0 < 0)
+def Stmt : Prop := ∀ (n : ℕ) (p : Fin n → EuclideanSpace ℝ (Fin 2)), Function.Injective p →
+    (Finset.image (fun IJ : { ij : Fin n × Fin n // ij.fst < ij.snd } =>
+        Int.floor ((Real.log (dist (p IJ.val.fst) (p IJ.val.snd))) / Real.log 2))
+      (Finset.univ : Finset { ij : Fin n × Fin n // ij.fst < ij.snd })).card < 2 * n
+example : ¬ Stmt := by
+  intro h
+  have := h 0 (fun i => i.elim0) (fun i => i.elim0)
+  simp at this
 
 -- inmo_2003_6 (Qwen): arbitrary colour type; C := Ticket, c := id refutes it (decide / native_decide at the end)
 ```
