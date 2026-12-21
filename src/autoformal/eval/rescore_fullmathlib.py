@@ -135,7 +135,7 @@ def _read(path: Path) -> dict[str, dict]:
     return {r["problem_id"]: r for r in (json.loads(l) for l in path.read_text().splitlines() if l.strip())}
 
 
-def compare(run_dirs: list[Path]) -> None:
+def compare(run_dirs: list[Path], out_dir: Path = ANALYSIS_DIR) -> None:
     """Old (`eval.jsonl`) vs new (`eval_fullmathlib.jsonl`) scores: a summary and a per-problem table."""
     import numpy as np
 
@@ -166,15 +166,15 @@ def compare(run_dirs: list[Path]) -> None:
                                 "gted_old": o.get("gted"), "gted_new": n.get("gted")})
     if not any(s["rescored"] for s in summary):
         raise SystemExit("nothing rescored yet in " + ", ".join(str(d) for d in run_dirs))
-    ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     for name, rows in (("summary.csv", summary), ("per_problem.csv", per_problem)):
-        with (ANALYSIS_DIR / name).open("w", newline="") as f:
+        with (out_dir / name).open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
     for s in summary:
         print(json.dumps(s))
-    print(f"wrote summary.csv and per_problem.csv to {ANALYSIS_DIR}")
+    print(f"wrote summary.csv and per_problem.csv to {out_dir}")
 
 
 def main() -> None:
@@ -189,13 +189,14 @@ def main() -> None:
     s.add_argument("--workers", type=int, default=1, help="GTED Lean workers")
     m = sub.add_parser("compare")
     m.add_argument("run_dirs", type=Path, nargs="+")
+    m.add_argument("--out", type=Path, default=ANALYSIS_DIR, help="where summary.csv and per_problem.csv go")
     args = ap.parse_args()
     if args.cmd == "check-refs":
         check_refs(args.problem_set, args.lean_env)
     elif args.cmd == "score":
         score(args.run_dir, args.timeout, args.workers)
     else:
-        compare(args.run_dirs)
+        compare(args.run_dirs, args.out)
 
 
 if __name__ == "__main__":

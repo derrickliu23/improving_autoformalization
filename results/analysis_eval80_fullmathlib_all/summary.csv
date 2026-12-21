@@ -1,0 +1,9 @@
+run,problems,compiled,rescored,beq_plus_old,beq_plus_new,became_true,became_false,gted_mean_old,gted_mean_new,kept_original_header
+eval80_qwen_zeroshot,80,20,20,7,7,0,0,0.5856,0.5856,0
+eval80_qwen_refine,80,79,79,14,14,0,0,0.4695,0.4676,2
+eval80_deepseek_zeroshot,80,45,45,15,16,1,0,0.5651,0.5621,0
+eval80_deepseek_refine,80,78,78,16,18,2,0,0.485,0.484,2
+eval80_glm_zeroshot,80,43,43,15,16,1,0,0.5718,0.5718,0
+eval80_glm_refine,80,80,80,16,16,0,0,0.4796,0.4779,2
+eval80_sonnet46_zeroshot,80,70,70,16,21,5,0,0.5068,0.5072,1
+eval80_sonnet46_refine,80,80,80,15,18,3,0,0.4686,0.4682,2
