@@ -1,9 +1,0 @@
-run,BEq+ (80),GTED mean (over compiled),GTED > 0.9,Compile (80)
-Qwen zero-shot,7,0.586,1,20
-Qwen refine,14,0.468,14,79
-DeepSeek zero-shot,16,0.562,10,45
-DeepSeek refine,18,0.484,16,78
-GLM-5 zero-shot,16,0.572,14,43
-GLM-5 refine,16,0.478,16,80
-Sonnet 4.6 zero-shot,21,0.507,17,70
-Sonnet 4.6 refine,18,0.468,16,80

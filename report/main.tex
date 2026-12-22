@@ -96,10 +96,10 @@ We benchmark four LLMs (Qwen3-235B, DeepSeek-V3.2, GLM-5 and Claude Sonnet 4.6) 
 IndiMathBench, a benchmark of 312 human-verified Lean 4 formalizations of problems from the Indian mathematical olympiads.
 We compare two prompting strategies: zero-shot generation, and iterative refinement with Lean compiler feedback and Mathlib
 documentation.
-Refinement raises the compile rate of every model to 98--100\%, but it does not help the models land on correct
-formalizations: the three stronger models gain at most one BEq+ success, and only Qwen, the weakest zero-shot model, gains
+Refinement raises the compile rate of every model to 98--100\%, but it does not reliably help the models land on correct
+formalizations: BEq+ changes by $+2$, $0$ and $-3$ for the three stronger models, and only Qwen, the weakest zero-shot model, gains
 substantially.
-Across models, compile rates differ widely while faithfulness is nearly identical, and geometry and combinatorics remain close
+Across models, compile rates differ widely while faithfulness differs much less, and geometry and combinatorics remain close
 to unsolved.
 Hand analysis of these failures also exposes problems in the benchmark itself, namely reference formalizations that are vacuous or false, and
 limits of current equivalence metrics.
@@ -193,6 +193,7 @@ In our own evaluation, the 80-problem subset below is drawn only from problems t
 We use BEq+ rather than the BEq~\citep{liu2025beq} reported by IndiMathBench because BEq needs an LLM to guide the proof search and we had no access to it.
 BEq+ replaces this LLM with a deterministic battery of Lean tactics (\texttt{exact?}, \texttt{apply}, \texttt{tauto}, \texttt{simp\_all\_arith!}, \texttt{convert} and others) which is run in both directions (reference $\Rightarrow$ prediction and prediction $\Rightarrow$ reference).
 A \texttt{True} is sound, while \texttt{False} only means that no proof was found.
+Each pair is checked under \texttt{import Mathlib}, the library the models are prompted to use, in place of the reference's own imports (its \texttt{open} and \texttt{set\_option} lines are kept); the two references that do not compile this way keep their original header.
 \emph{GTED}~\citep{liu2025gted} is a similarity score based on tree edit distance between the two statements (1 for identical trees), and is the same metric IndiMathBench reports; we report its mean over compiled outputs and the count with score above 0.9.
 
 \subsection{Evaluation subset}
@@ -206,7 +207,7 @@ The subset is balanced by category, not a random sample of the benchmark, so our
 \section{Results}
 
 \begin{table}[t]
-  \caption{Results on the 80-problem subset. GTED is the mean over compiled outputs (a higher mean over fewer, easier problems is not comparable across rows). GTED$>$0.9 counts problems among all 80.}
+  \caption{Results on the 80-problem subset. GTED is the mean over compiled outputs (a higher mean over fewer, easier problems is not comparable across rows; see Section~\ref{sec:gted}). GTED$>$0.9 counts problems among all 80.}
   \label{tab:summary}
   \centering
   \small
@@ -215,13 +216,13 @@ The subset is balanced by category, not a random sample of the benchmark, so our
     Run & Compile (of 80) & BEq+ (of 80) & GTED mean & GTED $>0.9$ \\
     \midrule
     Qwen3-235B, zero-shot      & 20 & 7  & 0.586 & 1  \\
-    Qwen3-235B, refine         & 79 & 14 & 0.470 & 15 \\
-    DeepSeek-V3.2, zero-shot   & 45 & 15 & 0.565 & 10 \\
-    DeepSeek-V3.2, refine      & 78 & 16 & 0.485 & 16 \\
-    GLM-5, zero-shot           & 43 & 15 & 0.572 & 14 \\
-    GLM-5, refine              & 80 & 16 & 0.480 & 16 \\
-    Sonnet 4.6, zero-shot      & 70 & 16 & 0.507 & 16 \\
-    Sonnet 4.6, refine         & 80 & 15 & 0.469 & 16 \\
+    Qwen3-235B, refine         & 79 & 14 & 0.468 & 14 \\
+    DeepSeek-V3.2, zero-shot   & 45 & 16 & 0.562 & 10 \\
+    DeepSeek-V3.2, refine      & 78 & 18 & 0.484 & 16 \\
+    GLM-5, zero-shot           & 43 & 16 & 0.572 & 14 \\
+    GLM-5, refine              & 80 & 16 & 0.478 & 16 \\
+    Sonnet 4.6, zero-shot      & 70 & 21 & 0.507 & 17 \\
+    Sonnet 4.6, refine         & 80 & 18 & 0.468 & 16 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -231,13 +232,29 @@ Table~\ref{tab:summary} gives the main results.
 Zero-shot compile rates vary widely, from 20 of 80 for Qwen to 70 of 80 for Sonnet 4.6.
 Refinement brings every model to 78--80 compiling outputs.
 It does not translate into more correct formalizations, however.
-For DeepSeek, GLM-5 and Sonnet 4.6 the BEq+ count changes by at most one (15$\to$16, 15$\to$16, 16$\to$15), and the three stronger models and Qwen after refinement all land at 14--16.
+For the three stronger models the BEq+ count changes by $+2$ for DeepSeek (16$\to$18), $0$ for GLM-5 (16$\to$16) and $-3$ for Sonnet 4.6 (21$\to$18), so refinement does not consistently help, and after refinement the four models land at 14--18.
+Sonnet 4.6 is the strongest zero-shot model (21 of 80), and it is also the zero-shot model that compiled most often (70 of 80).
+With one run per configuration, differences of one to three problems are within what chance can produce, so we do not rank the models from them.
 Only Qwen improves substantially (7$\to$14), and Qwen was the model whose zero-shot output compiled least often, so many of its correct formalizations were lost to compile errors.
-Mean GTED \emph{decreases} under refinement for every model (for example 0.586$\to$0.470 for Qwen).
-The extra problems that refinement turns into compiling outputs are probably the harder ones, which are mostly geometry and combinatorics, so they lower the average, and the context documents did not produce semantically better formalizations.
-The number of outputs with GTED above 0.9 rises mostly where more outputs compile (Qwen 1$\to$15).
-The BEq+ counts, 14--16 of 80 (18--20\%), are of the same order as the fraction reported by IndiMathBench for its best models (for example 54 of 312, 17\%, for Claude Opus 4), though, as the subset is not a random sample, this is not a direct comparison.
+Mean GTED \emph{decreases} under refinement for every model (for example 0.586$\to$0.468 for Qwen), but this comparison is misleading, as Section~\ref{sec:gted} shows.
+The number of outputs with GTED above 0.9 rises mostly where more outputs compile (Qwen 1$\to$14).
+The BEq+ counts after refinement, 14--18 of 80 (18--23\%), are of the same order as the fraction reported by IndiMathBench for its best models (for example 54 of 312, 17\%, for Claude Opus 4), though, as the subset is not a random sample, this is not a direct comparison.
 The GTED means of the three open models differ by about 0.02 within a strategy, which is too small to rank them; we do not claim a ranking from them.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/gted_matched.png}
+  \caption{Mean GTED under zero-shot (rings) and refinement (dots). Left: over each run's own compiled outputs, as in Table~\ref{tab:summary} (means from the first scoring, within 0.003 of the table's). Middle: over the problems that compile in both runs. Right: refinement minus zero-shot on those problems, with a paired bootstrap 95\% confidence interval.}
+  \label{fig:gted}
+\end{figure}
+
+\subsection{GTED on matched problems}
+\label{sec:gted}
+In Table~\ref{tab:summary}, mean GTED \emph{decreases} under refinement for every model.
+This comparison is unfair to refinement, because each mean is taken over that run's own compiled outputs, and refinement compiles the harder problems, mostly geometry and combinatorics, that zero-shot never got a score for.
+Figure~\ref{fig:gted} therefore also compares the two strategies only on problems that compile in both.
+On these problems refinement does not lower GTED for any model beyond noise: it raises it for Qwen ($+0.115$, 95\% CI $[0.014, 0.203]$, 19 problems), and the changes for DeepSeek ($+0.047$, $[-0.001, 0.095]$), GLM-5 ($+0.022$, $[-0.039, 0.087]$) and Sonnet 4.6 ($-0.002$, $[-0.050, 0.050]$) are within noise.
+The drop in the unmatched means is thus a selection effect, and the context documents do not lower the structural similarity of the statements that zero-shot already compiled, nor clearly raise it except for Qwen.
 
 \begin{figure}[t]
   \centering
@@ -247,29 +264,29 @@ The GTED means of the three open models differ by about 0.02 within a strategy, 
 \end{figure}
 
 \subsection{Results by category}
-Figure~\ref{fig:group} shows that BEq+ successes are concentrated in Algebra (8--11 per run) and Number Theory (2--7).
-Geometry has \emph{zero} BEq+ successes for all eight runs, and Set Theory \& Combinatorics has at most one.
+Figure~\ref{fig:group} shows that BEq+ successes are concentrated in Algebra (8--12 per run, except 5 for Qwen zero-shot) and Number Theory (2--7).
+Geometry has a single BEq+ success across all eight runs (Sonnet 4.6 zero-shot on \texttt{inmo\_2003\_5}, and none after refinement), and Set Theory \& Combinatorics has at most one per run.
 This is consistent with the IndiMathBench paper, in which geometry was the hardest category (only 12 of the 108 problems passed by at least one of its three best models were geometry problems, although geometry is 98 of the 312).
 We analyzed these two categories by hand (Section~\ref{sec:cases}).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.85\linewidth]{figures/beq_upset_refine.png}
-  \caption{UpSet chart of the BEq+ successes of the four refinement runs. Each bar counts problems solved by exactly the runs marked below it; 23 of 80 problems are solved by at least one run.}
+  \caption{UpSet chart of the BEq+ successes of the four refinement runs. Each bar counts problems solved by exactly the runs marked below it; 24 of 80 problems are solved by at least one run.}
   \label{fig:upset}
 \end{figure}
 
 \subsection{Overlap between models}
 Figure~\ref{fig:upset} shows that the overlap is large.
-Of the 23 problems solved by at least one refinement run, 8 are solved by all four and 11 by at least three.
+Of the 24 problems solved by at least one refinement run, 9 are solved by all four and 15 by at least three.
 Only 6 are solved by exactly one model.
 The easy problems are therefore solved by almost every model, and the models' successes lie mostly within the same small set of problems.
-Different models do not complement each other much; the union of four models (23) is only seven problems larger than the best single model (16).
+Different models do not complement each other much; the union of four models (24) is only six problems larger than the best single models (18).
 
 \subsection{Case study: Geometry and Set Theory}
 \label{sec:cases}
 
-We used a Claude Sonnet 5.5 agent to read the references and the final outputs of the four refinement runs on the 20 Geometry and 20 Set Theory problems (BEq+ succeeded on 0 of 80 Geometry outputs and 3 of 80 Set Theory outputs).
+We used a Claude Sonnet 5.5 agent to read the references and the final outputs of the four refinement runs on the 20 Geometry and 20 Set Theory problems (BEq+ succeeded on 0 of 80 Geometry outputs and 4 of 80 Set Theory outputs).
 For each problem, the agent identified true model errors, reference defects, and BEq+ limitations (statements that look faithful, but BEq+ cannot match), and checked some of its claims in Lean or with numeric counterexamples.
 We then picked a few of its findings and reviewed them manually, and these are the examples below. We have not manually verified every problem, so we do not report a verdict per problem.
 
@@ -289,7 +306,6 @@ The GTED similarity score was also extremely low, at $-0.03$, illustrating a lim
 
 The same pattern recurs in other problems.
 Other recurring differences are \texttt{Sphere} versus \texttt{dist = r}, \texttt{circumsphere} versus \texttt{Concyclic}, \texttt{Set.ncard} versus \texttt{Finset.card}, and an abstract two-dimensional space versus \texttt{EuclideanSpace $\mathbb{R}$ (Fin 2)}.
-In \texttt{rmo\_2002\_4}, DeepSeek differs from the reference only by writing \texttt{$\cap = \emptyset$} instead of \texttt{Disjoint}.
 In \texttt{inmo\_2000\_6}, all three open models define the helper function with the same name \texttt{f} as the reference, but our collision rename makes the two functions different constants, and BEq+ fails although GTED is 1.0.
 Most Set Theory problems are counting statements written in different ways (digits by arithmetic or by \texttt{Nat.digits}, ordered pairs versus subsets); these are equal only by a computation or a bijection.
 Claude Sonnet 4.6's statements show the same pattern.
@@ -332,7 +348,7 @@ We proved the following in Lean 4.22; the full proofs are in Appendix~\ref{app:p
   \item \texttt{inmo\_2008\_4}: the reference is trivially true because of an operator-precedence error (worked example below).
   \item \texttt{rmo\_2014.4\_5}: three hypotheses state \texttt{s.points = ![A,B,C]}, \texttt{![A,B,D]} and \texttt{![A,C,D]} for the same \texttt{s}, so the hypotheses are contradictory and the theorem is vacuous.
   \item \texttt{inmo\_2000\_4} and \texttt{inmo\_2004\_1}: the convexity hypothesis \texttt{interior (affineSegment p r) $\cap$ interior (affineSegment q s) $\neq \emptyset$} contradicts \texttt{$\neg$Collinear}, because a segment has empty interior in dimension at least two, so both theorems are vacuous. We proved this for points in a vector space, not for a general affine space.
-  \item \texttt{inmo\_2004\_6}: the theorem asserts that for \emph{every} $N$ the number of solutions below $N$ is odd, which is false at $N=0$.
+  \item \texttt{inmo\_2004\_6}: the problem has no bound on the tuples, but the reference bounds every entry by an $N$ and asserts that the number of solutions is odd for \emph{every} $N$. This is false for small $N$ (at $N=0$ there are no tuples at all), and the correct statement is about all positive integers, with no $N$.
   \item \texttt{inmo\_2023\_5}: nothing excludes $n=0$, where the conclusion reads $0<0$, so the theorem is false. (Claude Sonnet 4.6 adds the hypothesis $1\le n$.)
 \end{itemize}
 We also found reference problems that we believe are wrong by numeric counterexample or inspection but did not verify in Lean (\texttt{inmo\_2013\_1}, \texttt{rmo\_2010\_5}, \texttt{inmo\_2014\_1}).
@@ -354,11 +370,11 @@ Six Lean-verified defects among the 40 problems we inspected is a substantial ra
 
 We reproduced the IndiMathBench evaluation harness and compared zero-shot and refinement prompting for four LLMs on an 80-problem subset.
 Our main findings are:
-(1) refinement with compiler feedback and Mathlib documentation makes almost every output compile (78--80 of 80) but does not increase the number of faithful formalizations for the three stronger models, so compile rate is a poor proxy for faithfulness;
-(2) the four models solve nearly the same problems under BEq+ (14--16 of 80, union 23), and geometry and combinatorics are almost never solved;
+(1) refinement with compiler feedback and Mathlib documentation makes almost every output compile (78--80 of 80) but does not reliably increase the number of faithful formalizations for the three stronger models (BEq+ changes of $+2$, $0$ and $-3$), so compile rate is a poor proxy for faithfulness, and on the problems both strategies compile it does not lower GTED either;
+(2) the four models solve nearly the same problems under BEq+ (14--18 of 80 after refinement, union 24), and geometry and combinatorics are almost never solved;
 (3) in those categories most BEq+ failures are limits of the metric on faithful but differently encoded statements, while the remainder are model errors, often Lean traps; and
 (4) a number of benchmark references are vacuous or false, which we verified in Lean.
-Our results have limits: the subset is small, balanced by category rather than random, and favours answer-free problems; BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence; GTED means are over compiled outputs only; the case-study verdicts are our own reading of the Lean code; and each configuration was run once.
+Our results have limits: the subset is small, balanced by category rather than random, and favours answer-free problems; BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence, and differences of one or two problems between runs are within what a single run can show; GTED means are over compiled outputs only; the case-study verdicts are our own reading of the Lean code; and each configuration was run once.
 
 Future work includes running the full 312-problem set, measuring how often each BEq+ direction succeeds (to separate stronger from weaker formalizations), strengthening the equivalence check for geometry and counting statements, auditing the whole benchmark for vacuous references, and ablating our prompt changes to compare zero-shot compile rates with the original paper.
 
@@ -388,8 +404,8 @@ In a vector space, the interior of a segment is empty unless the space is one-di
 \lstinputlisting[style=lean]{lean/convexity.lean}
 
 \subsection*{\texttt{inmo\_2004\_6}}
-The reference defines \texttt{Sol N} as the solutions with all entries below \texttt{N} and states that its cardinality is odd for \emph{every} \texttt{N}.
-At \texttt{N = 0} the type is empty:
+The reference defines \texttt{Sol N} as the solutions with all entries below \texttt{N} and states that its cardinality is odd for \emph{every} \texttt{N}, although the problem has no bound.
+The claim already fails at \texttt{N = 0}, where the type is empty, so the cardinality is $0$:
 \lstinputlisting[style=lean]{lean/inmo_2004_6.lean}
 
 \subsection*{\texttt{inmo\_2023\_5}}

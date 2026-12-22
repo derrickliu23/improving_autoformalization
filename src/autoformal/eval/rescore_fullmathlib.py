@@ -16,7 +16,7 @@ compile under `import Mathlib` (see `check-refs`) keeps its original header; eve
 which header it used (`header`: "full_mathlib" or "original").
 
 Nothing existing is written: scores go to `eval_fullmathlib.jsonl` in the run directory (resumable), and
-`check-refs` / `compare` write only under results/analysis_eval80_fullmathlib/.
+`check-refs` / `compare` write only under results/analysis_eval80/rescoring/.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from autoformal.benchmarks import load_benchmark
 from autoformal.benchmarks.problem import Problem, split_theorems
 
 OUT_NAME = "eval_fullmathlib.jsonl"
-ANALYSIS_DIR = Path("results/analysis_eval80_fullmathlib")
+ANALYSIS_DIR = Path("results/analysis_eval80/rescoring")
 REF_CHECK = ANALYSIS_DIR / "reference_check.json"
 
 

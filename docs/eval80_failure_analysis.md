@@ -3,8 +3,9 @@
 Hand analysis of the 20 Geometry and the 20 Set Theory & Combinatorics problems of the 80-problem set
 (`configs/indimathbench_eval80.json`), comparing each reference with the final output of the three refinement runs
 (Qwen3-235B, DeepSeek V3.2 thinking, GLM-5 thinking, all with `docs/context`); the Claude Sonnet 4.6 refine run was added
-later and has its own section below. BEq+ succeeded on 0 of the 60 Geometry outputs of the first three models and on 2
-of their 60 Set Theory outputs (GLM `rmo_2011_2`, Qwen `rmo_2003_4`); for Sonnet 4.6 it succeeded on 0 of 20 and on 1
+later and has its own section below. BEq+ (scored under `import Mathlib`; see `results/analysis_eval80/rescoring/`) succeeded on 0 of the 60 Geometry
+outputs of the first three models and on 3 of their 60 Set Theory outputs (GLM `rmo_2011_2`, Qwen `rmo_2003_4`, DeepSeek
+`rmo_2002_4`); for Sonnet 4.6 it succeeded on 0 of 20 and on 1
 of 20 (`rmo_2002_4`).
 
 ## How to read this
@@ -94,7 +95,7 @@ instantiate `Γ S C D E`, which occur only in hypotheses and not in the conclusi
 | `rmo_2011_2` | L (Q,D), BEq+ **true** (G) | Qwen uses `Function.Bijective` instead of `Perm`. DeepSeek uses `|·|` in ℤ instead of `natAbs`. GLM is essentially the reference. |
 | `inmo_2018_2` | M(Q), L(D,G) | Qwen defines `numWays` by a set-builder containing `sorry`, so `t` means nothing. DeepSeek and GLM define `t` by the recursion, where the reference takes `t` with hypotheses `t 0 = 1, t 1 = 2, recurrence`. Equivalent by uniqueness, which BEq+ can't see. GTED is 0.2549 for all three. |
 | `inmo_2006_4` | L | All three are faithful. DeepSeek's block definition is the reference's `blockSquares` under a different name (`block`). BEq+ treats two differently named constants as different even when the bodies match. |
-| `rmo_2002_4` | L | DeepSeek differs from the reference only by `∩ = ∅` instead of `Disjoint` (one lemma away). GLM uses `Set.range`, `Set.Icc` and `|·|` in ℤ. Qwen enumerates the second collection differently. |
+| `rmo_2002_4` | DeepSeek: BEq+ true (was L), L for the others | DeepSeek differs from the reference only by `∩ = ∅` instead of `Disjoint`. BEq+ failed under the reference's narrow imports and succeeds under `import Mathlib`. GLM uses `Set.range`, `Set.Icc` and `|·|` in ℤ. Qwen enumerates the second collection differently. |
 | `rmo_2001_4` | L | Qwen and DeepSeek use values `1..n` and the image `= Icc 1 n`. GLM adds a `[NeZero n]` instance argument, which BEq+ cannot synthesize from `n = 2k+1`. |
 | `inmo_2021_4` | M(Q), R?, L | Qwen's `IsLeast {k | 52 − k ≤ 2} 50` formalizes arithmetic, not the game. DeepSeek and GLM model adaptive strategy trees. The reference uses a non-adaptive question set, which is not the game. |
 | `rmo_2016.1_6` | S, L | Qwen and GLM prove an integer ratio `r ≥ 2`, which is stronger than the reference's rational `r` (and true: ratio `1+d` works [hand]). DeepSeek defines the progression explicitly. |

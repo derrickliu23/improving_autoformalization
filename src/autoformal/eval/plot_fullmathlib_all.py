@@ -1,7 +1,7 @@
 """Plot BEq+ for every model under the original scorer and with full Mathlib.
 
-Reads results/analysis_eval80_fullmathlib_all/summary.csv (written by
-`rescore_fullmathlib compare ... --out results/analysis_eval80_fullmathlib_all`)
+Reads results/analysis_eval80/rescoring/summary.csv (written by
+`rescore_fullmathlib compare ... --out results/analysis_eval80/rescoring`)
 and writes beq_fullmathlib_all.png next to it. Writes no other file.
 
     python -m autoformal.eval.plot_fullmathlib_all
@@ -93,7 +93,7 @@ def plot(rows: dict[str, dict], path: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--dir", type=Path, default=Path("results/analysis_eval80_fullmathlib_all"))
+    ap.add_argument("--dir", type=Path, default=Path("results/analysis_eval80/rescoring"))
     args = ap.parse_args()
     out = args.dir / "beq_fullmathlib_all.png"
     plot(load(args.dir / "summary.csv"), out)

@@ -1,31 +1,31 @@
 pair,group,group_size,n,pearson,spearman
-Qwen zero-shot vs DeepSeek zero-shot,Algebra,20,11,0.8436525853730741,0.5747506123396285
+Qwen zero-shot vs DeepSeek zero-shot,Algebra,20,11,0.8485635346991973,0.6118785250694789
 Qwen zero-shot vs DeepSeek zero-shot,Geometry,20,0,,
-Qwen zero-shot vs DeepSeek zero-shot,Number Theory,20,7,0.8646311049570424,0.9369749612033815
+Qwen zero-shot vs DeepSeek zero-shot,Number Theory,20,7,0.8543048242804966,0.9369749612033815
 Qwen zero-shot vs DeepSeek zero-shot,Set Theory & Combinatorics,20,1,,
-Qwen zero-shot vs DeepSeek zero-shot,All,80,19,0.8745364018051573,0.7803736218469612
+Qwen zero-shot vs DeepSeek zero-shot,All,80,19,0.871354572684711,0.7866071304363781
 Qwen zero-shot vs GLM-5 zero-shot,Algebra,20,9,0.5995043195649613,0.6633988537943718
 Qwen zero-shot vs GLM-5 zero-shot,Geometry,20,1,,
 Qwen zero-shot vs GLM-5 zero-shot,Number Theory,20,6,0.8433428608812507,0.9411239481143202
 Qwen zero-shot vs GLM-5 zero-shot,Set Theory & Combinatorics,20,1,,
 Qwen zero-shot vs GLM-5 zero-shot,All,80,17,0.8380434083212448,0.737776966554075
-Qwen refine vs DeepSeek refine,Algebra,20,19,0.9548881118275743,0.913574660633484
+Qwen refine vs DeepSeek refine,Algebra,20,19,0.9446654272269546,0.9063348416289592
 Qwen refine vs DeepSeek refine,Geometry,20,18,0.7869179922967051,0.8348813209494325
-Qwen refine vs DeepSeek refine,Number Theory,20,20,0.7138581430693377,0.728409090909091
+Qwen refine vs DeepSeek refine,Number Theory,20,20,0.7046305663328395,0.6885883160545277
 Qwen refine vs DeepSeek refine,Set Theory & Combinatorics,20,20,0.6587115097676243,0.5927738470265213
-Qwen refine vs DeepSeek refine,All,80,77,0.8396250218872138,0.8467235845248194
-Qwen refine vs GLM-5 refine,Algebra,20,19,0.6295831369206661,0.6962403538374753
+Qwen refine vs DeepSeek refine,All,80,77,0.8356164635551262,0.8414114050436586
+Qwen refine vs GLM-5 refine,Algebra,20,19,0.6332104899000955,0.6907581463269441
 Qwen refine vs GLM-5 refine,Geometry,20,20,0.6624181899226136,0.7007518796992479
-Qwen refine vs GLM-5 refine,Number Theory,20,20,0.5471889102026324,0.5306136090782421
-Qwen refine vs GLM-5 refine,Set Theory & Combinatorics,20,20,0.5090231496046622,0.42808734939759036
-Qwen refine vs GLM-5 refine,All,80,79,0.7229586105373557,0.7094524446398691
-DeepSeek zero-shot vs GLM-5 zero-shot,Algebra,20,14,0.8865678910004157,0.6048853365452022
+Qwen refine vs GLM-5 refine,Number Theory,20,20,0.5489428762078257,0.5369532428355958
+Qwen refine vs GLM-5 refine,Set Theory & Combinatorics,20,20,0.5115466575468007,0.42808734939759036
+Qwen refine vs GLM-5 refine,All,80,79,0.7251744861345862,0.7104242024125719
+DeepSeek zero-shot vs GLM-5 zero-shot,Algebra,20,14,0.8873128657883439,0.6008392353720784
 DeepSeek zero-shot vs GLM-5 zero-shot,Geometry,20,1,,
-DeepSeek zero-shot vs GLM-5 zero-shot,Number Theory,20,14,0.9167545302672347,0.8343020982176852
-DeepSeek zero-shot vs GLM-5 zero-shot,Set Theory & Combinatorics,20,6,0.6073124144470038,0.2571428571428572
-DeepSeek zero-shot vs GLM-5 zero-shot,All,80,35,0.9282333209710206,0.8553135218636593
-DeepSeek refine vs GLM-5 refine,Algebra,20,20,0.5853199462204042,0.7271554743362141
+DeepSeek zero-shot vs GLM-5 zero-shot,Number Theory,20,14,0.9159995812165072,0.8343020982176852
+DeepSeek zero-shot vs GLM-5 zero-shot,Set Theory & Combinatorics,20,6,0.5386525214281332,0.14285714285714288
+DeepSeek zero-shot vs GLM-5 zero-shot,All,80,35,0.9278980705142662,0.8524187622302409
+DeepSeek refine vs GLM-5 refine,Algebra,20,20,0.5899617391299351,0.7255983962327104
 DeepSeek refine vs GLM-5 refine,Geometry,20,18,0.6431002789875728,0.6573787409700722
-DeepSeek refine vs GLM-5 refine,Number Theory,20,20,0.6386694481947378,0.6258519491692085
-DeepSeek refine vs GLM-5 refine,Set Theory & Combinatorics,20,20,0.8991435666401129,0.8295070214898114
-DeepSeek refine vs GLM-5 refine,All,80,78,0.7969836123871576,0.7935324490106759
+DeepSeek refine vs GLM-5 refine,Number Theory,20,20,0.6332522693981386,0.6160257712233153
+DeepSeek refine vs GLM-5 refine,Set Theory & Combinatorics,20,20,0.8996893624722923,0.8295070214898114
+DeepSeek refine vs GLM-5 refine,All,80,78,0.7965045015877094,0.7919846871155328
