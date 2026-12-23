@@ -233,7 +233,7 @@ The GTED means of the three open models differ by about 0.02 within a strategy, 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/gted_matched.png}
-  \caption{Mean GTED under zero-shot (rings) and refinement (dots). Left: over each run's own compiled outputs, as in Table~\ref{tab:summary} (means from the first scoring, within 0.003 of the table's). Middle: over the problems that compile in both runs. Right: refinement minus zero-shot on those problems, with a paired bootstrap 95\% confidence interval.}
+  \caption{Mean GTED under zero-shot (rings) and refinement (dots). Left: over each run's own compiled outputs, as in Table~\ref{tab:summary}. Middle: over the problems that compile in both runs. Right: refinement minus zero-shot on those problems, with a paired bootstrap 95\% confidence interval.}
   \label{fig:gted}
 \end{figure}
 
@@ -241,8 +241,8 @@ The GTED means of the three open models differ by about 0.02 within a strategy, 
 \label{sec:gted}
 While mean GTED \emph{decreases} under refinement for every model in Table~\ref{tab:summary}, this comparison is unfair to refinement because each mean is taken over that run's own compiled outputs. Harder problems that compile, mostly within geometry and combinatorics, have a lower GTED score that decreases the mean GTED.
 Figure~\ref{fig:gted} therefore compares the two strategies only on problems that compile in both.
-On these problems, refinement does not lower GTED for any model beyond noise: it raises it for Qwen ($+0.115$, 95\% CI $[0.014, 0.203]$, 19 problems), and the changes for DeepSeek ($+0.047$, $[-0.001, 0.095]$), GLM-5 ($+0.022$, $[-0.039, 0.087]$) and Sonnet 4.6 ($-0.002$, $[-0.050, 0.050]$) are within noise.
-The drop in the unmatched means is thus a selection effect, and the context documents do not lower the structural similarity of the statements that zero-shot already compiled, nor clearly raise it except for Qwen.
+On these problems, refinement does not lower GTED for any model beyond noise: it raises it for Qwen ($+0.112$, 95\% CI $[0.011, 0.201]$, 19 problems) and, marginally, for DeepSeek ($+0.048$, $[0.001, 0.097]$), and the changes for GLM-5 ($+0.019$, $[-0.043, 0.084]$) and Sonnet 4.6 ($-0.003$, $[-0.051, 0.049]$) are within noise.
+The drop in the unmatched means is thus a selection effect, and the context documents do not lower the structural similarity of the statements that zero-shot already compiled, nor clearly raise it except for Qwen and, marginally, DeepSeek.
 
 \begin{figure}[t]
   \centering

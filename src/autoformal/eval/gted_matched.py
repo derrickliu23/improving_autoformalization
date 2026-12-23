@@ -2,11 +2,13 @@
 
     python -m autoformal.eval.gted_matched                    # writes results/analysis_gted_matched/
     python -m autoformal.eval.gted_matched --out DIR --model "Sonnet 4.6=eval80_sonnet46" ...
+    python -m autoformal.eval.gted_matched --scores original  # eval.jsonl instead of eval_fullmathlib.jsonl
 
 `analyze` averages GTED over each run's own compiled problems, so a zero-shot run (which compiles fewer,
 probably easier, problems) and its refine run are averaged over different sets. Here each model's two runs
 are compared only on problems that compiled in both, next to the unmatched means, with a paired bootstrap
-95% interval for the mean difference (refine minus zero-shot). Writes gted_matched.csv and
+95% interval for the mean difference (refine minus zero-shot). Scores come from each run's
+`eval_fullmathlib.jsonl` (the report's scoring) unless `--scores original`. Writes gted_matched.csv and
 gted_matched.png; it reads the runs and changes nothing else.
 """
 
@@ -147,7 +149,13 @@ def main() -> None:
     ap.add_argument("--model", action="append", metavar="LABEL=PREFIX",
                     help="runs PREFIX_zeroshot and PREFIX_refine under --results-dir; repeat. Default: Qwen, DeepSeek, GLM-5, Sonnet 4.6")
     ap.add_argument("--out", type=Path, default=Path("results/analysis_gted_matched"))
+    ap.add_argument("--scores", choices=["fullmathlib", "original"], default="fullmathlib",
+                    help="fullmathlib: eval_fullmathlib.jsonl, as in the report (default); original: eval.jsonl")
     args = ap.parse_args()
+    if args.scores == "fullmathlib":
+        from . import analyze
+        from .analyze_fullmathlib import _read_fullmathlib
+        analyze.read_jsonl = _read_fullmathlib  # Run() reads eval.jsonl through this
 
     if args.model:
         specs = {}
