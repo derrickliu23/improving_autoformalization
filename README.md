@@ -13,8 +13,24 @@ This project measures how prompting strategies affect two things:
 1. **Compilation rate**: does the generated Lean statement type-check?
 2. **Faithfulness**: does it mean the same thing as a human-verified reference formalization?
 
-We reproduce the structure of the compiler-feedback ablation in IndiMathBench (Biyani et al., 2025),
-which reported only compilation rate, and extend it with faithfulness metrics.
+We reproduce the compiler-feedback setup of IndiMathBench (Biyani et al., 2025), whose evaluation
+code was not released, and compare zero-shot generation with refinement (Mathlib documentation plus
+up to six rounds of compiler feedback) for four models: Qwen3-235B, DeepSeek-V3.2, GLM-5 and
+Claude Sonnet 4.6, on an 80-problem, category-balanced subset of IndiMathBench (`eval80`).
+
+The write-up is [`report/main.pdf`](report/main.pdf) (source `report/main.tex`). In short:
+
+| Run (eval80) | Compile (of 80) | BEq+ (of 80) |
+|---|---|---|
+| Qwen3-235B, zero-shot / refine | 20 / 79 | 7 / 14 |
+| DeepSeek-V3.2, zero-shot / refine | 45 / 78 | 16 / 18 |
+| GLM-5, zero-shot / refine | 43 / 80 | 16 / 16 |
+| Sonnet 4.6, zero-shot / refine | 70 / 80 | 21 / 18 |
+
+Refinement makes almost everything compile but does not reliably raise BEq+; geometry and
+combinatorics stay almost unsolved; and several reference formalizations are vacuous or false
+(proved in Lean, `report/lean/`). These BEq+ numbers use `import Mathlib` for the equivalence check;
+see [Reproducing the report](#reproducing-the-report).
 
 ### Benchmarks
 
@@ -26,12 +42,14 @@ which reported only compilation rate, and extend it with faithfulness metrics.
 
 ### Prompting strategies
 
-| Strategy | Description |
-|---|---|
-| `zero_shot` | Informal problem plus instructions only |
-| `few_shot` | Adds fixed, hand-picked informal/formal example pairs |
-| `retrieval` | Adds example pairs retrieved by similarity to the target problem (the target itself is excluded) |
-| `compiler_feedback` | Iteratively repairs the statement using Lean error messages, up to *k* rounds |
+Both are the FORMALIZE procedure in `autoformal.prompting.indimath`, selected by `run.py` flags:
+
+| Strategy | Flags | Description |
+|---|---|---|
+| Zero-shot | `--max-rounds 0` | Informal problem plus instructions only; one attempt |
+| Refine | `--max-rounds 6 --context-dir docs/context` | Adds the category's Mathlib documentation, then repairs the statement with Lean's error messages, up to 6 rounds |
+
+Few-shot and retrieval prompting were in the proposal but were not implemented.
 
 ### Metrics
 
@@ -42,7 +60,7 @@ which reported only compilation rate, and extend it with faithfulness metrics.
 | GTED (Generalized Tree Edit Distance) | Structural similarity between the generated and reference statements |
 
 The main hypothesis: compiler feedback raises compilation rate but mostly fixes syntax, not
-mathematical mistranslations. Few-shot and retrieval prompting may do more for faithfulness.
+mathematical mistranslations. The results support it (see above).
 
 ## Setup
 
@@ -82,7 +100,8 @@ must produce, which sometimes includes helper `def`s or answer placeholders
 
 `autoformal.prompting.formalize` implements the FORMALIZE procedure from IndiMathBench (Algorithm 1,
 prompts from Appendix C.3): generate a Lean statement, compile it, and feed the errors back for up
-to six refinements. LLM calls go through Amazon Bedrock (Converse API).
+to six refinements. LLM calls go through Amazon Bedrock (Converse API), or the Anthropic API for model ids that start with
+`claude-` (`--provider auto|bedrock|anthropic`).
 
 ```bash
 export AWS_BEARER_TOKEN_BEDROCK=...   # a Bedrock API key; or use normal AWS credentials
@@ -91,7 +110,11 @@ export AWS_REGION=us-east-1
     --limit 5 --out results/indimath_test.jsonl
 ```
 
-Every run gets its own directory, `results/<benchmark>_<model>_<timestamp>/` (gitignored):
+`--price IN OUT` (dollars per million input/output tokens) with `--budget-usd N` stops a run before the
+next problem once its estimated cost reaches `N`. On Bedrock, Claude models with `--reasoning-effort` get
+adaptive thinking at that effort; other models get `reasoning_effort`.
+
+Every run gets its own directory, `results/<benchmark>_<model>_<timestamp>/`:
 
 ```
 config.json      settings and environment (git commit, package versions)
@@ -120,10 +143,12 @@ does for "solve"-type problems). Rebuild it with `python -m autoformal.benchmark
 `--reasoning-effort high` (or `none`) is sent to models that take it: DeepSeek V3.2 thinks only with `high`. A
 thinking model needs a larger `--max-tokens` (we use 32000; the default 8192 can be used up by the reasoning alone).
 
-`scripts/run_eval80.sh` runs the whole evaluation (Qwen3-235B, DeepSeek V3.2 and GLM-5, each zero-shot without docs and
-with refinement and `docs/context`, then BEq+/GTED, then `python -m autoformal.eval.analyze` for tables and plots in
-`results/analysis_eval80/`). It resumes where it stopped if you run it again. Z.ai's GLM 5.4 is not enabled on the
-Bedrock account used here; `zai.glm-5` is.
+`scripts/run_eval80.sh` runs the evaluation for Qwen3-235B, DeepSeek V3.2 and GLM-5 (each zero-shot without docs and
+with refinement and `docs/context`, then BEq+/GTED with `autoformal.eval.run_eval`, then `autoformal.eval.analyze`).
+`scripts/run_eval80_claude.sh gen|score` does the same for Claude Sonnet 4.6 (`us.anthropic.claude-sonnet-4-6` on Bedrock;
+override with `SONNET_MODEL`). Both resume where they stopped if you run them again. Z.ai's GLM 5.4 is not enabled on the
+Bedrock account used here; `zai.glm-5` is. For the report's numbers and figures, follow
+[Reproducing the report](#reproducing-the-report) instead of their `analyze` step.
 
 To try a reference or a model's output yourself in the evaluation's Lean 4.22 + Mathlib build, run
 `scripts/lean.sh path/to/file.lean`; `scripts/lean.sh --project` prints the Lake project folder to open in VS Code
@@ -153,6 +178,49 @@ per-category Mathlib documentation (the paper's step 1): `--context-dir docs/con
 generated for this repo (how they were made: `docs/context/README.md` and `context_generation/`). The compile
 check cannot catch every bad name: in a plain Lean file an unknown lowercase identifier is auto-bound
 as a variable and compiles.
+
+## Reproducing the report
+
+The eight eval80 runs (generated statements, per-attempt logs and scores) are committed under
+`results/eval80_<model>_<zeroshot|refine>/`, so everything below runs without model calls.
+
+**Use full Mathlib for BEq+.** `autoformal.eval.run_eval` checks BEq+ under each reference's own header, and 59
+of the 80 references import only a few Mathlib modules (e.g. `import Mathlib.Data.Int.Basic`), while the
+models are told to write `import Mathlib` and are compiled that way. With the smaller library BEq+ misses
+equivalences as simple as `¬∃` vs `∀¬`. The report therefore rescores every run with `import Mathlib`
+in place of the reference's imports (keeping its `open`/`set_option` lines; the 2 references that do not
+compile that way keep their header). This changes only failures into successes (12 across the 8 runs).
+`run_eval` itself has not been changed, so its output, `eval.jsonl`, keeps the original scores.
+
+| File in each run directory | Scored by | Imports for BEq+ |
+|---|---|---|
+| `eval.jsonl` | `autoformal.eval.run_eval` | the reference's own (original) |
+| `eval_fullmathlib.jsonl` | `autoformal.eval.rescore_fullmathlib score` | `import Mathlib` (used in the report) |
+
+GTED is the same in both (within 0.003): its extractor always uses full Mathlib.
+
+```bash
+# 1. Rescore with full Mathlib (resumable; about 1 hour per pair of runs, no tokens)
+scripts/rescore_fullmathlib.sh eval80_qwen_zeroshot eval80_qwen_refine   # any runs; no args = the two Sonnet runs
+#    old vs new per run and per problem -> results/analysis_eval80/rescoring/{summary,per_problem}.csv
+PYTHONPATH=src .venv/bin/python -m autoformal.eval.rescore_fullmathlib compare results/eval80_*_{zeroshot,refine}
+
+# 2. Tables and figures for the report (analyze.py on the full-Mathlib scores) -> results/analysis_eval80/
+PYTHONPATH=src .venv/bin/python -m autoformal.eval.analyze_fullmathlib
+
+# 3. GTED on matched problems (zero-shot vs refine on problems both compile) -> results/analysis_gted_matched/
+PYTHONPATH=src .venv/bin/python -m autoformal.eval.gted_matched
+
+# 4. Optional: BEq+ before vs after the import fix, all models -> results/analysis_eval80/rescoring/
+PYTHONPATH=src .venv/bin/python -m autoformal.eval.plot_fullmathlib_all
+```
+
+Plain `python -m autoformal.eval.analyze` (and `scripts/run_eval80.sh analyze`) also writes to
+`results/analysis_eval80/`, but from `eval.jsonl`, so it replaces the report's tables with the
+original-import ones; pass `--out` to put them elsewhere.
+
+The report's figures are copies in `report/figures/`. To build the PDF, compile `report/main.tex` with
+pdfLaTeX + BibTeX (e.g. `latexmk -pdf main.tex` in `report/`, or upload the folder to Overleaf).
 
 ## Testing
 
@@ -191,16 +259,21 @@ AUTOFORMAL_LEAN_TESTS=1 .venv/bin/pytest tests/test_beq.py tests/test_gted.py   
 ```
 final_project/
 ├── src/autoformal/
-│   ├── benchmarks/           # done: Problem record, loaders, pinned downloads, CLI
-│   ├── prompting/            # IndiMathBench FORMALIZE (compiler feedback) done; planned: few-shot, retrieval
-│   ├── models/               # done: ChatModel interface, Amazon Bedrock backend, mock backend
-│   ├── lean/                 # done: LeanValidator (compile a file, return errors)
-│   ├── eval/                 # BEq+/BEqL (beq.py), GTED (gted/), CLIs run_beq/run_gted; planned: compilation rate
-│   └── run.py                # done: run the harness over a benchmark, write JSONL
-├── configs/                  # problem sets (probe_indimathbench.json); planned: one config per experiment
+│   ├── benchmarks/           # Problem record, loaders, pinned downloads, CLI
+│   ├── prompting/            # IndiMathBench FORMALIZE: zero-shot and refinement (docs + compiler feedback)
+│   ├── models/               # ChatModel interface; Amazon Bedrock, Anthropic API and mock backends
+│   ├── lean/                 # LeanValidator (compile a file, return errors), Lean environments
+│   ├── context/              # checks that the Lean blocks in the context documents compile
+│   ├── eval/                 # BEq+ (beq.py), GTED (gted/), run_eval, full-Mathlib rescoring,
+│   │                         #   analyze / analyze_fullmathlib, gted_matched, plots
+│   └── run.py                # run the harness over a benchmark
+├── configs/                  # problem sets (eval80, probe, compiling references)
+├── docs/context/             # per-category Mathlib documentation given to the refinement runs
+├── scripts/                  # run_eval80*.sh, rescore_fullmathlib.sh, lean.sh
+├── report/                   # main.tex, figures/, lean/ (Lean proofs of reference defects), main.pdf
 ├── tests/
 ├── data/                     # downloaded benchmarks (gitignored)
-└── results/                  # run outputs (gitignored)
+└── results/                  # eval80 runs and analysis (committed); other runs
 ```
 
 ## Division of work
@@ -212,12 +285,15 @@ final_project/
 
 ## Status
 
-Benchmark loading is done. Prompting, models, Lean checking and evaluation are next.
+Done: the eval80 runs for four models, BEq+/GTED scoring (rescored with full Mathlib), the analysis and
+the report. Not done: few-shot and retrieval prompting, miniF2F-v2 and ProofNet# runs (the loaders exist),
+and the full 312-problem IndiMathBench set.
 
 ## References
 
-Full citations are in the proposal's `references.bib`.
+Full citations are in `report/references.bib`.
 
 - Ospanov et al. (2025): miniF2F-v2
 - Biyani et al. (2025): IndiMathBench
 - Poiroux et al. (2025): *Reliable Evaluation and Benchmarks for Statement Autoformalization* (EMNLP). BEq+ and ProofNet#
+- Liu et al. (2025): GTED
