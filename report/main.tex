@@ -242,7 +242,7 @@ The GTED means of the three open models differ by about 0.02 within a strategy, 
 While mean GTED \emph{decreases} under refinement for every model in Table~\ref{tab:summary}, this comparison is unfair to refinement because each mean is taken over that run's own compiled outputs. Harder problems that compile, mostly within geometry and combinatorics, have a lower GTED score that decreases the mean GTED.
 Figure~\ref{fig:gted} therefore compares the two strategies only on problems that compile in both.
 On these problems, refinement does not lower GTED for any model beyond noise: it raises it for Qwen ($+0.115$, 95\% CI $[0.014, 0.203]$, 19 problems), and the changes for DeepSeek ($+0.047$, $[-0.001, 0.095]$), GLM-5 ($+0.022$, $[-0.039, 0.087]$) and Sonnet 4.6 ($-0.002$, $[-0.050, 0.050]$) are within noise.
-The drop in the unmatched means it is thus a selection effect, and the context documents do not lower the structural similarity of the statements that zero-shot already compiled, nor clearly raise it except for Qwen.
+The drop in the unmatched means is thus a selection effect, and the context documents do not lower the structural similarity of the statements that zero-shot already compiled, nor clearly raise it except for Qwen.
 
 \begin{figure}[t]
   \centering
