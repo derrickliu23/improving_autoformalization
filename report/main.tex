@@ -135,7 +135,7 @@ Our contributions are:
 MiniF2F~\citep{zheng2022minif2f} collects 488 olympiad and undergraduate problems formalized in several proof assistants, and ProofNet~\citep{azerbayev2023proofnet} does the same for
 undergraduate mathematics, with paired informal and Lean statements.
 PutnamBench~\citep{tsoukalas2024putnambench} formalizes Putnam competition problems.
-\citet{ospanov2025minif2f} audits miniF2F and reports errors in its formal statements, which they correct in a revised version.
+\citet{ospanov2025minif2f} audit miniF2F and report errors in its formal statements, which they correct in a revised version.
 IndiMathBench~\citep{biyani2025indimathbench} adds 312 problems from the Indian RMO and INMO, with an emphasis on geometry and combinatorics, written in Lean 4.
 Its problems were produced with a pipeline of retrieval-augmented LLM generation, iterative refinement with compiler feedback, and human verification.
 
@@ -362,7 +362,7 @@ Our main findings are:
 (2) the four models solve nearly the same problems under BEq+ (14--18 of 80 after refinement, union 24), and geometry and combinatorics are almost never solved;
 (3) in those categories, most BEq+ failures are limits of the metric on faithful but differently encoded statements, while the remainder are model errors, often Lean traps; and
 (4) some benchmark references are vacuous or false, which we verified in Lean.
-Our results do have limits, as the subset is small, balanced by category rather than random, and favors answer-free problems. BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence, and differences of one or two problems between runs are within what a single run can show. GTED means are over compiled outputs only; the case-study verdicts are our own reading of the Lean code; and each configuration was run once.
+Our results do have limits, as the subset is small, balanced by category rather than random, and favors answer-free problems. BEq+ is one-sided, so \texttt{False} is not a proof of inequivalence, and differences of one to three problems between runs are within what a single run can show. GTED means are over compiled outputs only; the case-study verdicts are our own reading of the Lean code; and each configuration was run once.
 
 Future work includes running the full 312-problem set, measuring how often each BEq+ direction succeeds (to separate stronger from weaker formalizations), strengthening the equivalence check for geometry and counting statements, auditing the whole benchmark for vacuous references, and ablating our prompt changes to compare zero-shot compile rates with the original paper.
 
